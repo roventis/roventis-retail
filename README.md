@@ -16,9 +16,7 @@ application built with Flutter for reliable retail operations.
 [![Windows](https://img.shields.io/badge/Windows-10%2F11-0078D6?logo=windows)](docs/platforms/PLATFORM-SUPPORT.md)
 [![Linux](https://img.shields.io/badge/Linux-AppImage-FCC624?logo=linux)](docs/platforms/PLATFORM-SUPPORT.md)
 
-<!-- CI badge: add after the workflow has genuinely run:
-     [![CI](https://github.com/roventis/roventis-retail/actions/workflows/ci.yml/badge.svg)](https://github.com/roventis/roventis-retail/actions/workflows/ci.yml)
-     Do not display a passing badge before CI actually passes. -->
+[![CI](https://github.com/roventis/roventis-retail/actions/workflows/ci.yml/badge.svg)](https://github.com/roventis/roventis-retail/actions/workflows/ci.yml)
 
 *Built by [Roventis Technologies](https://github.com/roventis) · One shared
 Flutter codebase · Native packages for Windows and Linux*
