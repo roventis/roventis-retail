@@ -68,6 +68,69 @@ Future<void> seedDemoData(AppDatabase db) async {
           );
     }
 
+    // Brands (Phase 2): one row per distinct demo brand, normalized name
+    // dedupes casing/whitespace. HSN classifications from distinct codes.
+    String normalizeBrand(String name) =>
+        name.trim().replaceAll(RegExp(r'\s+'), ' ').toLowerCase();
+    String normalizeSku(String sku) =>
+        sku.trim().toUpperCase().replaceAll(RegExp(r'\s+'), '-');
+    final brands = <String, String>{};
+    for (final name in [
+      'Tata',
+      'Aashirvaad',
+      'India Gate',
+      'Generic',
+      'Coca-Cola',
+      'Maggi',
+      'Amul',
+      'Colgate',
+      'Dove',
+      'Surf Excel',
+      'Parle',
+    ]) {
+      final id = uuid.v4();
+      brands[name] = id;
+      await db
+          .into(db.brands)
+          .insert(
+            BrandsCompanion.insert(
+              id: id,
+              storeId: storeId,
+              name: name,
+              normalizedName: normalizeBrand(name),
+              createdAt: now,
+            ),
+          );
+    }
+    final hsnIds = <String, String>{};
+    for (final code in [
+      '2501',
+      '1101',
+      '1006',
+      '1701',
+      '0902',
+      '2202',
+      '1902',
+      '0405',
+      '3306',
+      '3401',
+      '3402',
+      '1905',
+    ]) {
+      final id = uuid.v4();
+      hsnIds[code] = id;
+      await db
+          .into(db.hsnClassifications)
+          .insert(
+            HsnClassificationsCompanion.insert(
+              id: id,
+              storeId: storeId,
+              code: code,
+              createdAt: now,
+            ),
+          );
+    }
+
     // (name, sku, category, brand, unit, costPaise, pricePaise, mrpPaise,
     //  tax, hsn, reorder, openingStock, barcode)
     final products = [
@@ -84,7 +147,7 @@ Future<void> seedDemoData(AppDatabase db) async {
         '2501',
         20,
         120,
-        '8901030895008',
+        '8901030895005',
       ),
       (
         'Aashirvaad Atta 5 kg',
@@ -99,7 +162,7 @@ Future<void> seedDemoData(AppDatabase db) async {
         '1101',
         10,
         48,
-        '8901030895121',
+        '8901030895128',
       ),
       (
         'Basmati Rice 5 kg',
@@ -114,7 +177,7 @@ Future<void> seedDemoData(AppDatabase db) async {
         '1006',
         8,
         32,
-        '8901030895237',
+        '8901030895234',
       ),
       (
         'Sugar 1 kg',
@@ -129,7 +192,7 @@ Future<void> seedDemoData(AppDatabase db) async {
         '1701',
         20,
         95,
-        '8901030895344',
+        '8901030895340',
       ),
       (
         'Tata Gold Tea 250 g',
@@ -144,7 +207,7 @@ Future<void> seedDemoData(AppDatabase db) async {
         '0902',
         15,
         64,
-        '8901030895451',
+        '8901030895456',
       ),
       (
         'Coca-Cola 750 ml',
@@ -159,7 +222,7 @@ Future<void> seedDemoData(AppDatabase db) async {
         '2202',
         24,
         88,
-        '8901030895568',
+        '8901030895562',
       ),
       (
         'Maggi Noodles 12-Pack',
@@ -174,7 +237,7 @@ Future<void> seedDemoData(AppDatabase db) async {
         '1902',
         12,
         56,
-        '8901030895675',
+        '8901030895678',
       ),
       (
         'Amul Ghee 1 L',
@@ -189,7 +252,7 @@ Future<void> seedDemoData(AppDatabase db) async {
         '0405',
         6,
         18,
-        '8901030895782',
+        '8901030895784',
       ),
       (
         'Colgate MaxFresh 200 g',
@@ -204,7 +267,7 @@ Future<void> seedDemoData(AppDatabase db) async {
         '3306',
         12,
         42,
-        '8901030895899',
+        '8901030895890',
       ),
       (
         'Dove Soap 100 g (Pack of 3)',
@@ -234,7 +297,7 @@ Future<void> seedDemoData(AppDatabase db) async {
         '3402',
         10,
         44,
-        '8901030896013',
+        '8901030896019',
       ),
       (
         'Parle-G Biscuits 200 g',
@@ -249,7 +312,7 @@ Future<void> seedDemoData(AppDatabase db) async {
         '1905',
         30,
         150,
-        '8901030896120',
+        '8901030896125',
       ),
     ];
 
@@ -272,8 +335,23 @@ Future<void> seedDemoData(AppDatabase db) async {
               taxProfileId: Value(taxIds[p.$9]),
               hsn: Value(p.$10),
               reorderLevel: Value(p.$11),
+              brandId: Value(brands[p.$4]),
+              hsnClassificationId: Value(hsnIds[p.$10]),
               createdAt: now,
               updatedAt: now,
+            ),
+          );
+      // SKU registry entry for the demo product.
+      await db
+          .into(db.skuRegistry)
+          .insert(
+            SkuRegistryCompanion.insert(
+              id: uuid.v4(),
+              storeId: storeId,
+              sku: normalizeSku(p.$2),
+              ownerType: 'product',
+              ownerId: productId,
+              createdAt: now,
             ),
           );
       await db
@@ -284,6 +362,9 @@ Future<void> seedDemoData(AppDatabase db) async {
               productId: productId,
               barcode: p.$13,
               isPrimary: const Value(true),
+              normalized: Value(p.$13),
+              format: const Value('ean13'),
+              createdAt: Value(now),
             ),
           );
       await db

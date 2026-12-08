@@ -30,7 +30,7 @@ void main() {
     });
 
     test('barcode lookup finds the right product', () async {
-      final product = await db.findProductByBarcode('8901030895008');
+      final product = await db.findProductByBarcode('8901030895005');
       expect(product?.name, 'Tata Salt 1 kg');
       expect(await db.findProductByBarcode('0000000000000'), isNull);
     });
@@ -52,7 +52,7 @@ void main() {
               ProductBarcodesCompanion.insert(
                 id: 'dup-test-id',
                 productId: product.id,
-                barcode: '8901030895008', // already used by Tata Salt
+                barcode: '8901030895005', // already used by Tata Salt
               ),
             ),
         throwsA(isA<Exception>()),
