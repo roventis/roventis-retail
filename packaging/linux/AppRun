@@ -1,0 +1,10 @@
+#!/bin/sh
+# ROVENTIS RETAIL — AppImage entry point.
+# Runs the bundled Flutter binary from inside this AppImage. Business data
+# is NEVER stored inside the AppImage: the app writes to
+# $XDG_DATA_HOME/roventis-retail (or ~/.local/share/roventis-retail).
+set -e
+if [ -z "$APPDIR" ]; then
+  APPDIR="$(dirname "$(readlink -f "$0")")"
+fi
+exec "$APPDIR/usr/bin/roventis_retail" "$@"

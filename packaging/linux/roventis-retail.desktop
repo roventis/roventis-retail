@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=ROVENTIS RETAIL
+GenericName=Retail POS
+Comment=Offline-first retail POS, inventory and business management by Roventis Technologies
+Exec=roventis_retail
+Icon=roventis-retail
+Terminal=false
+Categories=Office;Finance;
+Keywords=POS;retail;inventory;billing;GST;
+StartupWMClass=com.roventis.retail.roventis_retail
