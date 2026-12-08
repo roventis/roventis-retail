@@ -1,0 +1,29 @@
+# Flutter / Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+build/
+# Generated Drift files (*.g.dart) ARE committed, so a fresh clone builds
+# without running codegen first. Regenerate after schema changes with
+# `dart run build_runner build --delete-conflicting-outputs`.
+
+# Android
+apps/retail_app/android/app/debug/
+apps/retail_app/android/app/profile/
+apps/retail_app/android/app/release/
+apps/retail_app/android/local.properties
+**/local.properties
+
+# Windows / Linux desktop builds
+apps/retail_app/windows/flutter/generated_plugin_registrant.*
+apps/retail_app/linux/flutter/generated_plugin_registrant.*
+
+# Misc
+.DS_Store
+*.log
+.idea/
+.vscode/
+*.iml
