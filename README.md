@@ -1,144 +1,374 @@
+<div align="center">
+
+<img src="docs/assets/logo/logo.svg" alt="ROVENTIS RETAIL" width="420">
+
 # ROVENTIS RETAIL
 
-Professional retail POS, inventory and business management system by
-**Roventis Technologies**. Free and open source. Offline-first, local-first,
-synchronisation-ready.
+**RETAIL OPERATIONS. SIMPLIFIED. CONTROLLED. CONNECTED.**
 
-- **Platforms:** Windows 10/11 and Linux desktop (one shared Flutter codebase, native package per OS) + Android later (shared codebase)
-- **Language:** Dart · **Framework:** Flutter 3.35
-- **Currency:** INR (₹) · **Locale:** English (India)
-- **Version:** 0.3.0+1 (Phase 3 — atomic POS checkout & GST billing, plus cross-platform Windows + Linux unification)
+An offline-first, cross-platform desktop POS and retail management
+application built with Flutter for reliable retail operations.
 
-## Status
+[![Version](https://img.shields.io/badge/version-0.3.0%2B1-blue)](CHANGELOG.md)
+[![Flutter](https://img.shields.io/badge/Flutter-3.35.7-02569B?logo=flutter)](https://flutter.dev)
+[![Dart](https://img.shields.io/badge/Dart-3.9.2-0175C2?logo=dart)](https://dart.dev)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![Windows](https://img.shields.io/badge/Windows-10%2F11-0078D6?logo=windows)](docs/platforms/PLATFORM-SUPPORT.md)
+[![Linux](https://img.shields.io/badge/Linux-AppImage-FCC624?logo=linux)](docs/platforms/PLATFORM-SUPPORT.md)
 
-**Phase 3 complete (2026-12-08) — PASSED WITH LIMITATIONS.** See
-[`docs/releases/PHASE_3_COMPLETION_REPORT.md`](docs/releases/PHASE_3_COMPLETION_REPORT.md).
+<!-- CI badge: add after the repository is created and the workflow has
+     genuinely run, replacing <owner> with the real account:
+     [![CI](https://github.com/<owner>/roventis-retail/actions/workflows/ci.yml/badge.svg)](https://github.com/<owner>/roventis-retail/actions/workflows/ci.yml)
+     Do not display a passing badge before CI actually passes. -->
 
-What works now: everything from Phases 1–2, plus a functional POS
-checkout: real cart with item/bill discounts, integer-paise GST
-calculation (inclusive/exclusive, CGST/SGST/IGST), cash/UPI/card and
-split tender recording (manually confirmed — no gateway), atomic
-idempotent checkout with sequential invoice numbers
-(`RVT/2026-27/000001`), transactional stock deduction through the
-stock-movement ledger, sale completion screen with on-screen receipt
-preview, sales history, and a daily sales dashboard fed by real
-persisted sales. Database schema v3 with a verified v2→v3 migration
-that preserves all demo data.
+*Built by [Roventis Technologies](https://github.com/roventis) · One shared
+Flutter codebase · Native packages for Windows and Linux*
 
-What does **not** work yet: inventory/purchases (Phase 4), printing
-(Phase 5), refunds/returns (Phase 6), reports (Phase 7),
-security/RBAC (Phase 8), Android companion completion (Phase 9), sync
-(Phase 10). Those screens show an honest "coming in Phase N" state —
-nothing is faked. The Windows build was not run on this Linux host,
-and no physical scanner or printer was tested.
+</div>
 
-**Cross-platform (Windows + Linux) unification — Linux side complete
-(2026-12-08).** One codebase, one database schema, native packages per
-OS. Linux is built and verified on Ubuntu 24.04.5: AppImage
-19,585,528 bytes, SHA-256 `8967dd9dbc810adf8ec4e81e4acc39f20384e7aa5e6f7eb5a26d46b95fdb81e4`
-(final Linux build from source HEAD `bea74f9`, 2026-12-08 07:40 PST),
-277/277 tests, smoke test passed (see below). The DEFECT-1 dashboard
-fix is included (commit `bea74f9`): metrics refresh immediately after
-checkout, no restart needed. Backup/restore is implemented in Settings
-and works across OSes. The Windows EXE still needs a real Windows
-machine to build and verify.
-Details: `docs/platforms/cross-platform-architecture.md`.
+---
 
-## Quick start
+## Contents
+
+1. [Overview](#overview)
+2. [Features](#features)
+3. [Product Screenshots](#product-screenshots)
+4. [Technology Stack](#technology-stack)
+5. [Architecture](#architecture)
+6. [Database](#database)
+7. [Cross-Platform Support](#cross-platform-support)
+8. [Installation](#installation)
+9. [Development Setup](#development-setup)
+10. [Testing](#testing)
+11. [Portable Builds](#portable-builds)
+12. [Data and Privacy](#data-and-privacy)
+13. [Known Limitations](#known-limitations)
+14. [Roadmap](#roadmap)
+15. [Contributing](#contributing)
+16. [License](#license)
+
+---
+
+## Overview
+
+ROVENTIS RETAIL is a desktop point-of-sale and retail management
+application for small retail shops. It runs entirely offline on the
+shop's own computer: no server, no subscription, no internet required
+to sell. Sales, stock, GST, and invoices live in a local SQLite
+database on the device.
+
+The current release is **0.3.0+1** — Phase 3 (atomic POS checkout and
+GST billing) plus the cross-platform Windows + Linux unification and
+the dashboard live-refresh fix. The Linux AppImage is built and
+verified (277/277 tests, packaged-app verification); the Windows
+portable EXE is prepared but still needs a real Windows build and
+verification — see [Cross-Platform Support](#cross-platform-support).
+
+**What it is:** a serious, offline-first retail operations tool.
+**What it is not:** a cloud SaaS product, a payment gateway, or a
+complete inventory suite — purchasing, suppliers, and stock
+reconciliation belong to Phase 4 (not started).
+
+## Features
+
+### Point of sale
+
+- Real cart with item and bill discounts (fixed/percent, clamped,
+  proportional allocation)
+- Live GST breakdown — inclusive extraction and exclusive tax, CGST/SGST
+  split and IGST
+- Barcode and search lookup, category grid with live stock
+- Payment dialog: cash, UPI, card, and split tenders, live change-due
+- UPI/card tender entry is **manually confirmed by the cashier** — there
+  is no payment gateway and no online verification
+- Sale completion screen and on-screen receipt preview (preview only;
+  no printing until Phase 5)
+
+### Checkout integrity
+
+- **Atomic, idempotent checkout** — one database transaction per sale:
+  validate products/variants/tax live, recalculate the bill, validate
+  stock and payments, allocate a sequential invoice number
+  (`RVT/2026-27/000001`), insert sale + items + payments + stock
+  movements + audit, return the persisted sale
+- Idempotency key with a database unique constraint — a duplicate
+  submission returns the original sale, never a second deduction
+- **Money is integer paise only** — no floating-point money anywhere
+
+### Catalog
+
+- Product CRUD, variants, and SKU registry
+- Multiple barcodes per product with GS1 check-digit validation
+- Categories, brands, HSN/SAC and GST profiles (rates in basis points,
+  effective dates in UTC)
+- Product images with magic-byte validation and a 5 MB limit
+
+### Sales, dashboard, and data
+
+- Sales history: invoice/customer search, date and payment-method
+  filters, sale detail with lines, tax, payments, and stock-ledger
+  reference
+- Daily dashboard fed by real persisted sales — today's sales, bills,
+  discounts, GST collected, cash/UPI/card totals, recent sales — with
+  local-day boundaries and honest zero empty states
+- Dashboard metrics refresh **immediately** after checkout (DEFECT-1
+  fix, commit `bea74f9`); no restart needed
+- SQLite persistence with WAL mode and foreign keys
+- Backup & restore (Settings): checkpointed database + product images +
+  manifest, validation on a temp copy, pre-restore safety copy, restart
+  required; a backup made on one OS restores on the other
+- Cross-platform data-directory support (`ROVENTIS_RETAIL_DATA_DIR`
+  override, portable `.runtime/<version>/` detection, standard platform
+  locations)
+- Single-instance protection — a second launch shows the already-running
+  screen instead of opening a second writable database connection
+
+### What is planned, not built
+
+Independent variant-level inventory, stock adjustments, counts and
+reconciliation, reorder management, suppliers, purchase orders, goods
+received notes, purchase returns, and inventory valuation are **Phase 4
+(not started)**. Receipt printing is Phase 5. Refunds/returns are
+Phase 6. Reports are Phase 7. Security/RBAC is Phase 8. See
+[ROADMAP.md](ROADMAP.md).
+
+## Product Screenshots
+
+All screenshots are of the real packaged application running with the
+demo dataset ("Roventis Demo Store"). No mockups, no real customer data.
+
+| Dashboard — live sales after checkout | POS checkout |
+|---|---|
+| ![Dashboard](docs/assets/screenshots/01-dashboard.png) | ![POS checkout](docs/assets/screenshots/02-pos-checkout.png) |
+| Today's sales ₹183.00, 2 bills, GST ₹8.71 — updated immediately after checkout, no restart. | Cart with live GST breakdown, barcode entry, and Charge. |
+
+| Product catalog | Barcode & GST breakdown |
+|---|---|
+| ![Product catalog](docs/assets/screenshots/03-product-catalog.png) | ![Barcode and GST](docs/assets/screenshots/04-barcode-gst.png) |
+| Products, variants, categories, and brands. | Barcode scan adds the item; taxable value, CGST, and SGST are exact integer-paise figures. |
+
+| Sales history | Receipt preview |
+|---|---|
+| ![Sales history](docs/assets/screenshots/05-sales-history.png) | ![Receipt preview](docs/assets/screenshots/06-receipt-preview.png) |
+| Invoices with search, date, and payment-method filters. | On-screen tax invoice from persisted snapshots. Preview only — no printing yet. |
+
+| Backup & restore | Settings |
+|---|---|
+| ![Backup and restore](docs/assets/screenshots/07-backup-restore.png) | ![Settings](docs/assets/screenshots/08-settings.png) |
+| Checkpointed backup with manifest; restore keeps a safety copy. | Store details, appearance, data location, and backup controls. |
+
+| Single-instance protection |
+|---|
+| ![Single-instance](docs/assets/screenshots/09-single-instance.png) |
+| A second launch on the same business data shows the already-running screen. |
+
+## Technology Stack
+
+| Technology | Purpose in this application |
+|---|---|
+| Flutter 3.35.7 | Cross-platform desktop UI (Windows + Linux from one codebase) |
+| Dart 3.9.2 | Application language |
+| Riverpod 2.6.1 | State management (cached providers for dashboard, sales history, catalog) |
+| GoRouter 14.8.1 | Navigation and deep-linkable routes (`/sales`, `/sales/:id`) |
+| Drift 2.20.0 | Type-safe SQLite ORM, schema and migrations |
+| SQLite (sqlite3 2.9.0) | Local database — WAL mode, foreign keys, integer-paise money |
+| FFI 2.2.0 | Single-instance guard (`flock` on Linux, `CreateFileW`/`LockFileEx` on Windows) |
+| CMake / GTK 3 | Linux runner build and native window |
+| MSVC / Windows SDK | Windows runner build |
+| AppImage / portable EXE | Native packaging per OS |
+
+Full details: [docs/development/TECH-STACK.md](docs/development/TECH-STACK.md).
+No cloud services, no backend, no analytics SDK — the app is local-first
+by design.
+
+## Architecture
+
+Clean Architecture with a clear presentation / service / repository /
+persistence boundary:
+
+- **Presentation:** Flutter widgets + Riverpod providers + GoRouter
+- **Services:** `CheckoutService`, GST engine, discount allocation,
+  backup service — pure, testable, platform-independent
+- **Persistence:** Drift DAOs over SQLite (schema v3), append-only
+  stock-movement ledger as the source of truth for stock
+- **Platform:** data-directory resolver, single-instance guard (FFI),
+  native Windows and Linux runners — startup and packaging only
+
+Diagrams (Mermaid): [docs/architecture/DIAGRAMS.md](docs/architecture/DIAGRAMS.md)
+— system context, application architecture, POS checkout sequence,
+database persistence and stock-movement flow, backup and restore flow,
+cross-platform packaging.
+
+Background: [docs/architecture/ARCHITECTURE.md](docs/architecture/ARCHITECTURE.md),
+[docs/phase_3/PHASE_3_ARCHITECTURE.md](docs/phase_3/PHASE_3_ARCHITECTURE.md).
+
+## Database
+
+- **Engine:** SQLite via Drift, schema **v3**
+- **Tables:** stores, users, categories, products, variants, barcodes,
+  tax profiles, stock ledger, sales, sale items, payments, invoice
+  counters, settings, audit log
+- **Migrations:** additive v2→v3 migration verified against a genuine
+  v2 fixture — no data loss
+- **Money:** integer paise everywhere; GST rates in basis points
+- **Integrity:** WAL mode, foreign keys enabled, append-only audit log
+- **Fixtures:** `apps/retail_app/test/fixtures/` (`v1_demo.db`,
+  `v2_demo.db`) — demo data only
+
+Details: [docs/database/DATABASE_DESIGN.md](docs/database/DATABASE_DESIGN.md).
+
+## Cross-Platform Support
+
+| Capability | Linux | Windows |
+|---|---|---|
+| Shared Flutter source | Implemented | Implemented |
+| Native runner | Present | Present |
+| Shared business logic | Shared | Shared |
+| Database architecture | Shared | Shared |
+| Linux AppImage | Built and smoke-tested | N/A |
+| Windows portable EXE | N/A | **Not yet verified** |
+| Direct AppImage FUSE launch | Not verified on source VM | N/A |
+| Backup/restore service | Tested | Not yet verified |
+| Cross-OS restoration | Not yet tested | Not yet tested |
+
+- **Linux (verified):** AppImage 19,585,528 bytes, SHA-256
+  `8967dd9dbc810adf8ec4e81e4acc39f20384e7aa5e6f7eb5a26d46b95fdb81e4`,
+  built 2026-12-08 from source HEAD `bea74f9`. 277/277 tests, packaged-app
+  verification, backup + restore, single-instance.
+- **Windows (not verified):** the runner, portable launcher, and build
+  script are in the repository, but the EXE has never been built,
+  launched, or verified on a real Windows machine. The Windows handoff
+  is `handoff/final-cross-platform-v0.3.0/WINDOWS-ANTIGRAVITY-HANDOFF.md`.
+- **FUSE:** direct AppImage mounting was not verified on the build host
+  (no `/dev/fuse`); `--appimage-extract-and-run` is the verified path.
+
+Full matrix: [docs/platforms/PLATFORM-SUPPORT.md](docs/platforms/PLATFORM-SUPPORT.md).
+
+## Installation
+
+### Linux
+
+Download the AppImage from the repository's release assets (GitHub
+Releases — binaries are not committed to Git history):
+
+```bash
+chmod +x ROVENTIS-RETAIL-0.3.0-LINUX-x86_64.AppImage
+./ROVENTIS-RETAIL-0.3.0-LINUX-x86_64.AppImage --appimage-extract-and-run
+```
+
+Verify the checksum first:
+
+```bash
+sha256sum ROVENTIS-RETAIL-0.3.0-LINUX-x86_64.AppImage
+# expect 8967dd9dbc810adf8ec4e81e4acc39f20384e7aa5e6f7eb5a26d46b95fdb81e4
+```
+
+Target: Ubuntu 24.04 x86_64 with GTK 3. Usage notes:
+`docs/release/linux-appimage-usage.md`.
+
+### Windows
+
+No verified EXE is published yet. Build it from this source on a real
+Windows 10/11 machine — see [Portable Builds](#portable-builds) and
+`docs/release/windows-portable-build.md`. Do not trust an EXE built by
+any other route.
+
+## Development Setup
+
+```bash
+git clone https://github.com/<owner>/roventis-retail.git
+cd roventis-retail/apps/retail_app
+flutter pub get
+flutter run -d linux     # or -d windows
+```
+
+Requirements: Flutter **3.35.7**, Dart **3.9.2**. Linux needs GTK 3 dev
+packages, CMake, Ninja, Clang (`docs/platforms/linux.md`). Windows
+needs Visual Studio 2022 with "Desktop development with C++"
+(`docs/platforms/windows.md`).
+
+## Testing
 
 ```bash
 cd apps/retail_app
-flutter pub get
-dart run build_runner build --delete-conflicting-outputs  # Drift codegen
-flutter analyze
-flutter test
-flutter run -d linux    # desktop proxy on Linux
-flutter run -d windows  # on a Windows machine
-flutter run -d android  # with Android SDK installed
+flutter test                 # full suite: 277 tests, single run
+flutter test test/dashboard_refresh_test.dart   # DEFECT-1 regression: 6 tests
+dart format --set-exit-if-changed lib test
+flutter analyze              # must report no issues
 ```
 
-## Windows portable release (single EXE)
+Test layout: unit tests (money, GST, discounts), database tests (seed,
+migration, FK, idempotency), widget tests (dashboard, POS), golden
+screenshots. A regression fix must include a regression test that fails
+without the fix.
 
-The portable release is built **on Windows** — it cannot be built
-from Linux. On a Windows 10/11 x64 machine with Flutter 3.35.7 and
-Visual Studio 2022 Build Tools (Desktop development with C++):
-
-```powershell
-powershell -ExecutionPolicy Bypass -File scripts\build_portable_windows.ps1
-```
-
-This produces `dist/windows/ROVENTIS-RETAIL-0.3.0-PORTABLE.exe` — one
-self-extracting EXE with the Flutter app embedded. Copy it to any
-Windows 10/11 computer and run it; business data lives in
-`ROVENTIS-RETAIL-DATA/` next to the EXE (or
-`%LOCALAPPDATA%\RoventisRetail` when the EXE folder is read-only).
-Full build instructions, the verification checklist, and the data
-safety rules: `docs/release/windows-portable-build.md`,
-`docs/release/windows-portable-usage.md`,
-`docs/release/windows-portable-data-safety.md`.
-
-Requirements: Flutter 3.35 stable, Dart 3.9. Windows builds need Visual
-Studio 2022 (Desktop development with C++). Android builds need the
-Android SDK + JDK 17.
-
-## Linux portable release (AppImage)
-
-The Linux release is built **on Linux**. On Ubuntu 24.04 (or a
-compatible distro) with Flutter 3.35.7, clang, ninja, GTK 3 dev
-libraries, and `appimagetool` (auto-downloaded by the script if
-missing):
+## Portable Builds
 
 ```bash
+# Linux (this host): builds + packages the AppImage
 ./scripts/build_linux_portable.sh
+
+# Windows (real Windows 10/11 machine only):
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\build_portable_windows.ps1
+# -> dist/windows/ROVENTIS-RETAIL-0.3.0-PORTABLE.exe
+
+# Unified entry point (builds for the host OS):
+./scripts/build_release.sh
 ```
 
-This produces
-`dist/releases/0.3.0+1/linux/ROVENTIS-RETAIL-0.3.0-LINUX-x86_64.AppImage`
-— one portable file, no installation, no Flutter needed on the target
-machine. Launch it with a double-click after `chmod +x`, or from a
-terminal. Business data lives in
-`$XDG_DATA_HOME/roventis-retail/` (default
-`~/.local/share/roventis-retail/`), never inside the AppImage.
-Override with `ROVENTIS_RETAIL_DATA_DIR`.
+The build scripts run format, analyze, and the full test suite before
+packaging. Release binaries are delivered through GitHub Releases, never
+committed to Git history.
 
-Target-machine requirements: FUSE (to mount the AppImage), GTK 3, and
-zenity/qarma/kdialog on `PATH` for the file dialogs. The database file
-is identical to the Windows one — back up on one OS and restore on the
-other (Settings → Backup & restore; see
-`docs/platforms/data-portability.md`). Full build and usage
-docs: `docs/release/linux-appimage-build.md`,
-`docs/release/linux-appimage-usage.md`.
+## Data and Privacy
 
-## Data portability (Windows ↔ Linux)
+- All business data stays **on the device**. There is no server, no
+  sync, and no telemetry by default.
+- Data location (Linux): `$XDG_DATA_HOME/roventis-retail/` (fallback
+  `~/.local/share/roventis-retail/`); shown in Settings → Data storage.
+- Override with the `ROVENTIS_RETAIL_DATA_DIR` environment variable.
+- Backups contain the database and product images in the clear — store
+  them where only trusted people can read them.
+- The app records payment *modes and references* only — never card
+  numbers or CVV.
+- No hardcoded secrets, no default admin password.
 
-Same database schema, same SQLite format, same integer-paise money,
-relative product-image paths — a backup made on Windows restores on
-Linux and vice versa. Validate with `PRAGMA integrity_check` before
-restoring, and never overwrite an existing database without explicit
-confirmation. See `docs/platforms/data-portability.md`.
+See [SECURITY.md](SECURITY.md) and [SUPPORT.md](SUPPORT.md).
 
-## Documentation
+## Known Limitations
 
-- Architecture: `docs/architecture/ARCHITECTURE.md`
-- Database design: `docs/database/DATABASE_DESIGN.md`
-- Design system: `docs/design/DESIGN_SYSTEM.md`
-- Roadmap: `docs/engineering/DEVELOPMENT_ROADMAP.md`
-- Environment audit: `docs/engineering/ENVIRONMENT_AUDIT.md`
-- Skill inventory: `docs/engineering/SKILL_INVENTORY.md`
-- Cross-platform architecture: `docs/platforms/cross-platform-architecture.md`
-- Windows: `docs/platforms/windows.md`
-- Linux: `docs/platforms/linux.md`
-- Data portability (Windows ↔ Linux backup/restore): `docs/platforms/data-portability.md`
-- Dependency compatibility: `docs/platforms/dependency-compatibility.md`
-- Cross-platform release checklist: `docs/release/cross-platform-release-checklist.md`
+- **Windows not verified.** The portable EXE is not built, launched, or
+  verified. Do not treat Windows as supported until a real Windows build
+  and test run is reported.
+- **FUSE mounting not tested** on the build host (no `/dev/fuse`).
+- **Cross-OS backup restore not tested** on real machines.
+- **Theme is not persisted** across restarts.
+- **Receipt preview only** — no printing (Phase 5).
+- **No authentication / RBAC yet** (Phase 8) — do not share a device
+  with untrusted users and expect access control.
+- **Inventory is basic** — stock is the append-only ledger, variant
+  stock is parent-pool only; purchasing, suppliers, and reconciliation
+  are Phase 4 (not started).
+- GST correctness is a data/configuration matter; validate tax treatment
+  with a tax professional. Passing tests are not statutory GST compliance.
 
-## Money
+## Roadmap
 
-All money is integer paise — never `double`. See
-`apps/retail_app/lib/core/money/money.dart`.
+Completed: Phases 1–3, cross-platform unification, dashboard
+live-refresh fix. Planned: Phase 4 inventory (not started), Phase 5
+printing, Phase 6 refunds/returns, Phase 7 reports, Phase 8 security/
+RBAC, Phase 9 Android, Phase 10 sync. Full detail:
+[ROADMAP.md](ROADMAP.md). No release dates are promised.
 
-## Licence
+## Contributing
 
-MIT — see `LICENSE`. No warranty; GST field coverage is not a claim of
-legal compliance. Tax settings must be verified by a qualified Indian tax
-professional before live use.
+See [CONTRIBUTING.md](CONTRIBUTING.md) — environment, branch naming,
+commit conventions, formatting, testing requirements, and the
+non-negotiable product rules (integer paise, atomic checkout, no silent
+data deletion, no card data). Issues and pull requests use the templates
+in `.github/`.
+
+## License
+
+MIT License — see [LICENSE](LICENSE). Copyright © 2026 Roventis
+Technologies.
