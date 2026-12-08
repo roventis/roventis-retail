@@ -128,6 +128,22 @@ class _PosPageState extends ConsumerState<PosPage> {
       ),
     );
     if (completed == null || !mounted) return;
+    // A successful checkout changes everything the dashboard aggregates
+    // (sales totals, bill/item counts, GST, payment-method totals,
+    // inventory value, low stock, recent sales) and the sales history.
+    // Both providers are cached FutureProviders whose only watched
+    // dependency is the (unchanging) database instance, so without an
+    // explicit invalidation they keep showing pre-sale values until the
+    // app restarts (DEFECT-1). Invalidate here, as soon as success is
+    // known and before the completion page opens, so any later visit to
+    // the dashboard or sales history re-queries the persisted records.
+    // A failed checkout never reaches this point (the payment dialog
+    // stays open), so no fictitious sale can appear; an idempotent
+    // repeat returns the original persisted sale, so re-querying can
+    // never double-count. Metrics are never fabricated — they are
+    // recomputed from the database by the providers themselves.
+    ref.invalidate(dashboardMetricsProvider);
+    ref.invalidate(salesHistoryProvider);
     final store = await ref.read(databaseProvider).getStore();
     if (!mounted) return;
     // The completion screen returns true for "New sale": only then is
