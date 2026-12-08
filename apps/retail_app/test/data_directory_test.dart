@@ -4,12 +4,20 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:path/path.dart' as p;
 import 'package:roventis_retail/core/storage/data_directory.dart';
 
+// Tests that assert Linux/POSIX path behaviour carry a markTestSkipped
+// guard on Windows: the default path context follows the host OS, so
+// POSIX expectations (absolute `/srv/...` paths, XDG data home,
+// `~/.local/share`) only hold on Linux. They still run on Linux CI.
 void main() {
   final windows = p.Context(style: p.Style.windows);
 
   Directory tempLegacy() => Directory.systemTemp.createTempSync('rr-legacy-');
 
   test('environment override (absolute POSIX path) wins', () async {
+    if (Platform.isWindows) {
+      markTestSkipped('Linux-only: POSIX absolute path resolution');
+      return;
+    }
     final legacy = tempLegacy();
     addTearDown(() => legacy.deleteSync(recursive: true));
     final resolved = await DataDirectory.resolve(
@@ -129,6 +137,12 @@ void main() {
   });
 
   test('database file and images directory paths', () {
+    if (Platform.isWindows) {
+      markTestSkipped(
+        'Linux-only: POSIX path joining for database/images paths',
+      );
+      return;
+    }
     final base = Directory('/srv/shop/data');
     expect(
       DataDirectory.databaseFile(base).path,
@@ -187,6 +201,12 @@ void main() {
   );
 
   test('portable and environment modes use the database subdirectory', () {
+    if (Platform.isWindows) {
+      markTestSkipped(
+        'Linux-only: POSIX path joining for the database subdirectory',
+      );
+      return;
+    }
     final base = Directory('/srv/shop/data');
     expect(
       DataDirectory.databaseFile(base, null, DataDirectoryMode.portable).path,
@@ -208,6 +228,10 @@ void main() {
   });
 
   test('standard mode on Linux uses the XDG data home', () async {
+    if (Platform.isWindows) {
+      markTestSkipped('Linux-only: XDG_DATA_HOME resolution');
+      return;
+    }
     final legacy = tempLegacy();
     addTearDown(() => legacy.deleteSync(recursive: true));
     final resolved = await DataDirectory.resolve(
@@ -227,6 +251,10 @@ void main() {
   });
 
   test('standard mode on Linux falls back to ~/.local/share', () async {
+    if (Platform.isWindows) {
+      markTestSkipped('Linux-only: HOME-based ~/.local/share fallback');
+      return;
+    }
     final legacy = tempLegacy();
     addTearDown(() => legacy.deleteSync(recursive: true));
     final resolved = await DataDirectory.resolve(
@@ -239,6 +267,10 @@ void main() {
   });
 
   test('relative or empty XDG_DATA_HOME is ignored on Linux', () async {
+    if (Platform.isWindows) {
+      markTestSkipped('Linux-only: XDG_DATA_HOME validation');
+      return;
+    }
     final legacy = tempLegacy();
     addTearDown(() => legacy.deleteSync(recursive: true));
     for (final xdg in ['relative/path', '   ', '']) {
@@ -271,6 +303,10 @@ void main() {
   );
 
   test('environment override wins on Linux', () async {
+    if (Platform.isWindows) {
+      markTestSkipped('Linux-only: environment override with a POSIX path');
+      return;
+    }
     final legacy = tempLegacy();
     addTearDown(() => legacy.deleteSync(recursive: true));
     final resolved = await DataDirectory.resolve(
@@ -286,6 +322,10 @@ void main() {
   });
 
   test('portable layout is detected (POSIX paths)', () async {
+    if (Platform.isWindows) {
+      markTestSkipped('Linux-only: POSIX portable layout detection');
+      return;
+    }
     final legacy = tempLegacy();
     addTearDown(() => legacy.deleteSync(recursive: true));
     final resolved = await DataDirectory.resolve(

@@ -1,3 +1,14 @@
+// Goldens are rendered on Linux; Windows font rendering differs, so the
+// pixel comparison fails even though the screens are correct. Linux CI
+// covers all goldens. This file contains only golden tests, so the whole
+// file is skipped on Windows.
+@OnPlatform({
+  'windows': Skip(
+    'Goldens are rendered on Linux; Windows font rendering differs — Linux CI covers all goldens.',
+  ),
+})
+library;
+
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -34,6 +45,9 @@ import 'test_setup.dart';
 /// metrics computation itself is covered by
 /// test/sales_dashboard_test.dart. Rendered dates use the ambient local
 /// timezone (America/Los_Angeles on this host), like any on-screen date.
+/// The goldens were rendered in that timezone, so run with
+/// TZ=America/Los_Angeles — CI pins it — when the host timezone differs,
+/// or the four sale-time goldens will mismatch by the offset.
 void main() {
   ensureSqlite3ForTests();
 

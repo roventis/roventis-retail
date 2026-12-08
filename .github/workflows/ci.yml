@@ -34,6 +34,13 @@ jobs:
     name: Linux — validate & build
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    # The Phase 3 goldens render sale dates in the ambient local timezone
+    # and were rendered in America/Los_Angeles; the runners default to
+    # UTC, which shifts the four sale-time goldens by 8 hours. Pin the
+    # timezone so the golden comparison runs in the environment the
+    # reference images were made in.
+    env:
+      TZ: America/Los_Angeles
     defaults:
       run:
         working-directory: apps/retail_app
@@ -42,8 +49,23 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Install Linux desktop dependencies
+        # apt-get update stalled with no output for the full 30-minute job
+        # timeout on run 48105017756 (a runner-side apt/mirror stall, not
+        # app code). Bound the step and retry the update once instead of
+        # burning the whole job timeout on a hung package index.
+        timeout-minutes: 10
         run: |
-          sudo apt-get update
+          for attempt in 1 2; do
+            if timeout 240 sudo apt-get update; then
+              break
+            fi
+            echo "apt-get update failed or timed out (attempt $attempt of 2); retrying in 10s..."
+            sleep 10
+            if [ "$attempt" = 2 ]; then
+              echo "apt-get update failed twice; giving up."
+              exit 1
+            fi
+          done
           sudo apt-get install -y \
             libgtk-3-dev \
             cmake \

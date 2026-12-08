@@ -1,3 +1,14 @@
+// Goldens are rendered on Linux; Windows font rendering differs, so the
+// pixel comparison fails even though the screens are correct. Linux CI
+// covers all goldens. This file contains only golden tests, so the whole
+// file is skipped on Windows.
+@OnPlatform({
+  'windows': Skip(
+    'Goldens are rendered on Linux; Windows font rendering differs — Linux CI covers all goldens.',
+  ),
+})
+library;
+
 import 'dart:io';
 
 import 'package:flutter/material.dart';
