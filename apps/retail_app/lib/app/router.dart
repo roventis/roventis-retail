@@ -9,6 +9,8 @@ import '../features/pos/pos_page.dart';
 import '../features/products/product_detail_page.dart';
 import '../features/products/product_form_page.dart';
 import '../features/products/products_page.dart';
+import '../features/sales/sale_detail_page.dart';
+import '../features/sales/sales_history_page.dart';
 import '../features/settings/settings_page.dart';
 import '../features/taxonomy/brands_page.dart';
 import '../features/taxonomy/categories_page.dart';
@@ -86,16 +88,12 @@ final appRouter = GoRouter(
         ),
         GoRoute(
           path: '/sales',
-          builder: (context, state) => const Scaffold(
-            body: ComingSoonPage(
-              title: 'Sales',
-              phase: 6,
-              description:
-                  'Sales history, refunds, returns and cash register '
-                  'sessions arrive in Phase 6, after the Phase 3 checkout '
-                  'engine records real sales.',
-            ),
-          ),
+          builder: (context, state) => const SalesHistoryPage(),
+        ),
+        GoRoute(
+          path: '/sales/:id',
+          builder: (context, state) =>
+              SaleDetailPage(saleId: state.pathParameters['id']!),
         ),
         GoRoute(
           path: '/reports',

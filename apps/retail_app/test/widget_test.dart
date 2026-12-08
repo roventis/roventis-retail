@@ -57,7 +57,9 @@ void main() {
       expect(find.text('Point of Sale'), findsOneWidget);
       // Products are alphabetical; Tata Salt sits below the fold, so
       // search for it first (also exercises the search path).
-      await tester.enterText(find.byType(TextField), 'Tata Salt');
+      // The search box is the first TextField: the POS page now also
+      // has a barcode field (Phase 3).
+      await tester.enterText(find.byType(TextField).first, 'Tata Salt');
       await tester.pumpAndSettle();
       expect(find.text('Tata Salt 1 kg'), findsOneWidget);
 
@@ -73,7 +75,7 @@ void main() {
       expect(find.textContaining('₹28.00'), findsWidgets);
     });
 
-    testWidgets('POS checkout button explains Phase 3', (tester) async {
+    testWidgets('POS checkout button opens the payment dialog', (tester) async {
       final db = await _seededDb();
       addTearDown(db.close);
 
@@ -84,7 +86,7 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      await tester.enterText(find.byType(TextField), 'Tata Salt');
+      await tester.enterText(find.byType(TextField).first, 'Tata Salt');
       await tester.pumpAndSettle();
       await tester.tap(find.text('Tata Salt 1 kg'));
       await tester.pumpAndSettle();
@@ -94,7 +96,10 @@ void main() {
       await tester.tap(find.textContaining('Charge'));
       await tester.pumpAndSettle();
 
-      expect(find.text('Checkout arrives in Phase 3'), findsOneWidget);
+      // Phase 3: checkout is live — Charge opens the payment dialog,
+      // not the old "Checkout arrives in Phase 3" placeholder.
+      expect(find.text('Payment'), findsOneWidget);
+      expect(find.text('Amount due'), findsOneWidget);
     });
   });
 }

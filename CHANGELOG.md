@@ -3,6 +3,66 @@
 All notable changes, per phase. Versions follow the phase plan, not SemVer
 hype: 0.1.0 is the Phase 1 foundation.
 
+## [0.3.0] — 2026-12-08 — Phase 3: Atomic POS Checkout & GST Billing
+
+### Added
+- Drift/SQLite schema v3 with additive migration from v2 (no data loss):
+  `sales`, `sale_items`, `payments`, `invoice_counters`; genuine v2
+  fixture (`test/fixtures/v2_demo.db`) proves the migration preserves
+  all demo data (12 products, 795,000 milli-units stock)
+- GST calculation engine in integer paise: inclusive extraction and
+  exclusive tax, half-up rounding, CGST/SGST split and IGST, rates in
+  basis points from `tax_profiles` (seeded 0/5/12/18%; 28% is
+  user-creatable, not seeded), tax snapshots on every sale item so
+  historical invoices never change when a tax profile is edited
+- Discounts: fixed/percent item and bill discounts, clamped, bill
+  discount allocated proportionally with largest-remainder distribution
+  (allocations sum exactly); no bill-level rupee rounding
+- `CheckoutService`: single atomic Drift transaction — validate
+  products/variants/tax live, recalculate bill, validate stock and
+  payments, allocate sequential invoice numbers (`RVT/2026-27/000001`,
+  prefix setting `invoice_prefix`), insert sale + items + payments +
+  stock movements + audit, return the persisted sale; idempotency key
+  with DB unique constraint (duplicate returns the original sale, no
+  second deduction); whole-transaction retry on SQLite busy/locked
+- POS checkout UI: real Riverpod cart (merge on duplicate, quantity
+  +/-/remove, per-line and bill discounts, live GST breakdown),
+  intra-state (CGST+SGST) / inter-state (IGST, requires 2-digit
+  customer state code) toggle, barcode + search + category grid with
+  live stock, payment dialog with cash/UPI/card and split tenders,
+  live change-due, manual-confirmation wording (no gateway), sale
+  completion screen and on-screen receipt preview from persisted
+  snapshots only
+- Sales history (`/sales` + `/sales/:id`): invoice/customer search,
+  date and payment-method filters, sale detail with lines, tax,
+  payments and stock-ledger reference; daily dashboard now fed by real
+  persisted sales (today's sales, bills, discounts, GST collected,
+  cash/UPI/card, recent sales) with local-day boundaries and honest
+  zero empty states
+- 107 net new tests (240 total, all passing); 8 Phase 3 golden
+  screenshots; Phase 1 dashboard/POS goldens regenerated for the new UI
+
+### Changed
+- `test/widget_test.dart`: POS checkout button now opens the live
+  payment dialog instead of the "Checkout arrives in Phase 3"
+  placeholder; search-field finder scoped to the first TextField (the
+  POS page now has a barcode field too)
+- `test/cart_test.dart`: rewritten for the new cart API (same behaviors
+  plus discount/stock/supply/key coverage)
+- Dashboard metric label `TRANSACTIONS` → `BILLS` (the long word broke
+  mid-word on phone-width cards)
+- POS cart lines restructured to two rows (name + total, then price ×
+  qty + controls) — the ListTile layout squeezed names into a 4-line wrap
+- Corrected two seeded-data facts: tax profiles seeded are 0/5/12/18%
+  only (28% is not seeded); `DATABASE_DESIGN.md` rounding section now
+  describes the as-built policy (round-off always 0)
+
+### Not in this release
+- Held bills (listed in the roadmap's Phase 3 line) were not in the
+  Phase 3 brief's scope and were not built; no hold/park-bill UI exists
+- No printing (Phase 5), no refunds/returns (Phase 6), no variant stock
+  balances (Phase 4 — variant sales draw from the parent product pool)
+
 ## [0.2.0] — 2026-12-08 — Phase 2: Product Catalog & Barcode Management
 
 ### Added

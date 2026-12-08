@@ -7,28 +7,30 @@ synchronisation-ready.
 - **Platforms:** Windows 10/11 Desktop + Android (shared Flutter codebase)
 - **Language:** Dart · **Framework:** Flutter 3.35
 - **Currency:** INR (₹) · **Locale:** English (India)
-- **Version:** 0.2.0 (Phase 2 — product catalog & barcode)
+- **Version:** 0.3.0 (Phase 3 — atomic POS checkout & GST billing)
 
 ## Status
 
-**Phase 2 complete (2026-12-08) — PASSED WITH LIMITATIONS.** See
-[`docs/releases/PHASE_2_COMPLETION_REPORT.md`](docs/releases/PHASE_2_COMPLETION_REPORT.md).
+**Phase 3 complete (2026-12-08) — PASSED WITH LIMITATIONS.** See
+[`docs/releases/PHASE_3_COMPLETION_REPORT.md`](docs/releases/PHASE_3_COMPLETION_REPORT.md).
 
-What works now: everything from Phase 1, plus a full product catalog
-(create/view/edit/archive, variants, SKU registry, multiple barcodes
-with GS1 validation, categories, brands, HSN classifications, GST tax
-profiles), a Windows HID barcode-scanner test screen (simulated wedge
-input — no physical scanner verified), CSV import (all-or-nothing,
-row-level errors) and export (formula-injection-safe), product images
-stored in the app data directory, and a v1→v2 database migration that
-preserves all demo data.
+What works now: everything from Phases 1–2, plus a functional POS
+checkout: real cart with item/bill discounts, integer-paise GST
+calculation (inclusive/exclusive, CGST/SGST/IGST), cash/UPI/card and
+split tender recording (manually confirmed — no gateway), atomic
+idempotent checkout with sequential invoice numbers
+(`RVT/2026-27/000001`), transactional stock deduction through the
+stock-movement ledger, sale completion screen with on-screen receipt
+preview, sales history, and a daily sales dashboard fed by real
+persisted sales. Database schema v3 with a verified v2→v3 migration
+that preserves all demo data.
 
-What does **not** work yet: checkout (Phase 3), inventory/purchases
-(Phase 4), printing (Phase 5), sales/returns (Phase 6), reports
-(Phase 7), security/RBAC (Phase 8), Android companion completion
-(Phase 9), sync (Phase 10). Those screens show an honest
-"coming in Phase N" state — nothing is faked. The Windows build was
-not run on this Linux host, and no physical scanner was tested.
+What does **not** work yet: inventory/purchases (Phase 4), printing
+(Phase 5), refunds/returns (Phase 6), reports (Phase 7),
+security/RBAC (Phase 8), Android companion completion (Phase 9), sync
+(Phase 10). Those screens show an honest "coming in Phase N" state —
+nothing is faked. The Windows build was not run on this Linux host,
+and no physical scanner or printer was tested.
 
 ## Quick start
 

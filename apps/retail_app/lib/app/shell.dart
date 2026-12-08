@@ -52,12 +52,7 @@ const kNavItems = [
     icon: Icons.warehouse_outlined,
     phaseNote: 'Phase 4',
   ),
-  NavItem(
-    path: '/sales',
-    label: 'Sales',
-    icon: Icons.receipt_long_outlined,
-    phaseNote: 'Phase 6',
-  ),
+  NavItem(path: '/sales', label: 'Sales', icon: Icons.receipt_long_outlined),
   NavItem(
     path: '/reports',
     label: 'Reports',
@@ -168,7 +163,7 @@ class AppShell extends StatelessWidget {
                                 ),
                               ),
                               Text(
-                                'RETAIL  •  v0.2.0',
+                                'RETAIL  •  v0.3.0',
                                 style: TextStyle(
                                   color: AppColors.sidebarText,
                                   fontSize: 11,

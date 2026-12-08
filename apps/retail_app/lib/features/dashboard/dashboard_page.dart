@@ -4,7 +4,10 @@ import 'package:go_router/go_router.dart';
 
 import '../../app/providers.dart';
 import '../../app/theme/tokens.dart';
+import '../../core/money/money.dart';
 import '../../shared/widgets/app_widgets.dart';
+import '../sales/sale_detail_page.dart';
+import '../sales/sale_format.dart';
 
 class DashboardPage extends ConsumerWidget {
   const DashboardPage({super.key});
@@ -54,9 +57,9 @@ class DashboardPage extends ConsumerWidget {
                           title: const Text('Demonstration data'),
                           subtitle: const Text(
                             'These products and stock levels are sample data '
-                            'seeded for Phase 1. Sales figures start in '
-                            'Phase 3 — they are ₹0 today because no sale has '
-                            'been recorded, not because data is missing.',
+                            'seeded for Phase 1. Sales figures below are '
+                            'live — they show today\'s recorded sales, '
+                            'discounts, GST and payment methods.',
                           ),
                           trailing: TextButton(
                             onPressed: () => context.go('/onboarding'),
@@ -81,10 +84,9 @@ class DashboardPage extends ConsumerWidget {
                               const SizedBox(height: AppSpacing.sm),
                               const Text(
                                 'These products and stock levels are sample '
-                                'data seeded for Phase 1. Sales figures start '
-                                'in Phase 3 — they are ₹0 today because no '
-                                'sale has been recorded, not because data is '
-                                'missing.',
+                                'data seeded for Phase 1. Sales figures below '
+                                'are live — they show today\'s recorded '
+                                'sales, discounts, GST and payment methods.',
                                 style: AppText.body,
                               ),
                               const SizedBox(height: AppSpacing.sm),
@@ -117,14 +119,17 @@ class DashboardPage extends ConsumerWidget {
                   MetricCard(
                     label: "TODAY'S SALES",
                     value: m.todaySales.format(),
-                    subtitle: 'Sales start in Phase 3',
+                    subtitle: m.transactionsToday == 0
+                        ? 'No sales recorded today'
+                        : '${m.itemsSoldToday} items sold',
                     icon: Icons.payments_outlined,
                     accentColor: AppColors.accent,
                   ),
                   MetricCard(
-                    // Short label: 'TRANSACTIONS TODAY' broke mid-word on
-                    // phone-width cards; the subtitle carries the detail.
-                    label: 'TRANSACTIONS',
+                    // Short label: 'TRANSACTIONS' broke mid-word on
+                    // phone-width cards ('TRANSACTION S'); the subtitle
+                    // carries the detail.
+                    label: 'BILLS',
                     value: '${m.transactionsToday}',
                     subtitle: '${m.transactionsToday} bills',
                     icon: Icons.receipt_long_outlined,
@@ -148,6 +153,21 @@ class DashboardPage extends ConsumerWidget {
                   ),
                 ][index],
               ),
+              const SizedBox(height: AppSpacing.sectionGap),
+              if (isWide)
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(flex: 3, child: _TodayBreakdownCard(m: m)),
+                    const SizedBox(width: AppSpacing.cardGap),
+                    Expanded(flex: 2, child: _RecentSalesCard(m: m)),
+                  ],
+                )
+              else ...[
+                _TodayBreakdownCard(m: m),
+                const SizedBox(height: AppSpacing.cardGap),
+                _RecentSalesCard(m: m),
+              ],
               const SizedBox(height: AppSpacing.sectionGap),
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -234,6 +254,130 @@ class DashboardPage extends ConsumerWidget {
               ),
             ],
           ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Today's discounts, GST and payment-method totals from the persisted
+/// sales summary. Zero values are real — no sales yet today means ₹0.
+class _TodayBreakdownCard extends StatelessWidget {
+  final DashboardMetrics m;
+
+  const _TodayBreakdownCard({required this.m});
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(AppSpacing.lg),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text("Today's sales breakdown", style: AppText.h2),
+            const SizedBox(height: AppSpacing.xs),
+            const Text(
+              'Local day · discounts, GST and payments from recorded sales',
+              style: AppText.bodySmall,
+            ),
+            const SizedBox(height: AppSpacing.lg),
+            if (m.transactionsToday == 0)
+              const Text(
+                'No sales recorded today yet. Complete a sale in POS to see '
+                'figures here.',
+                style: AppText.bodySmall,
+              )
+            else ...[
+              _BreakdownRow(
+                label: 'Discounts given',
+                value: m.totalDiscountsToday,
+              ),
+              _BreakdownRow(label: 'GST collected', value: m.totalGstToday),
+              _BreakdownRow(label: 'Cash recorded', value: m.cashToday),
+              _BreakdownRow(label: 'UPI recorded', value: m.upiToday),
+              _BreakdownRow(label: 'Card recorded', value: m.cardToday),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _BreakdownRow extends StatelessWidget {
+  final String label;
+  final Money value;
+
+  const _BreakdownRow({required this.label, required this.value});
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Text(label, style: AppText.body),
+          Text(value.format(), style: AppText.body),
+        ],
+      ),
+    );
+  }
+}
+
+/// Latest recorded sales, newest first. Tapping a sale opens its detail.
+class _RecentSalesCard extends StatelessWidget {
+  final DashboardMetrics m;
+
+  const _RecentSalesCard({required this.m});
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(AppSpacing.lg),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text('Recent sales', style: AppText.h2),
+            const SizedBox(height: AppSpacing.sm),
+            if (m.recentSales.isEmpty)
+              const Text('No sales recorded yet.', style: AppText.bodySmall)
+            else
+              for (final sale in m.recentSales)
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: const Icon(Icons.receipt_outlined),
+                  title: Text(sale.invoiceNumber, style: AppText.body),
+                  subtitle: Text(
+                    [
+                      formatSaleDateTime(sale.createdAt),
+                      ...?(m.recentPaymentMethods[sale.id]?.map(
+                        paymentMethodLabel,
+                      )),
+                    ].join(' · '),
+                    style: AppText.bodySmall,
+                  ),
+                  trailing: Text(
+                    Money(sale.grandTotalPaise).format(),
+                    style: AppText.body,
+                  ),
+                  onTap: () {
+                    Navigator.of(context).push(
+                      MaterialPageRoute(
+                        builder: (_) => SaleDetailPage(saleId: sale.id),
+                      ),
+                    );
+                  },
+                ),
+            const SizedBox(height: AppSpacing.sm),
+            AppButton(
+              label: 'View all sales',
+              kind: AppButtonKind.secondary,
+              onPressed: () => context.go('/sales'),
+            ),
+          ],
         ),
       ),
     );

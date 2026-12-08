@@ -6,8 +6,10 @@ import 'package:roventis_retail/core/database/app_database.dart';
 
 import 'test_setup.dart';
 
-/// Migration v1 -> v2 against a genuine Phase 1 database file
+/// Migration v1 -> v3 (via v2) against a genuine Phase 1 database file
 /// (test/fixtures/v1_demo.db — 12 demo products, user_version = 1).
+/// The v1 -> v2 step is unchanged; the database now lands on schema v3,
+/// which adds the empty sales tables on top of the preserved v2 data.
 void main() {
   setUpAll(ensureSqlite3ForTests);
 
@@ -29,9 +31,14 @@ void main() {
     await tempDir.delete(recursive: true);
   });
 
-  test('v1 database upgrades to v2', () async {
+  test('v1 database upgrades to v3', () async {
     final version = await db.customSelect('PRAGMA user_version').getSingle();
-    expect(version.read<int>('user_version'), 2);
+    expect(version.read<int>('user_version'), 3);
+    // v3 sales tables exist and start empty on a migrated database.
+    expect((await db.select(db.sales).get()).isEmpty, isTrue);
+    expect((await db.select(db.saleItems).get()).isEmpty, isTrue);
+    expect((await db.select(db.payments).get()).isEmpty, isTrue);
+    expect((await db.select(db.invoiceCounters).get()).isEmpty, isTrue);
   });
 
   test('migration preserves all v1 data', () async {
@@ -126,7 +133,7 @@ void main() {
     );
   });
 
-  test('fresh v2 database seeds brands, HSN and registry', () async {
+  test('fresh v3 database seeds brands, HSN and registry', () async {
     final fresh = AppDatabase.memory();
     addTearDown(fresh.close);
     await fresh.seedIfEmpty();

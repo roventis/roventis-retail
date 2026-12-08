@@ -8374,6 +8374,3196 @@ class AuditLogCompanion extends UpdateCompanion<AuditLogData> {
   }
 }
 
+class $SalesTable extends Sales with TableInfo<$SalesTable, Sale> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SalesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _storeIdMeta = const VerificationMeta(
+    'storeId',
+  );
+  @override
+  late final GeneratedColumn<String> storeId = GeneratedColumn<String>(
+    'store_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES stores (id)',
+    ),
+  );
+  static const VerificationMeta _invoiceNumberMeta = const VerificationMeta(
+    'invoiceNumber',
+  );
+  @override
+  late final GeneratedColumn<String> invoiceNumber = GeneratedColumn<String>(
+    'invoice_number',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('UNIQUE'),
+  );
+  static const VerificationMeta _financialYearMeta = const VerificationMeta(
+    'financialYear',
+  );
+  @override
+  late final GeneratedColumn<String> financialYear = GeneratedColumn<String>(
+    'financial_year',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _invoiceSeriesMeta = const VerificationMeta(
+    'invoiceSeries',
+  );
+  @override
+  late final GeneratedColumn<String> invoiceSeries = GeneratedColumn<String>(
+    'invoice_series',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _customerNameMeta = const VerificationMeta(
+    'customerName',
+  );
+  @override
+  late final GeneratedColumn<String> customerName = GeneratedColumn<String>(
+    'customer_name',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _subtotalPaiseMeta = const VerificationMeta(
+    'subtotalPaise',
+  );
+  @override
+  late final GeneratedColumn<int> subtotalPaise = GeneratedColumn<int>(
+    'subtotal_paise',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _itemDiscountPaiseMeta = const VerificationMeta(
+    'itemDiscountPaise',
+  );
+  @override
+  late final GeneratedColumn<int> itemDiscountPaise = GeneratedColumn<int>(
+    'item_discount_paise',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _billDiscountPaiseMeta = const VerificationMeta(
+    'billDiscountPaise',
+  );
+  @override
+  late final GeneratedColumn<int> billDiscountPaise = GeneratedColumn<int>(
+    'bill_discount_paise',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _taxablePaiseMeta = const VerificationMeta(
+    'taxablePaise',
+  );
+  @override
+  late final GeneratedColumn<int> taxablePaise = GeneratedColumn<int>(
+    'taxable_paise',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _cgstPaiseMeta = const VerificationMeta(
+    'cgstPaise',
+  );
+  @override
+  late final GeneratedColumn<int> cgstPaise = GeneratedColumn<int>(
+    'cgst_paise',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _sgstPaiseMeta = const VerificationMeta(
+    'sgstPaise',
+  );
+  @override
+  late final GeneratedColumn<int> sgstPaise = GeneratedColumn<int>(
+    'sgst_paise',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _igstPaiseMeta = const VerificationMeta(
+    'igstPaise',
+  );
+  @override
+  late final GeneratedColumn<int> igstPaise = GeneratedColumn<int>(
+    'igst_paise',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _totalTaxPaiseMeta = const VerificationMeta(
+    'totalTaxPaise',
+  );
+  @override
+  late final GeneratedColumn<int> totalTaxPaise = GeneratedColumn<int>(
+    'total_tax_paise',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _roundOffPaiseMeta = const VerificationMeta(
+    'roundOffPaise',
+  );
+  @override
+  late final GeneratedColumn<int> roundOffPaise = GeneratedColumn<int>(
+    'round_off_paise',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _grandTotalPaiseMeta = const VerificationMeta(
+    'grandTotalPaise',
+  );
+  @override
+  late final GeneratedColumn<int> grandTotalPaise = GeneratedColumn<int>(
+    'grand_total_paise',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _paidPaiseMeta = const VerificationMeta(
+    'paidPaise',
+  );
+  @override
+  late final GeneratedColumn<int> paidPaise = GeneratedColumn<int>(
+    'paid_paise',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _paymentStatusMeta = const VerificationMeta(
+    'paymentStatus',
+  );
+  @override
+  late final GeneratedColumn<String> paymentStatus = GeneratedColumn<String>(
+    'payment_status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('paid'),
+  );
+  static const VerificationMeta _saleStatusMeta = const VerificationMeta(
+    'saleStatus',
+  );
+  @override
+  late final GeneratedColumn<String> saleStatus = GeneratedColumn<String>(
+    'sale_status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('completed'),
+  );
+  static const VerificationMeta _idempotencyKeyMeta = const VerificationMeta(
+    'idempotencyKey',
+  );
+  @override
+  late final GeneratedColumn<String> idempotencyKey = GeneratedColumn<String>(
+    'idempotency_key',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways('UNIQUE'),
+  );
+  static const VerificationMeta _supplyTypeMeta = const VerificationMeta(
+    'supplyType',
+  );
+  @override
+  late final GeneratedColumn<String> supplyType = GeneratedColumn<String>(
+    'supply_type',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('intra'),
+  );
+  static const VerificationMeta _storeStateCodeMeta = const VerificationMeta(
+    'storeStateCode',
+  );
+  @override
+  late final GeneratedColumn<String> storeStateCode = GeneratedColumn<String>(
+    'store_state_code',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _customerStateCodeMeta = const VerificationMeta(
+    'customerStateCode',
+  );
+  @override
+  late final GeneratedColumn<String> customerStateCode =
+      GeneratedColumn<String>(
+        'customer_state_code',
+        aliasedName,
+        true,
+        type: DriftSqlType.string,
+        requiredDuringInsert: false,
+      );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    storeId,
+    invoiceNumber,
+    financialYear,
+    invoiceSeries,
+    customerName,
+    subtotalPaise,
+    itemDiscountPaise,
+    billDiscountPaise,
+    taxablePaise,
+    cgstPaise,
+    sgstPaise,
+    igstPaise,
+    totalTaxPaise,
+    roundOffPaise,
+    grandTotalPaise,
+    paidPaise,
+    paymentStatus,
+    saleStatus,
+    idempotencyKey,
+    supplyType,
+    storeStateCode,
+    customerStateCode,
+    createdAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'sales';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<Sale> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('store_id')) {
+      context.handle(
+        _storeIdMeta,
+        storeId.isAcceptableOrUnknown(data['store_id']!, _storeIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_storeIdMeta);
+    }
+    if (data.containsKey('invoice_number')) {
+      context.handle(
+        _invoiceNumberMeta,
+        invoiceNumber.isAcceptableOrUnknown(
+          data['invoice_number']!,
+          _invoiceNumberMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_invoiceNumberMeta);
+    }
+    if (data.containsKey('financial_year')) {
+      context.handle(
+        _financialYearMeta,
+        financialYear.isAcceptableOrUnknown(
+          data['financial_year']!,
+          _financialYearMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_financialYearMeta);
+    }
+    if (data.containsKey('invoice_series')) {
+      context.handle(
+        _invoiceSeriesMeta,
+        invoiceSeries.isAcceptableOrUnknown(
+          data['invoice_series']!,
+          _invoiceSeriesMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_invoiceSeriesMeta);
+    }
+    if (data.containsKey('customer_name')) {
+      context.handle(
+        _customerNameMeta,
+        customerName.isAcceptableOrUnknown(
+          data['customer_name']!,
+          _customerNameMeta,
+        ),
+      );
+    }
+    if (data.containsKey('subtotal_paise')) {
+      context.handle(
+        _subtotalPaiseMeta,
+        subtotalPaise.isAcceptableOrUnknown(
+          data['subtotal_paise']!,
+          _subtotalPaiseMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_subtotalPaiseMeta);
+    }
+    if (data.containsKey('item_discount_paise')) {
+      context.handle(
+        _itemDiscountPaiseMeta,
+        itemDiscountPaise.isAcceptableOrUnknown(
+          data['item_discount_paise']!,
+          _itemDiscountPaiseMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_itemDiscountPaiseMeta);
+    }
+    if (data.containsKey('bill_discount_paise')) {
+      context.handle(
+        _billDiscountPaiseMeta,
+        billDiscountPaise.isAcceptableOrUnknown(
+          data['bill_discount_paise']!,
+          _billDiscountPaiseMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_billDiscountPaiseMeta);
+    }
+    if (data.containsKey('taxable_paise')) {
+      context.handle(
+        _taxablePaiseMeta,
+        taxablePaise.isAcceptableOrUnknown(
+          data['taxable_paise']!,
+          _taxablePaiseMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_taxablePaiseMeta);
+    }
+    if (data.containsKey('cgst_paise')) {
+      context.handle(
+        _cgstPaiseMeta,
+        cgstPaise.isAcceptableOrUnknown(data['cgst_paise']!, _cgstPaiseMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_cgstPaiseMeta);
+    }
+    if (data.containsKey('sgst_paise')) {
+      context.handle(
+        _sgstPaiseMeta,
+        sgstPaise.isAcceptableOrUnknown(data['sgst_paise']!, _sgstPaiseMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_sgstPaiseMeta);
+    }
+    if (data.containsKey('igst_paise')) {
+      context.handle(
+        _igstPaiseMeta,
+        igstPaise.isAcceptableOrUnknown(data['igst_paise']!, _igstPaiseMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_igstPaiseMeta);
+    }
+    if (data.containsKey('total_tax_paise')) {
+      context.handle(
+        _totalTaxPaiseMeta,
+        totalTaxPaise.isAcceptableOrUnknown(
+          data['total_tax_paise']!,
+          _totalTaxPaiseMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_totalTaxPaiseMeta);
+    }
+    if (data.containsKey('round_off_paise')) {
+      context.handle(
+        _roundOffPaiseMeta,
+        roundOffPaise.isAcceptableOrUnknown(
+          data['round_off_paise']!,
+          _roundOffPaiseMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_roundOffPaiseMeta);
+    }
+    if (data.containsKey('grand_total_paise')) {
+      context.handle(
+        _grandTotalPaiseMeta,
+        grandTotalPaise.isAcceptableOrUnknown(
+          data['grand_total_paise']!,
+          _grandTotalPaiseMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_grandTotalPaiseMeta);
+    }
+    if (data.containsKey('paid_paise')) {
+      context.handle(
+        _paidPaiseMeta,
+        paidPaise.isAcceptableOrUnknown(data['paid_paise']!, _paidPaiseMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_paidPaiseMeta);
+    }
+    if (data.containsKey('payment_status')) {
+      context.handle(
+        _paymentStatusMeta,
+        paymentStatus.isAcceptableOrUnknown(
+          data['payment_status']!,
+          _paymentStatusMeta,
+        ),
+      );
+    }
+    if (data.containsKey('sale_status')) {
+      context.handle(
+        _saleStatusMeta,
+        saleStatus.isAcceptableOrUnknown(data['sale_status']!, _saleStatusMeta),
+      );
+    }
+    if (data.containsKey('idempotency_key')) {
+      context.handle(
+        _idempotencyKeyMeta,
+        idempotencyKey.isAcceptableOrUnknown(
+          data['idempotency_key']!,
+          _idempotencyKeyMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_idempotencyKeyMeta);
+    }
+    if (data.containsKey('supply_type')) {
+      context.handle(
+        _supplyTypeMeta,
+        supplyType.isAcceptableOrUnknown(data['supply_type']!, _supplyTypeMeta),
+      );
+    }
+    if (data.containsKey('store_state_code')) {
+      context.handle(
+        _storeStateCodeMeta,
+        storeStateCode.isAcceptableOrUnknown(
+          data['store_state_code']!,
+          _storeStateCodeMeta,
+        ),
+      );
+    }
+    if (data.containsKey('customer_state_code')) {
+      context.handle(
+        _customerStateCodeMeta,
+        customerStateCode.isAcceptableOrUnknown(
+          data['customer_state_code']!,
+          _customerStateCodeMeta,
+        ),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  Sale map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return Sale(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      storeId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}store_id'],
+      )!,
+      invoiceNumber: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}invoice_number'],
+      )!,
+      financialYear: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}financial_year'],
+      )!,
+      invoiceSeries: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}invoice_series'],
+      )!,
+      customerName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}customer_name'],
+      ),
+      subtotalPaise: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}subtotal_paise'],
+      )!,
+      itemDiscountPaise: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}item_discount_paise'],
+      )!,
+      billDiscountPaise: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}bill_discount_paise'],
+      )!,
+      taxablePaise: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}taxable_paise'],
+      )!,
+      cgstPaise: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}cgst_paise'],
+      )!,
+      sgstPaise: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}sgst_paise'],
+      )!,
+      igstPaise: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}igst_paise'],
+      )!,
+      totalTaxPaise: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}total_tax_paise'],
+      )!,
+      roundOffPaise: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}round_off_paise'],
+      )!,
+      grandTotalPaise: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}grand_total_paise'],
+      )!,
+      paidPaise: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}paid_paise'],
+      )!,
+      paymentStatus: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}payment_status'],
+      )!,
+      saleStatus: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}sale_status'],
+      )!,
+      idempotencyKey: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}idempotency_key'],
+      )!,
+      supplyType: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}supply_type'],
+      )!,
+      storeStateCode: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}store_state_code'],
+      ),
+      customerStateCode: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}customer_state_code'],
+      ),
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+    );
+  }
+
+  @override
+  $SalesTable createAlias(String alias) {
+    return $SalesTable(attachedDatabase, alias);
+  }
+}
+
+class Sale extends DataClass implements Insertable<Sale> {
+  final String id;
+  final String storeId;
+  final String invoiceNumber;
+  final String financialYear;
+  final String invoiceSeries;
+  final String? customerName;
+  final int subtotalPaise;
+  final int itemDiscountPaise;
+  final int billDiscountPaise;
+  final int taxablePaise;
+  final int cgstPaise;
+  final int sgstPaise;
+  final int igstPaise;
+  final int totalTaxPaise;
+  final int roundOffPaise;
+  final int grandTotalPaise;
+  final int paidPaise;
+  final String paymentStatus;
+  final String saleStatus;
+  final String idempotencyKey;
+  final String supplyType;
+  final String? storeStateCode;
+  final String? customerStateCode;
+  final DateTime createdAt;
+  const Sale({
+    required this.id,
+    required this.storeId,
+    required this.invoiceNumber,
+    required this.financialYear,
+    required this.invoiceSeries,
+    this.customerName,
+    required this.subtotalPaise,
+    required this.itemDiscountPaise,
+    required this.billDiscountPaise,
+    required this.taxablePaise,
+    required this.cgstPaise,
+    required this.sgstPaise,
+    required this.igstPaise,
+    required this.totalTaxPaise,
+    required this.roundOffPaise,
+    required this.grandTotalPaise,
+    required this.paidPaise,
+    required this.paymentStatus,
+    required this.saleStatus,
+    required this.idempotencyKey,
+    required this.supplyType,
+    this.storeStateCode,
+    this.customerStateCode,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['store_id'] = Variable<String>(storeId);
+    map['invoice_number'] = Variable<String>(invoiceNumber);
+    map['financial_year'] = Variable<String>(financialYear);
+    map['invoice_series'] = Variable<String>(invoiceSeries);
+    if (!nullToAbsent || customerName != null) {
+      map['customer_name'] = Variable<String>(customerName);
+    }
+    map['subtotal_paise'] = Variable<int>(subtotalPaise);
+    map['item_discount_paise'] = Variable<int>(itemDiscountPaise);
+    map['bill_discount_paise'] = Variable<int>(billDiscountPaise);
+    map['taxable_paise'] = Variable<int>(taxablePaise);
+    map['cgst_paise'] = Variable<int>(cgstPaise);
+    map['sgst_paise'] = Variable<int>(sgstPaise);
+    map['igst_paise'] = Variable<int>(igstPaise);
+    map['total_tax_paise'] = Variable<int>(totalTaxPaise);
+    map['round_off_paise'] = Variable<int>(roundOffPaise);
+    map['grand_total_paise'] = Variable<int>(grandTotalPaise);
+    map['paid_paise'] = Variable<int>(paidPaise);
+    map['payment_status'] = Variable<String>(paymentStatus);
+    map['sale_status'] = Variable<String>(saleStatus);
+    map['idempotency_key'] = Variable<String>(idempotencyKey);
+    map['supply_type'] = Variable<String>(supplyType);
+    if (!nullToAbsent || storeStateCode != null) {
+      map['store_state_code'] = Variable<String>(storeStateCode);
+    }
+    if (!nullToAbsent || customerStateCode != null) {
+      map['customer_state_code'] = Variable<String>(customerStateCode);
+    }
+    map['created_at'] = Variable<DateTime>(createdAt);
+    return map;
+  }
+
+  SalesCompanion toCompanion(bool nullToAbsent) {
+    return SalesCompanion(
+      id: Value(id),
+      storeId: Value(storeId),
+      invoiceNumber: Value(invoiceNumber),
+      financialYear: Value(financialYear),
+      invoiceSeries: Value(invoiceSeries),
+      customerName: customerName == null && nullToAbsent
+          ? const Value.absent()
+          : Value(customerName),
+      subtotalPaise: Value(subtotalPaise),
+      itemDiscountPaise: Value(itemDiscountPaise),
+      billDiscountPaise: Value(billDiscountPaise),
+      taxablePaise: Value(taxablePaise),
+      cgstPaise: Value(cgstPaise),
+      sgstPaise: Value(sgstPaise),
+      igstPaise: Value(igstPaise),
+      totalTaxPaise: Value(totalTaxPaise),
+      roundOffPaise: Value(roundOffPaise),
+      grandTotalPaise: Value(grandTotalPaise),
+      paidPaise: Value(paidPaise),
+      paymentStatus: Value(paymentStatus),
+      saleStatus: Value(saleStatus),
+      idempotencyKey: Value(idempotencyKey),
+      supplyType: Value(supplyType),
+      storeStateCode: storeStateCode == null && nullToAbsent
+          ? const Value.absent()
+          : Value(storeStateCode),
+      customerStateCode: customerStateCode == null && nullToAbsent
+          ? const Value.absent()
+          : Value(customerStateCode),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory Sale.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return Sale(
+      id: serializer.fromJson<String>(json['id']),
+      storeId: serializer.fromJson<String>(json['storeId']),
+      invoiceNumber: serializer.fromJson<String>(json['invoiceNumber']),
+      financialYear: serializer.fromJson<String>(json['financialYear']),
+      invoiceSeries: serializer.fromJson<String>(json['invoiceSeries']),
+      customerName: serializer.fromJson<String?>(json['customerName']),
+      subtotalPaise: serializer.fromJson<int>(json['subtotalPaise']),
+      itemDiscountPaise: serializer.fromJson<int>(json['itemDiscountPaise']),
+      billDiscountPaise: serializer.fromJson<int>(json['billDiscountPaise']),
+      taxablePaise: serializer.fromJson<int>(json['taxablePaise']),
+      cgstPaise: serializer.fromJson<int>(json['cgstPaise']),
+      sgstPaise: serializer.fromJson<int>(json['sgstPaise']),
+      igstPaise: serializer.fromJson<int>(json['igstPaise']),
+      totalTaxPaise: serializer.fromJson<int>(json['totalTaxPaise']),
+      roundOffPaise: serializer.fromJson<int>(json['roundOffPaise']),
+      grandTotalPaise: serializer.fromJson<int>(json['grandTotalPaise']),
+      paidPaise: serializer.fromJson<int>(json['paidPaise']),
+      paymentStatus: serializer.fromJson<String>(json['paymentStatus']),
+      saleStatus: serializer.fromJson<String>(json['saleStatus']),
+      idempotencyKey: serializer.fromJson<String>(json['idempotencyKey']),
+      supplyType: serializer.fromJson<String>(json['supplyType']),
+      storeStateCode: serializer.fromJson<String?>(json['storeStateCode']),
+      customerStateCode: serializer.fromJson<String?>(
+        json['customerStateCode'],
+      ),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'storeId': serializer.toJson<String>(storeId),
+      'invoiceNumber': serializer.toJson<String>(invoiceNumber),
+      'financialYear': serializer.toJson<String>(financialYear),
+      'invoiceSeries': serializer.toJson<String>(invoiceSeries),
+      'customerName': serializer.toJson<String?>(customerName),
+      'subtotalPaise': serializer.toJson<int>(subtotalPaise),
+      'itemDiscountPaise': serializer.toJson<int>(itemDiscountPaise),
+      'billDiscountPaise': serializer.toJson<int>(billDiscountPaise),
+      'taxablePaise': serializer.toJson<int>(taxablePaise),
+      'cgstPaise': serializer.toJson<int>(cgstPaise),
+      'sgstPaise': serializer.toJson<int>(sgstPaise),
+      'igstPaise': serializer.toJson<int>(igstPaise),
+      'totalTaxPaise': serializer.toJson<int>(totalTaxPaise),
+      'roundOffPaise': serializer.toJson<int>(roundOffPaise),
+      'grandTotalPaise': serializer.toJson<int>(grandTotalPaise),
+      'paidPaise': serializer.toJson<int>(paidPaise),
+      'paymentStatus': serializer.toJson<String>(paymentStatus),
+      'saleStatus': serializer.toJson<String>(saleStatus),
+      'idempotencyKey': serializer.toJson<String>(idempotencyKey),
+      'supplyType': serializer.toJson<String>(supplyType),
+      'storeStateCode': serializer.toJson<String?>(storeStateCode),
+      'customerStateCode': serializer.toJson<String?>(customerStateCode),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+    };
+  }
+
+  Sale copyWith({
+    String? id,
+    String? storeId,
+    String? invoiceNumber,
+    String? financialYear,
+    String? invoiceSeries,
+    Value<String?> customerName = const Value.absent(),
+    int? subtotalPaise,
+    int? itemDiscountPaise,
+    int? billDiscountPaise,
+    int? taxablePaise,
+    int? cgstPaise,
+    int? sgstPaise,
+    int? igstPaise,
+    int? totalTaxPaise,
+    int? roundOffPaise,
+    int? grandTotalPaise,
+    int? paidPaise,
+    String? paymentStatus,
+    String? saleStatus,
+    String? idempotencyKey,
+    String? supplyType,
+    Value<String?> storeStateCode = const Value.absent(),
+    Value<String?> customerStateCode = const Value.absent(),
+    DateTime? createdAt,
+  }) => Sale(
+    id: id ?? this.id,
+    storeId: storeId ?? this.storeId,
+    invoiceNumber: invoiceNumber ?? this.invoiceNumber,
+    financialYear: financialYear ?? this.financialYear,
+    invoiceSeries: invoiceSeries ?? this.invoiceSeries,
+    customerName: customerName.present ? customerName.value : this.customerName,
+    subtotalPaise: subtotalPaise ?? this.subtotalPaise,
+    itemDiscountPaise: itemDiscountPaise ?? this.itemDiscountPaise,
+    billDiscountPaise: billDiscountPaise ?? this.billDiscountPaise,
+    taxablePaise: taxablePaise ?? this.taxablePaise,
+    cgstPaise: cgstPaise ?? this.cgstPaise,
+    sgstPaise: sgstPaise ?? this.sgstPaise,
+    igstPaise: igstPaise ?? this.igstPaise,
+    totalTaxPaise: totalTaxPaise ?? this.totalTaxPaise,
+    roundOffPaise: roundOffPaise ?? this.roundOffPaise,
+    grandTotalPaise: grandTotalPaise ?? this.grandTotalPaise,
+    paidPaise: paidPaise ?? this.paidPaise,
+    paymentStatus: paymentStatus ?? this.paymentStatus,
+    saleStatus: saleStatus ?? this.saleStatus,
+    idempotencyKey: idempotencyKey ?? this.idempotencyKey,
+    supplyType: supplyType ?? this.supplyType,
+    storeStateCode: storeStateCode.present
+        ? storeStateCode.value
+        : this.storeStateCode,
+    customerStateCode: customerStateCode.present
+        ? customerStateCode.value
+        : this.customerStateCode,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  Sale copyWithCompanion(SalesCompanion data) {
+    return Sale(
+      id: data.id.present ? data.id.value : this.id,
+      storeId: data.storeId.present ? data.storeId.value : this.storeId,
+      invoiceNumber: data.invoiceNumber.present
+          ? data.invoiceNumber.value
+          : this.invoiceNumber,
+      financialYear: data.financialYear.present
+          ? data.financialYear.value
+          : this.financialYear,
+      invoiceSeries: data.invoiceSeries.present
+          ? data.invoiceSeries.value
+          : this.invoiceSeries,
+      customerName: data.customerName.present
+          ? data.customerName.value
+          : this.customerName,
+      subtotalPaise: data.subtotalPaise.present
+          ? data.subtotalPaise.value
+          : this.subtotalPaise,
+      itemDiscountPaise: data.itemDiscountPaise.present
+          ? data.itemDiscountPaise.value
+          : this.itemDiscountPaise,
+      billDiscountPaise: data.billDiscountPaise.present
+          ? data.billDiscountPaise.value
+          : this.billDiscountPaise,
+      taxablePaise: data.taxablePaise.present
+          ? data.taxablePaise.value
+          : this.taxablePaise,
+      cgstPaise: data.cgstPaise.present ? data.cgstPaise.value : this.cgstPaise,
+      sgstPaise: data.sgstPaise.present ? data.sgstPaise.value : this.sgstPaise,
+      igstPaise: data.igstPaise.present ? data.igstPaise.value : this.igstPaise,
+      totalTaxPaise: data.totalTaxPaise.present
+          ? data.totalTaxPaise.value
+          : this.totalTaxPaise,
+      roundOffPaise: data.roundOffPaise.present
+          ? data.roundOffPaise.value
+          : this.roundOffPaise,
+      grandTotalPaise: data.grandTotalPaise.present
+          ? data.grandTotalPaise.value
+          : this.grandTotalPaise,
+      paidPaise: data.paidPaise.present ? data.paidPaise.value : this.paidPaise,
+      paymentStatus: data.paymentStatus.present
+          ? data.paymentStatus.value
+          : this.paymentStatus,
+      saleStatus: data.saleStatus.present
+          ? data.saleStatus.value
+          : this.saleStatus,
+      idempotencyKey: data.idempotencyKey.present
+          ? data.idempotencyKey.value
+          : this.idempotencyKey,
+      supplyType: data.supplyType.present
+          ? data.supplyType.value
+          : this.supplyType,
+      storeStateCode: data.storeStateCode.present
+          ? data.storeStateCode.value
+          : this.storeStateCode,
+      customerStateCode: data.customerStateCode.present
+          ? data.customerStateCode.value
+          : this.customerStateCode,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('Sale(')
+          ..write('id: $id, ')
+          ..write('storeId: $storeId, ')
+          ..write('invoiceNumber: $invoiceNumber, ')
+          ..write('financialYear: $financialYear, ')
+          ..write('invoiceSeries: $invoiceSeries, ')
+          ..write('customerName: $customerName, ')
+          ..write('subtotalPaise: $subtotalPaise, ')
+          ..write('itemDiscountPaise: $itemDiscountPaise, ')
+          ..write('billDiscountPaise: $billDiscountPaise, ')
+          ..write('taxablePaise: $taxablePaise, ')
+          ..write('cgstPaise: $cgstPaise, ')
+          ..write('sgstPaise: $sgstPaise, ')
+          ..write('igstPaise: $igstPaise, ')
+          ..write('totalTaxPaise: $totalTaxPaise, ')
+          ..write('roundOffPaise: $roundOffPaise, ')
+          ..write('grandTotalPaise: $grandTotalPaise, ')
+          ..write('paidPaise: $paidPaise, ')
+          ..write('paymentStatus: $paymentStatus, ')
+          ..write('saleStatus: $saleStatus, ')
+          ..write('idempotencyKey: $idempotencyKey, ')
+          ..write('supplyType: $supplyType, ')
+          ..write('storeStateCode: $storeStateCode, ')
+          ..write('customerStateCode: $customerStateCode, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hashAll([
+    id,
+    storeId,
+    invoiceNumber,
+    financialYear,
+    invoiceSeries,
+    customerName,
+    subtotalPaise,
+    itemDiscountPaise,
+    billDiscountPaise,
+    taxablePaise,
+    cgstPaise,
+    sgstPaise,
+    igstPaise,
+    totalTaxPaise,
+    roundOffPaise,
+    grandTotalPaise,
+    paidPaise,
+    paymentStatus,
+    saleStatus,
+    idempotencyKey,
+    supplyType,
+    storeStateCode,
+    customerStateCode,
+    createdAt,
+  ]);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is Sale &&
+          other.id == this.id &&
+          other.storeId == this.storeId &&
+          other.invoiceNumber == this.invoiceNumber &&
+          other.financialYear == this.financialYear &&
+          other.invoiceSeries == this.invoiceSeries &&
+          other.customerName == this.customerName &&
+          other.subtotalPaise == this.subtotalPaise &&
+          other.itemDiscountPaise == this.itemDiscountPaise &&
+          other.billDiscountPaise == this.billDiscountPaise &&
+          other.taxablePaise == this.taxablePaise &&
+          other.cgstPaise == this.cgstPaise &&
+          other.sgstPaise == this.sgstPaise &&
+          other.igstPaise == this.igstPaise &&
+          other.totalTaxPaise == this.totalTaxPaise &&
+          other.roundOffPaise == this.roundOffPaise &&
+          other.grandTotalPaise == this.grandTotalPaise &&
+          other.paidPaise == this.paidPaise &&
+          other.paymentStatus == this.paymentStatus &&
+          other.saleStatus == this.saleStatus &&
+          other.idempotencyKey == this.idempotencyKey &&
+          other.supplyType == this.supplyType &&
+          other.storeStateCode == this.storeStateCode &&
+          other.customerStateCode == this.customerStateCode &&
+          other.createdAt == this.createdAt);
+}
+
+class SalesCompanion extends UpdateCompanion<Sale> {
+  final Value<String> id;
+  final Value<String> storeId;
+  final Value<String> invoiceNumber;
+  final Value<String> financialYear;
+  final Value<String> invoiceSeries;
+  final Value<String?> customerName;
+  final Value<int> subtotalPaise;
+  final Value<int> itemDiscountPaise;
+  final Value<int> billDiscountPaise;
+  final Value<int> taxablePaise;
+  final Value<int> cgstPaise;
+  final Value<int> sgstPaise;
+  final Value<int> igstPaise;
+  final Value<int> totalTaxPaise;
+  final Value<int> roundOffPaise;
+  final Value<int> grandTotalPaise;
+  final Value<int> paidPaise;
+  final Value<String> paymentStatus;
+  final Value<String> saleStatus;
+  final Value<String> idempotencyKey;
+  final Value<String> supplyType;
+  final Value<String?> storeStateCode;
+  final Value<String?> customerStateCode;
+  final Value<DateTime> createdAt;
+  final Value<int> rowid;
+  const SalesCompanion({
+    this.id = const Value.absent(),
+    this.storeId = const Value.absent(),
+    this.invoiceNumber = const Value.absent(),
+    this.financialYear = const Value.absent(),
+    this.invoiceSeries = const Value.absent(),
+    this.customerName = const Value.absent(),
+    this.subtotalPaise = const Value.absent(),
+    this.itemDiscountPaise = const Value.absent(),
+    this.billDiscountPaise = const Value.absent(),
+    this.taxablePaise = const Value.absent(),
+    this.cgstPaise = const Value.absent(),
+    this.sgstPaise = const Value.absent(),
+    this.igstPaise = const Value.absent(),
+    this.totalTaxPaise = const Value.absent(),
+    this.roundOffPaise = const Value.absent(),
+    this.grandTotalPaise = const Value.absent(),
+    this.paidPaise = const Value.absent(),
+    this.paymentStatus = const Value.absent(),
+    this.saleStatus = const Value.absent(),
+    this.idempotencyKey = const Value.absent(),
+    this.supplyType = const Value.absent(),
+    this.storeStateCode = const Value.absent(),
+    this.customerStateCode = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  SalesCompanion.insert({
+    required String id,
+    required String storeId,
+    required String invoiceNumber,
+    required String financialYear,
+    required String invoiceSeries,
+    this.customerName = const Value.absent(),
+    required int subtotalPaise,
+    required int itemDiscountPaise,
+    required int billDiscountPaise,
+    required int taxablePaise,
+    required int cgstPaise,
+    required int sgstPaise,
+    required int igstPaise,
+    required int totalTaxPaise,
+    required int roundOffPaise,
+    required int grandTotalPaise,
+    required int paidPaise,
+    this.paymentStatus = const Value.absent(),
+    this.saleStatus = const Value.absent(),
+    required String idempotencyKey,
+    this.supplyType = const Value.absent(),
+    this.storeStateCode = const Value.absent(),
+    this.customerStateCode = const Value.absent(),
+    required DateTime createdAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       storeId = Value(storeId),
+       invoiceNumber = Value(invoiceNumber),
+       financialYear = Value(financialYear),
+       invoiceSeries = Value(invoiceSeries),
+       subtotalPaise = Value(subtotalPaise),
+       itemDiscountPaise = Value(itemDiscountPaise),
+       billDiscountPaise = Value(billDiscountPaise),
+       taxablePaise = Value(taxablePaise),
+       cgstPaise = Value(cgstPaise),
+       sgstPaise = Value(sgstPaise),
+       igstPaise = Value(igstPaise),
+       totalTaxPaise = Value(totalTaxPaise),
+       roundOffPaise = Value(roundOffPaise),
+       grandTotalPaise = Value(grandTotalPaise),
+       paidPaise = Value(paidPaise),
+       idempotencyKey = Value(idempotencyKey),
+       createdAt = Value(createdAt);
+  static Insertable<Sale> custom({
+    Expression<String>? id,
+    Expression<String>? storeId,
+    Expression<String>? invoiceNumber,
+    Expression<String>? financialYear,
+    Expression<String>? invoiceSeries,
+    Expression<String>? customerName,
+    Expression<int>? subtotalPaise,
+    Expression<int>? itemDiscountPaise,
+    Expression<int>? billDiscountPaise,
+    Expression<int>? taxablePaise,
+    Expression<int>? cgstPaise,
+    Expression<int>? sgstPaise,
+    Expression<int>? igstPaise,
+    Expression<int>? totalTaxPaise,
+    Expression<int>? roundOffPaise,
+    Expression<int>? grandTotalPaise,
+    Expression<int>? paidPaise,
+    Expression<String>? paymentStatus,
+    Expression<String>? saleStatus,
+    Expression<String>? idempotencyKey,
+    Expression<String>? supplyType,
+    Expression<String>? storeStateCode,
+    Expression<String>? customerStateCode,
+    Expression<DateTime>? createdAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (storeId != null) 'store_id': storeId,
+      if (invoiceNumber != null) 'invoice_number': invoiceNumber,
+      if (financialYear != null) 'financial_year': financialYear,
+      if (invoiceSeries != null) 'invoice_series': invoiceSeries,
+      if (customerName != null) 'customer_name': customerName,
+      if (subtotalPaise != null) 'subtotal_paise': subtotalPaise,
+      if (itemDiscountPaise != null) 'item_discount_paise': itemDiscountPaise,
+      if (billDiscountPaise != null) 'bill_discount_paise': billDiscountPaise,
+      if (taxablePaise != null) 'taxable_paise': taxablePaise,
+      if (cgstPaise != null) 'cgst_paise': cgstPaise,
+      if (sgstPaise != null) 'sgst_paise': sgstPaise,
+      if (igstPaise != null) 'igst_paise': igstPaise,
+      if (totalTaxPaise != null) 'total_tax_paise': totalTaxPaise,
+      if (roundOffPaise != null) 'round_off_paise': roundOffPaise,
+      if (grandTotalPaise != null) 'grand_total_paise': grandTotalPaise,
+      if (paidPaise != null) 'paid_paise': paidPaise,
+      if (paymentStatus != null) 'payment_status': paymentStatus,
+      if (saleStatus != null) 'sale_status': saleStatus,
+      if (idempotencyKey != null) 'idempotency_key': idempotencyKey,
+      if (supplyType != null) 'supply_type': supplyType,
+      if (storeStateCode != null) 'store_state_code': storeStateCode,
+      if (customerStateCode != null) 'customer_state_code': customerStateCode,
+      if (createdAt != null) 'created_at': createdAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  SalesCompanion copyWith({
+    Value<String>? id,
+    Value<String>? storeId,
+    Value<String>? invoiceNumber,
+    Value<String>? financialYear,
+    Value<String>? invoiceSeries,
+    Value<String?>? customerName,
+    Value<int>? subtotalPaise,
+    Value<int>? itemDiscountPaise,
+    Value<int>? billDiscountPaise,
+    Value<int>? taxablePaise,
+    Value<int>? cgstPaise,
+    Value<int>? sgstPaise,
+    Value<int>? igstPaise,
+    Value<int>? totalTaxPaise,
+    Value<int>? roundOffPaise,
+    Value<int>? grandTotalPaise,
+    Value<int>? paidPaise,
+    Value<String>? paymentStatus,
+    Value<String>? saleStatus,
+    Value<String>? idempotencyKey,
+    Value<String>? supplyType,
+    Value<String?>? storeStateCode,
+    Value<String?>? customerStateCode,
+    Value<DateTime>? createdAt,
+    Value<int>? rowid,
+  }) {
+    return SalesCompanion(
+      id: id ?? this.id,
+      storeId: storeId ?? this.storeId,
+      invoiceNumber: invoiceNumber ?? this.invoiceNumber,
+      financialYear: financialYear ?? this.financialYear,
+      invoiceSeries: invoiceSeries ?? this.invoiceSeries,
+      customerName: customerName ?? this.customerName,
+      subtotalPaise: subtotalPaise ?? this.subtotalPaise,
+      itemDiscountPaise: itemDiscountPaise ?? this.itemDiscountPaise,
+      billDiscountPaise: billDiscountPaise ?? this.billDiscountPaise,
+      taxablePaise: taxablePaise ?? this.taxablePaise,
+      cgstPaise: cgstPaise ?? this.cgstPaise,
+      sgstPaise: sgstPaise ?? this.sgstPaise,
+      igstPaise: igstPaise ?? this.igstPaise,
+      totalTaxPaise: totalTaxPaise ?? this.totalTaxPaise,
+      roundOffPaise: roundOffPaise ?? this.roundOffPaise,
+      grandTotalPaise: grandTotalPaise ?? this.grandTotalPaise,
+      paidPaise: paidPaise ?? this.paidPaise,
+      paymentStatus: paymentStatus ?? this.paymentStatus,
+      saleStatus: saleStatus ?? this.saleStatus,
+      idempotencyKey: idempotencyKey ?? this.idempotencyKey,
+      supplyType: supplyType ?? this.supplyType,
+      storeStateCode: storeStateCode ?? this.storeStateCode,
+      customerStateCode: customerStateCode ?? this.customerStateCode,
+      createdAt: createdAt ?? this.createdAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (storeId.present) {
+      map['store_id'] = Variable<String>(storeId.value);
+    }
+    if (invoiceNumber.present) {
+      map['invoice_number'] = Variable<String>(invoiceNumber.value);
+    }
+    if (financialYear.present) {
+      map['financial_year'] = Variable<String>(financialYear.value);
+    }
+    if (invoiceSeries.present) {
+      map['invoice_series'] = Variable<String>(invoiceSeries.value);
+    }
+    if (customerName.present) {
+      map['customer_name'] = Variable<String>(customerName.value);
+    }
+    if (subtotalPaise.present) {
+      map['subtotal_paise'] = Variable<int>(subtotalPaise.value);
+    }
+    if (itemDiscountPaise.present) {
+      map['item_discount_paise'] = Variable<int>(itemDiscountPaise.value);
+    }
+    if (billDiscountPaise.present) {
+      map['bill_discount_paise'] = Variable<int>(billDiscountPaise.value);
+    }
+    if (taxablePaise.present) {
+      map['taxable_paise'] = Variable<int>(taxablePaise.value);
+    }
+    if (cgstPaise.present) {
+      map['cgst_paise'] = Variable<int>(cgstPaise.value);
+    }
+    if (sgstPaise.present) {
+      map['sgst_paise'] = Variable<int>(sgstPaise.value);
+    }
+    if (igstPaise.present) {
+      map['igst_paise'] = Variable<int>(igstPaise.value);
+    }
+    if (totalTaxPaise.present) {
+      map['total_tax_paise'] = Variable<int>(totalTaxPaise.value);
+    }
+    if (roundOffPaise.present) {
+      map['round_off_paise'] = Variable<int>(roundOffPaise.value);
+    }
+    if (grandTotalPaise.present) {
+      map['grand_total_paise'] = Variable<int>(grandTotalPaise.value);
+    }
+    if (paidPaise.present) {
+      map['paid_paise'] = Variable<int>(paidPaise.value);
+    }
+    if (paymentStatus.present) {
+      map['payment_status'] = Variable<String>(paymentStatus.value);
+    }
+    if (saleStatus.present) {
+      map['sale_status'] = Variable<String>(saleStatus.value);
+    }
+    if (idempotencyKey.present) {
+      map['idempotency_key'] = Variable<String>(idempotencyKey.value);
+    }
+    if (supplyType.present) {
+      map['supply_type'] = Variable<String>(supplyType.value);
+    }
+    if (storeStateCode.present) {
+      map['store_state_code'] = Variable<String>(storeStateCode.value);
+    }
+    if (customerStateCode.present) {
+      map['customer_state_code'] = Variable<String>(customerStateCode.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SalesCompanion(')
+          ..write('id: $id, ')
+          ..write('storeId: $storeId, ')
+          ..write('invoiceNumber: $invoiceNumber, ')
+          ..write('financialYear: $financialYear, ')
+          ..write('invoiceSeries: $invoiceSeries, ')
+          ..write('customerName: $customerName, ')
+          ..write('subtotalPaise: $subtotalPaise, ')
+          ..write('itemDiscountPaise: $itemDiscountPaise, ')
+          ..write('billDiscountPaise: $billDiscountPaise, ')
+          ..write('taxablePaise: $taxablePaise, ')
+          ..write('cgstPaise: $cgstPaise, ')
+          ..write('sgstPaise: $sgstPaise, ')
+          ..write('igstPaise: $igstPaise, ')
+          ..write('totalTaxPaise: $totalTaxPaise, ')
+          ..write('roundOffPaise: $roundOffPaise, ')
+          ..write('grandTotalPaise: $grandTotalPaise, ')
+          ..write('paidPaise: $paidPaise, ')
+          ..write('paymentStatus: $paymentStatus, ')
+          ..write('saleStatus: $saleStatus, ')
+          ..write('idempotencyKey: $idempotencyKey, ')
+          ..write('supplyType: $supplyType, ')
+          ..write('storeStateCode: $storeStateCode, ')
+          ..write('customerStateCode: $customerStateCode, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $SaleItemsTable extends SaleItems
+    with TableInfo<$SaleItemsTable, SaleItem> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $SaleItemsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _saleIdMeta = const VerificationMeta('saleId');
+  @override
+  late final GeneratedColumn<String> saleId = GeneratedColumn<String>(
+    'sale_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES sales (id)',
+    ),
+  );
+  static const VerificationMeta _productIdMeta = const VerificationMeta(
+    'productId',
+  );
+  @override
+  late final GeneratedColumn<String> productId = GeneratedColumn<String>(
+    'product_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES products (id)',
+    ),
+  );
+  static const VerificationMeta _variantIdMeta = const VerificationMeta(
+    'variantId',
+  );
+  @override
+  late final GeneratedColumn<String> variantId = GeneratedColumn<String>(
+    'variant_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES product_variants (id)',
+    ),
+  );
+  static const VerificationMeta _productNameMeta = const VerificationMeta(
+    'productName',
+  );
+  @override
+  late final GeneratedColumn<String> productName = GeneratedColumn<String>(
+    'product_name',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _skuMeta = const VerificationMeta('sku');
+  @override
+  late final GeneratedColumn<String> sku = GeneratedColumn<String>(
+    'sku',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _quantityMilliMeta = const VerificationMeta(
+    'quantityMilli',
+  );
+  @override
+  late final GeneratedColumn<int> quantityMilli = GeneratedColumn<int>(
+    'quantity_milli',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _unitPricePaiseMeta = const VerificationMeta(
+    'unitPricePaise',
+  );
+  @override
+  late final GeneratedColumn<int> unitPricePaise = GeneratedColumn<int>(
+    'unit_price_paise',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _discountPaiseMeta = const VerificationMeta(
+    'discountPaise',
+  );
+  @override
+  late final GeneratedColumn<int> discountPaise = GeneratedColumn<int>(
+    'discount_paise',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _taxablePaiseMeta = const VerificationMeta(
+    'taxablePaise',
+  );
+  @override
+  late final GeneratedColumn<int> taxablePaise = GeneratedColumn<int>(
+    'taxable_paise',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _rateBpsMeta = const VerificationMeta(
+    'rateBps',
+  );
+  @override
+  late final GeneratedColumn<int> rateBps = GeneratedColumn<int>(
+    'rate_bps',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _taxProfileIdMeta = const VerificationMeta(
+    'taxProfileId',
+  );
+  @override
+  late final GeneratedColumn<String> taxProfileId = GeneratedColumn<String>(
+    'tax_profile_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _hsnMeta = const VerificationMeta('hsn');
+  @override
+  late final GeneratedColumn<String> hsn = GeneratedColumn<String>(
+    'hsn',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _cgstPaiseMeta = const VerificationMeta(
+    'cgstPaise',
+  );
+  @override
+  late final GeneratedColumn<int> cgstPaise = GeneratedColumn<int>(
+    'cgst_paise',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _sgstPaiseMeta = const VerificationMeta(
+    'sgstPaise',
+  );
+  @override
+  late final GeneratedColumn<int> sgstPaise = GeneratedColumn<int>(
+    'sgst_paise',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _igstPaiseMeta = const VerificationMeta(
+    'igstPaise',
+  );
+  @override
+  late final GeneratedColumn<int> igstPaise = GeneratedColumn<int>(
+    'igst_paise',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _lineTotalPaiseMeta = const VerificationMeta(
+    'lineTotalPaise',
+  );
+  @override
+  late final GeneratedColumn<int> lineTotalPaise = GeneratedColumn<int>(
+    'line_total_paise',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    saleId,
+    productId,
+    variantId,
+    productName,
+    sku,
+    quantityMilli,
+    unitPricePaise,
+    discountPaise,
+    taxablePaise,
+    rateBps,
+    taxProfileId,
+    hsn,
+    cgstPaise,
+    sgstPaise,
+    igstPaise,
+    lineTotalPaise,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'sale_items';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<SaleItem> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('sale_id')) {
+      context.handle(
+        _saleIdMeta,
+        saleId.isAcceptableOrUnknown(data['sale_id']!, _saleIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_saleIdMeta);
+    }
+    if (data.containsKey('product_id')) {
+      context.handle(
+        _productIdMeta,
+        productId.isAcceptableOrUnknown(data['product_id']!, _productIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_productIdMeta);
+    }
+    if (data.containsKey('variant_id')) {
+      context.handle(
+        _variantIdMeta,
+        variantId.isAcceptableOrUnknown(data['variant_id']!, _variantIdMeta),
+      );
+    }
+    if (data.containsKey('product_name')) {
+      context.handle(
+        _productNameMeta,
+        productName.isAcceptableOrUnknown(
+          data['product_name']!,
+          _productNameMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_productNameMeta);
+    }
+    if (data.containsKey('sku')) {
+      context.handle(
+        _skuMeta,
+        sku.isAcceptableOrUnknown(data['sku']!, _skuMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_skuMeta);
+    }
+    if (data.containsKey('quantity_milli')) {
+      context.handle(
+        _quantityMilliMeta,
+        quantityMilli.isAcceptableOrUnknown(
+          data['quantity_milli']!,
+          _quantityMilliMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_quantityMilliMeta);
+    }
+    if (data.containsKey('unit_price_paise')) {
+      context.handle(
+        _unitPricePaiseMeta,
+        unitPricePaise.isAcceptableOrUnknown(
+          data['unit_price_paise']!,
+          _unitPricePaiseMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_unitPricePaiseMeta);
+    }
+    if (data.containsKey('discount_paise')) {
+      context.handle(
+        _discountPaiseMeta,
+        discountPaise.isAcceptableOrUnknown(
+          data['discount_paise']!,
+          _discountPaiseMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_discountPaiseMeta);
+    }
+    if (data.containsKey('taxable_paise')) {
+      context.handle(
+        _taxablePaiseMeta,
+        taxablePaise.isAcceptableOrUnknown(
+          data['taxable_paise']!,
+          _taxablePaiseMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_taxablePaiseMeta);
+    }
+    if (data.containsKey('rate_bps')) {
+      context.handle(
+        _rateBpsMeta,
+        rateBps.isAcceptableOrUnknown(data['rate_bps']!, _rateBpsMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_rateBpsMeta);
+    }
+    if (data.containsKey('tax_profile_id')) {
+      context.handle(
+        _taxProfileIdMeta,
+        taxProfileId.isAcceptableOrUnknown(
+          data['tax_profile_id']!,
+          _taxProfileIdMeta,
+        ),
+      );
+    }
+    if (data.containsKey('hsn')) {
+      context.handle(
+        _hsnMeta,
+        hsn.isAcceptableOrUnknown(data['hsn']!, _hsnMeta),
+      );
+    }
+    if (data.containsKey('cgst_paise')) {
+      context.handle(
+        _cgstPaiseMeta,
+        cgstPaise.isAcceptableOrUnknown(data['cgst_paise']!, _cgstPaiseMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_cgstPaiseMeta);
+    }
+    if (data.containsKey('sgst_paise')) {
+      context.handle(
+        _sgstPaiseMeta,
+        sgstPaise.isAcceptableOrUnknown(data['sgst_paise']!, _sgstPaiseMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_sgstPaiseMeta);
+    }
+    if (data.containsKey('igst_paise')) {
+      context.handle(
+        _igstPaiseMeta,
+        igstPaise.isAcceptableOrUnknown(data['igst_paise']!, _igstPaiseMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_igstPaiseMeta);
+    }
+    if (data.containsKey('line_total_paise')) {
+      context.handle(
+        _lineTotalPaiseMeta,
+        lineTotalPaise.isAcceptableOrUnknown(
+          data['line_total_paise']!,
+          _lineTotalPaiseMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_lineTotalPaiseMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  SaleItem map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return SaleItem(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      saleId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}sale_id'],
+      )!,
+      productId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}product_id'],
+      )!,
+      variantId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}variant_id'],
+      ),
+      productName: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}product_name'],
+      )!,
+      sku: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}sku'],
+      )!,
+      quantityMilli: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}quantity_milli'],
+      )!,
+      unitPricePaise: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}unit_price_paise'],
+      )!,
+      discountPaise: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}discount_paise'],
+      )!,
+      taxablePaise: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}taxable_paise'],
+      )!,
+      rateBps: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}rate_bps'],
+      )!,
+      taxProfileId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}tax_profile_id'],
+      ),
+      hsn: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}hsn'],
+      ),
+      cgstPaise: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}cgst_paise'],
+      )!,
+      sgstPaise: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}sgst_paise'],
+      )!,
+      igstPaise: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}igst_paise'],
+      )!,
+      lineTotalPaise: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}line_total_paise'],
+      )!,
+    );
+  }
+
+  @override
+  $SaleItemsTable createAlias(String alias) {
+    return $SaleItemsTable(attachedDatabase, alias);
+  }
+}
+
+class SaleItem extends DataClass implements Insertable<SaleItem> {
+  final String id;
+  final String saleId;
+  final String productId;
+  final String? variantId;
+  final String productName;
+  final String sku;
+  final int quantityMilli;
+  final int unitPricePaise;
+  final int discountPaise;
+  final int taxablePaise;
+  final int rateBps;
+  final String? taxProfileId;
+  final String? hsn;
+  final int cgstPaise;
+  final int sgstPaise;
+  final int igstPaise;
+  final int lineTotalPaise;
+  const SaleItem({
+    required this.id,
+    required this.saleId,
+    required this.productId,
+    this.variantId,
+    required this.productName,
+    required this.sku,
+    required this.quantityMilli,
+    required this.unitPricePaise,
+    required this.discountPaise,
+    required this.taxablePaise,
+    required this.rateBps,
+    this.taxProfileId,
+    this.hsn,
+    required this.cgstPaise,
+    required this.sgstPaise,
+    required this.igstPaise,
+    required this.lineTotalPaise,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['sale_id'] = Variable<String>(saleId);
+    map['product_id'] = Variable<String>(productId);
+    if (!nullToAbsent || variantId != null) {
+      map['variant_id'] = Variable<String>(variantId);
+    }
+    map['product_name'] = Variable<String>(productName);
+    map['sku'] = Variable<String>(sku);
+    map['quantity_milli'] = Variable<int>(quantityMilli);
+    map['unit_price_paise'] = Variable<int>(unitPricePaise);
+    map['discount_paise'] = Variable<int>(discountPaise);
+    map['taxable_paise'] = Variable<int>(taxablePaise);
+    map['rate_bps'] = Variable<int>(rateBps);
+    if (!nullToAbsent || taxProfileId != null) {
+      map['tax_profile_id'] = Variable<String>(taxProfileId);
+    }
+    if (!nullToAbsent || hsn != null) {
+      map['hsn'] = Variable<String>(hsn);
+    }
+    map['cgst_paise'] = Variable<int>(cgstPaise);
+    map['sgst_paise'] = Variable<int>(sgstPaise);
+    map['igst_paise'] = Variable<int>(igstPaise);
+    map['line_total_paise'] = Variable<int>(lineTotalPaise);
+    return map;
+  }
+
+  SaleItemsCompanion toCompanion(bool nullToAbsent) {
+    return SaleItemsCompanion(
+      id: Value(id),
+      saleId: Value(saleId),
+      productId: Value(productId),
+      variantId: variantId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(variantId),
+      productName: Value(productName),
+      sku: Value(sku),
+      quantityMilli: Value(quantityMilli),
+      unitPricePaise: Value(unitPricePaise),
+      discountPaise: Value(discountPaise),
+      taxablePaise: Value(taxablePaise),
+      rateBps: Value(rateBps),
+      taxProfileId: taxProfileId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(taxProfileId),
+      hsn: hsn == null && nullToAbsent ? const Value.absent() : Value(hsn),
+      cgstPaise: Value(cgstPaise),
+      sgstPaise: Value(sgstPaise),
+      igstPaise: Value(igstPaise),
+      lineTotalPaise: Value(lineTotalPaise),
+    );
+  }
+
+  factory SaleItem.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return SaleItem(
+      id: serializer.fromJson<String>(json['id']),
+      saleId: serializer.fromJson<String>(json['saleId']),
+      productId: serializer.fromJson<String>(json['productId']),
+      variantId: serializer.fromJson<String?>(json['variantId']),
+      productName: serializer.fromJson<String>(json['productName']),
+      sku: serializer.fromJson<String>(json['sku']),
+      quantityMilli: serializer.fromJson<int>(json['quantityMilli']),
+      unitPricePaise: serializer.fromJson<int>(json['unitPricePaise']),
+      discountPaise: serializer.fromJson<int>(json['discountPaise']),
+      taxablePaise: serializer.fromJson<int>(json['taxablePaise']),
+      rateBps: serializer.fromJson<int>(json['rateBps']),
+      taxProfileId: serializer.fromJson<String?>(json['taxProfileId']),
+      hsn: serializer.fromJson<String?>(json['hsn']),
+      cgstPaise: serializer.fromJson<int>(json['cgstPaise']),
+      sgstPaise: serializer.fromJson<int>(json['sgstPaise']),
+      igstPaise: serializer.fromJson<int>(json['igstPaise']),
+      lineTotalPaise: serializer.fromJson<int>(json['lineTotalPaise']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'saleId': serializer.toJson<String>(saleId),
+      'productId': serializer.toJson<String>(productId),
+      'variantId': serializer.toJson<String?>(variantId),
+      'productName': serializer.toJson<String>(productName),
+      'sku': serializer.toJson<String>(sku),
+      'quantityMilli': serializer.toJson<int>(quantityMilli),
+      'unitPricePaise': serializer.toJson<int>(unitPricePaise),
+      'discountPaise': serializer.toJson<int>(discountPaise),
+      'taxablePaise': serializer.toJson<int>(taxablePaise),
+      'rateBps': serializer.toJson<int>(rateBps),
+      'taxProfileId': serializer.toJson<String?>(taxProfileId),
+      'hsn': serializer.toJson<String?>(hsn),
+      'cgstPaise': serializer.toJson<int>(cgstPaise),
+      'sgstPaise': serializer.toJson<int>(sgstPaise),
+      'igstPaise': serializer.toJson<int>(igstPaise),
+      'lineTotalPaise': serializer.toJson<int>(lineTotalPaise),
+    };
+  }
+
+  SaleItem copyWith({
+    String? id,
+    String? saleId,
+    String? productId,
+    Value<String?> variantId = const Value.absent(),
+    String? productName,
+    String? sku,
+    int? quantityMilli,
+    int? unitPricePaise,
+    int? discountPaise,
+    int? taxablePaise,
+    int? rateBps,
+    Value<String?> taxProfileId = const Value.absent(),
+    Value<String?> hsn = const Value.absent(),
+    int? cgstPaise,
+    int? sgstPaise,
+    int? igstPaise,
+    int? lineTotalPaise,
+  }) => SaleItem(
+    id: id ?? this.id,
+    saleId: saleId ?? this.saleId,
+    productId: productId ?? this.productId,
+    variantId: variantId.present ? variantId.value : this.variantId,
+    productName: productName ?? this.productName,
+    sku: sku ?? this.sku,
+    quantityMilli: quantityMilli ?? this.quantityMilli,
+    unitPricePaise: unitPricePaise ?? this.unitPricePaise,
+    discountPaise: discountPaise ?? this.discountPaise,
+    taxablePaise: taxablePaise ?? this.taxablePaise,
+    rateBps: rateBps ?? this.rateBps,
+    taxProfileId: taxProfileId.present ? taxProfileId.value : this.taxProfileId,
+    hsn: hsn.present ? hsn.value : this.hsn,
+    cgstPaise: cgstPaise ?? this.cgstPaise,
+    sgstPaise: sgstPaise ?? this.sgstPaise,
+    igstPaise: igstPaise ?? this.igstPaise,
+    lineTotalPaise: lineTotalPaise ?? this.lineTotalPaise,
+  );
+  SaleItem copyWithCompanion(SaleItemsCompanion data) {
+    return SaleItem(
+      id: data.id.present ? data.id.value : this.id,
+      saleId: data.saleId.present ? data.saleId.value : this.saleId,
+      productId: data.productId.present ? data.productId.value : this.productId,
+      variantId: data.variantId.present ? data.variantId.value : this.variantId,
+      productName: data.productName.present
+          ? data.productName.value
+          : this.productName,
+      sku: data.sku.present ? data.sku.value : this.sku,
+      quantityMilli: data.quantityMilli.present
+          ? data.quantityMilli.value
+          : this.quantityMilli,
+      unitPricePaise: data.unitPricePaise.present
+          ? data.unitPricePaise.value
+          : this.unitPricePaise,
+      discountPaise: data.discountPaise.present
+          ? data.discountPaise.value
+          : this.discountPaise,
+      taxablePaise: data.taxablePaise.present
+          ? data.taxablePaise.value
+          : this.taxablePaise,
+      rateBps: data.rateBps.present ? data.rateBps.value : this.rateBps,
+      taxProfileId: data.taxProfileId.present
+          ? data.taxProfileId.value
+          : this.taxProfileId,
+      hsn: data.hsn.present ? data.hsn.value : this.hsn,
+      cgstPaise: data.cgstPaise.present ? data.cgstPaise.value : this.cgstPaise,
+      sgstPaise: data.sgstPaise.present ? data.sgstPaise.value : this.sgstPaise,
+      igstPaise: data.igstPaise.present ? data.igstPaise.value : this.igstPaise,
+      lineTotalPaise: data.lineTotalPaise.present
+          ? data.lineTotalPaise.value
+          : this.lineTotalPaise,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SaleItem(')
+          ..write('id: $id, ')
+          ..write('saleId: $saleId, ')
+          ..write('productId: $productId, ')
+          ..write('variantId: $variantId, ')
+          ..write('productName: $productName, ')
+          ..write('sku: $sku, ')
+          ..write('quantityMilli: $quantityMilli, ')
+          ..write('unitPricePaise: $unitPricePaise, ')
+          ..write('discountPaise: $discountPaise, ')
+          ..write('taxablePaise: $taxablePaise, ')
+          ..write('rateBps: $rateBps, ')
+          ..write('taxProfileId: $taxProfileId, ')
+          ..write('hsn: $hsn, ')
+          ..write('cgstPaise: $cgstPaise, ')
+          ..write('sgstPaise: $sgstPaise, ')
+          ..write('igstPaise: $igstPaise, ')
+          ..write('lineTotalPaise: $lineTotalPaise')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    saleId,
+    productId,
+    variantId,
+    productName,
+    sku,
+    quantityMilli,
+    unitPricePaise,
+    discountPaise,
+    taxablePaise,
+    rateBps,
+    taxProfileId,
+    hsn,
+    cgstPaise,
+    sgstPaise,
+    igstPaise,
+    lineTotalPaise,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is SaleItem &&
+          other.id == this.id &&
+          other.saleId == this.saleId &&
+          other.productId == this.productId &&
+          other.variantId == this.variantId &&
+          other.productName == this.productName &&
+          other.sku == this.sku &&
+          other.quantityMilli == this.quantityMilli &&
+          other.unitPricePaise == this.unitPricePaise &&
+          other.discountPaise == this.discountPaise &&
+          other.taxablePaise == this.taxablePaise &&
+          other.rateBps == this.rateBps &&
+          other.taxProfileId == this.taxProfileId &&
+          other.hsn == this.hsn &&
+          other.cgstPaise == this.cgstPaise &&
+          other.sgstPaise == this.sgstPaise &&
+          other.igstPaise == this.igstPaise &&
+          other.lineTotalPaise == this.lineTotalPaise);
+}
+
+class SaleItemsCompanion extends UpdateCompanion<SaleItem> {
+  final Value<String> id;
+  final Value<String> saleId;
+  final Value<String> productId;
+  final Value<String?> variantId;
+  final Value<String> productName;
+  final Value<String> sku;
+  final Value<int> quantityMilli;
+  final Value<int> unitPricePaise;
+  final Value<int> discountPaise;
+  final Value<int> taxablePaise;
+  final Value<int> rateBps;
+  final Value<String?> taxProfileId;
+  final Value<String?> hsn;
+  final Value<int> cgstPaise;
+  final Value<int> sgstPaise;
+  final Value<int> igstPaise;
+  final Value<int> lineTotalPaise;
+  final Value<int> rowid;
+  const SaleItemsCompanion({
+    this.id = const Value.absent(),
+    this.saleId = const Value.absent(),
+    this.productId = const Value.absent(),
+    this.variantId = const Value.absent(),
+    this.productName = const Value.absent(),
+    this.sku = const Value.absent(),
+    this.quantityMilli = const Value.absent(),
+    this.unitPricePaise = const Value.absent(),
+    this.discountPaise = const Value.absent(),
+    this.taxablePaise = const Value.absent(),
+    this.rateBps = const Value.absent(),
+    this.taxProfileId = const Value.absent(),
+    this.hsn = const Value.absent(),
+    this.cgstPaise = const Value.absent(),
+    this.sgstPaise = const Value.absent(),
+    this.igstPaise = const Value.absent(),
+    this.lineTotalPaise = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  SaleItemsCompanion.insert({
+    required String id,
+    required String saleId,
+    required String productId,
+    this.variantId = const Value.absent(),
+    required String productName,
+    required String sku,
+    required int quantityMilli,
+    required int unitPricePaise,
+    required int discountPaise,
+    required int taxablePaise,
+    required int rateBps,
+    this.taxProfileId = const Value.absent(),
+    this.hsn = const Value.absent(),
+    required int cgstPaise,
+    required int sgstPaise,
+    required int igstPaise,
+    required int lineTotalPaise,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       saleId = Value(saleId),
+       productId = Value(productId),
+       productName = Value(productName),
+       sku = Value(sku),
+       quantityMilli = Value(quantityMilli),
+       unitPricePaise = Value(unitPricePaise),
+       discountPaise = Value(discountPaise),
+       taxablePaise = Value(taxablePaise),
+       rateBps = Value(rateBps),
+       cgstPaise = Value(cgstPaise),
+       sgstPaise = Value(sgstPaise),
+       igstPaise = Value(igstPaise),
+       lineTotalPaise = Value(lineTotalPaise);
+  static Insertable<SaleItem> custom({
+    Expression<String>? id,
+    Expression<String>? saleId,
+    Expression<String>? productId,
+    Expression<String>? variantId,
+    Expression<String>? productName,
+    Expression<String>? sku,
+    Expression<int>? quantityMilli,
+    Expression<int>? unitPricePaise,
+    Expression<int>? discountPaise,
+    Expression<int>? taxablePaise,
+    Expression<int>? rateBps,
+    Expression<String>? taxProfileId,
+    Expression<String>? hsn,
+    Expression<int>? cgstPaise,
+    Expression<int>? sgstPaise,
+    Expression<int>? igstPaise,
+    Expression<int>? lineTotalPaise,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (saleId != null) 'sale_id': saleId,
+      if (productId != null) 'product_id': productId,
+      if (variantId != null) 'variant_id': variantId,
+      if (productName != null) 'product_name': productName,
+      if (sku != null) 'sku': sku,
+      if (quantityMilli != null) 'quantity_milli': quantityMilli,
+      if (unitPricePaise != null) 'unit_price_paise': unitPricePaise,
+      if (discountPaise != null) 'discount_paise': discountPaise,
+      if (taxablePaise != null) 'taxable_paise': taxablePaise,
+      if (rateBps != null) 'rate_bps': rateBps,
+      if (taxProfileId != null) 'tax_profile_id': taxProfileId,
+      if (hsn != null) 'hsn': hsn,
+      if (cgstPaise != null) 'cgst_paise': cgstPaise,
+      if (sgstPaise != null) 'sgst_paise': sgstPaise,
+      if (igstPaise != null) 'igst_paise': igstPaise,
+      if (lineTotalPaise != null) 'line_total_paise': lineTotalPaise,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  SaleItemsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? saleId,
+    Value<String>? productId,
+    Value<String?>? variantId,
+    Value<String>? productName,
+    Value<String>? sku,
+    Value<int>? quantityMilli,
+    Value<int>? unitPricePaise,
+    Value<int>? discountPaise,
+    Value<int>? taxablePaise,
+    Value<int>? rateBps,
+    Value<String?>? taxProfileId,
+    Value<String?>? hsn,
+    Value<int>? cgstPaise,
+    Value<int>? sgstPaise,
+    Value<int>? igstPaise,
+    Value<int>? lineTotalPaise,
+    Value<int>? rowid,
+  }) {
+    return SaleItemsCompanion(
+      id: id ?? this.id,
+      saleId: saleId ?? this.saleId,
+      productId: productId ?? this.productId,
+      variantId: variantId ?? this.variantId,
+      productName: productName ?? this.productName,
+      sku: sku ?? this.sku,
+      quantityMilli: quantityMilli ?? this.quantityMilli,
+      unitPricePaise: unitPricePaise ?? this.unitPricePaise,
+      discountPaise: discountPaise ?? this.discountPaise,
+      taxablePaise: taxablePaise ?? this.taxablePaise,
+      rateBps: rateBps ?? this.rateBps,
+      taxProfileId: taxProfileId ?? this.taxProfileId,
+      hsn: hsn ?? this.hsn,
+      cgstPaise: cgstPaise ?? this.cgstPaise,
+      sgstPaise: sgstPaise ?? this.sgstPaise,
+      igstPaise: igstPaise ?? this.igstPaise,
+      lineTotalPaise: lineTotalPaise ?? this.lineTotalPaise,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (saleId.present) {
+      map['sale_id'] = Variable<String>(saleId.value);
+    }
+    if (productId.present) {
+      map['product_id'] = Variable<String>(productId.value);
+    }
+    if (variantId.present) {
+      map['variant_id'] = Variable<String>(variantId.value);
+    }
+    if (productName.present) {
+      map['product_name'] = Variable<String>(productName.value);
+    }
+    if (sku.present) {
+      map['sku'] = Variable<String>(sku.value);
+    }
+    if (quantityMilli.present) {
+      map['quantity_milli'] = Variable<int>(quantityMilli.value);
+    }
+    if (unitPricePaise.present) {
+      map['unit_price_paise'] = Variable<int>(unitPricePaise.value);
+    }
+    if (discountPaise.present) {
+      map['discount_paise'] = Variable<int>(discountPaise.value);
+    }
+    if (taxablePaise.present) {
+      map['taxable_paise'] = Variable<int>(taxablePaise.value);
+    }
+    if (rateBps.present) {
+      map['rate_bps'] = Variable<int>(rateBps.value);
+    }
+    if (taxProfileId.present) {
+      map['tax_profile_id'] = Variable<String>(taxProfileId.value);
+    }
+    if (hsn.present) {
+      map['hsn'] = Variable<String>(hsn.value);
+    }
+    if (cgstPaise.present) {
+      map['cgst_paise'] = Variable<int>(cgstPaise.value);
+    }
+    if (sgstPaise.present) {
+      map['sgst_paise'] = Variable<int>(sgstPaise.value);
+    }
+    if (igstPaise.present) {
+      map['igst_paise'] = Variable<int>(igstPaise.value);
+    }
+    if (lineTotalPaise.present) {
+      map['line_total_paise'] = Variable<int>(lineTotalPaise.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('SaleItemsCompanion(')
+          ..write('id: $id, ')
+          ..write('saleId: $saleId, ')
+          ..write('productId: $productId, ')
+          ..write('variantId: $variantId, ')
+          ..write('productName: $productName, ')
+          ..write('sku: $sku, ')
+          ..write('quantityMilli: $quantityMilli, ')
+          ..write('unitPricePaise: $unitPricePaise, ')
+          ..write('discountPaise: $discountPaise, ')
+          ..write('taxablePaise: $taxablePaise, ')
+          ..write('rateBps: $rateBps, ')
+          ..write('taxProfileId: $taxProfileId, ')
+          ..write('hsn: $hsn, ')
+          ..write('cgstPaise: $cgstPaise, ')
+          ..write('sgstPaise: $sgstPaise, ')
+          ..write('igstPaise: $igstPaise, ')
+          ..write('lineTotalPaise: $lineTotalPaise, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $PaymentsTable extends Payments with TableInfo<$PaymentsTable, Payment> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $PaymentsTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _saleIdMeta = const VerificationMeta('saleId');
+  @override
+  late final GeneratedColumn<String> saleId = GeneratedColumn<String>(
+    'sale_id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'REFERENCES sales (id)',
+    ),
+  );
+  static const VerificationMeta _methodMeta = const VerificationMeta('method');
+  @override
+  late final GeneratedColumn<String> method = GeneratedColumn<String>(
+    'method',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _amountPaiseMeta = const VerificationMeta(
+    'amountPaise',
+  );
+  @override
+  late final GeneratedColumn<int> amountPaise = GeneratedColumn<int>(
+    'amount_paise',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _referenceMeta = const VerificationMeta(
+    'reference',
+  );
+  @override
+  late final GeneratedColumn<String> reference = GeneratedColumn<String>(
+    'reference',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _statusMeta = const VerificationMeta('status');
+  @override
+  late final GeneratedColumn<String> status = GeneratedColumn<String>(
+    'status',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('recorded'),
+  );
+  static const VerificationMeta _confirmationTypeMeta = const VerificationMeta(
+    'confirmationType',
+  );
+  @override
+  late final GeneratedColumn<String> confirmationType = GeneratedColumn<String>(
+    'confirmation_type',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant('manual'),
+  );
+  static const VerificationMeta _createdAtMeta = const VerificationMeta(
+    'createdAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> createdAt = GeneratedColumn<DateTime>(
+    'created_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    saleId,
+    method,
+    amountPaise,
+    reference,
+    status,
+    confirmationType,
+    createdAt,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'payments';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<Payment> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('sale_id')) {
+      context.handle(
+        _saleIdMeta,
+        saleId.isAcceptableOrUnknown(data['sale_id']!, _saleIdMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_saleIdMeta);
+    }
+    if (data.containsKey('method')) {
+      context.handle(
+        _methodMeta,
+        method.isAcceptableOrUnknown(data['method']!, _methodMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_methodMeta);
+    }
+    if (data.containsKey('amount_paise')) {
+      context.handle(
+        _amountPaiseMeta,
+        amountPaise.isAcceptableOrUnknown(
+          data['amount_paise']!,
+          _amountPaiseMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_amountPaiseMeta);
+    }
+    if (data.containsKey('reference')) {
+      context.handle(
+        _referenceMeta,
+        reference.isAcceptableOrUnknown(data['reference']!, _referenceMeta),
+      );
+    }
+    if (data.containsKey('status')) {
+      context.handle(
+        _statusMeta,
+        status.isAcceptableOrUnknown(data['status']!, _statusMeta),
+      );
+    }
+    if (data.containsKey('confirmation_type')) {
+      context.handle(
+        _confirmationTypeMeta,
+        confirmationType.isAcceptableOrUnknown(
+          data['confirmation_type']!,
+          _confirmationTypeMeta,
+        ),
+      );
+    }
+    if (data.containsKey('created_at')) {
+      context.handle(
+        _createdAtMeta,
+        createdAt.isAcceptableOrUnknown(data['created_at']!, _createdAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_createdAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  Payment map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return Payment(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      saleId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}sale_id'],
+      )!,
+      method: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}method'],
+      )!,
+      amountPaise: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}amount_paise'],
+      )!,
+      reference: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}reference'],
+      ),
+      status: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}status'],
+      )!,
+      confirmationType: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}confirmation_type'],
+      )!,
+      createdAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}created_at'],
+      )!,
+    );
+  }
+
+  @override
+  $PaymentsTable createAlias(String alias) {
+    return $PaymentsTable(attachedDatabase, alias);
+  }
+}
+
+class Payment extends DataClass implements Insertable<Payment> {
+  final String id;
+  final String saleId;
+  final String method;
+  final int amountPaise;
+  final String? reference;
+  final String status;
+  final String confirmationType;
+  final DateTime createdAt;
+  const Payment({
+    required this.id,
+    required this.saleId,
+    required this.method,
+    required this.amountPaise,
+    this.reference,
+    required this.status,
+    required this.confirmationType,
+    required this.createdAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['sale_id'] = Variable<String>(saleId);
+    map['method'] = Variable<String>(method);
+    map['amount_paise'] = Variable<int>(amountPaise);
+    if (!nullToAbsent || reference != null) {
+      map['reference'] = Variable<String>(reference);
+    }
+    map['status'] = Variable<String>(status);
+    map['confirmation_type'] = Variable<String>(confirmationType);
+    map['created_at'] = Variable<DateTime>(createdAt);
+    return map;
+  }
+
+  PaymentsCompanion toCompanion(bool nullToAbsent) {
+    return PaymentsCompanion(
+      id: Value(id),
+      saleId: Value(saleId),
+      method: Value(method),
+      amountPaise: Value(amountPaise),
+      reference: reference == null && nullToAbsent
+          ? const Value.absent()
+          : Value(reference),
+      status: Value(status),
+      confirmationType: Value(confirmationType),
+      createdAt: Value(createdAt),
+    );
+  }
+
+  factory Payment.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return Payment(
+      id: serializer.fromJson<String>(json['id']),
+      saleId: serializer.fromJson<String>(json['saleId']),
+      method: serializer.fromJson<String>(json['method']),
+      amountPaise: serializer.fromJson<int>(json['amountPaise']),
+      reference: serializer.fromJson<String?>(json['reference']),
+      status: serializer.fromJson<String>(json['status']),
+      confirmationType: serializer.fromJson<String>(json['confirmationType']),
+      createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'saleId': serializer.toJson<String>(saleId),
+      'method': serializer.toJson<String>(method),
+      'amountPaise': serializer.toJson<int>(amountPaise),
+      'reference': serializer.toJson<String?>(reference),
+      'status': serializer.toJson<String>(status),
+      'confirmationType': serializer.toJson<String>(confirmationType),
+      'createdAt': serializer.toJson<DateTime>(createdAt),
+    };
+  }
+
+  Payment copyWith({
+    String? id,
+    String? saleId,
+    String? method,
+    int? amountPaise,
+    Value<String?> reference = const Value.absent(),
+    String? status,
+    String? confirmationType,
+    DateTime? createdAt,
+  }) => Payment(
+    id: id ?? this.id,
+    saleId: saleId ?? this.saleId,
+    method: method ?? this.method,
+    amountPaise: amountPaise ?? this.amountPaise,
+    reference: reference.present ? reference.value : this.reference,
+    status: status ?? this.status,
+    confirmationType: confirmationType ?? this.confirmationType,
+    createdAt: createdAt ?? this.createdAt,
+  );
+  Payment copyWithCompanion(PaymentsCompanion data) {
+    return Payment(
+      id: data.id.present ? data.id.value : this.id,
+      saleId: data.saleId.present ? data.saleId.value : this.saleId,
+      method: data.method.present ? data.method.value : this.method,
+      amountPaise: data.amountPaise.present
+          ? data.amountPaise.value
+          : this.amountPaise,
+      reference: data.reference.present ? data.reference.value : this.reference,
+      status: data.status.present ? data.status.value : this.status,
+      confirmationType: data.confirmationType.present
+          ? data.confirmationType.value
+          : this.confirmationType,
+      createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('Payment(')
+          ..write('id: $id, ')
+          ..write('saleId: $saleId, ')
+          ..write('method: $method, ')
+          ..write('amountPaise: $amountPaise, ')
+          ..write('reference: $reference, ')
+          ..write('status: $status, ')
+          ..write('confirmationType: $confirmationType, ')
+          ..write('createdAt: $createdAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(
+    id,
+    saleId,
+    method,
+    amountPaise,
+    reference,
+    status,
+    confirmationType,
+    createdAt,
+  );
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is Payment &&
+          other.id == this.id &&
+          other.saleId == this.saleId &&
+          other.method == this.method &&
+          other.amountPaise == this.amountPaise &&
+          other.reference == this.reference &&
+          other.status == this.status &&
+          other.confirmationType == this.confirmationType &&
+          other.createdAt == this.createdAt);
+}
+
+class PaymentsCompanion extends UpdateCompanion<Payment> {
+  final Value<String> id;
+  final Value<String> saleId;
+  final Value<String> method;
+  final Value<int> amountPaise;
+  final Value<String?> reference;
+  final Value<String> status;
+  final Value<String> confirmationType;
+  final Value<DateTime> createdAt;
+  final Value<int> rowid;
+  const PaymentsCompanion({
+    this.id = const Value.absent(),
+    this.saleId = const Value.absent(),
+    this.method = const Value.absent(),
+    this.amountPaise = const Value.absent(),
+    this.reference = const Value.absent(),
+    this.status = const Value.absent(),
+    this.confirmationType = const Value.absent(),
+    this.createdAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  PaymentsCompanion.insert({
+    required String id,
+    required String saleId,
+    required String method,
+    required int amountPaise,
+    this.reference = const Value.absent(),
+    this.status = const Value.absent(),
+    this.confirmationType = const Value.absent(),
+    required DateTime createdAt,
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       saleId = Value(saleId),
+       method = Value(method),
+       amountPaise = Value(amountPaise),
+       createdAt = Value(createdAt);
+  static Insertable<Payment> custom({
+    Expression<String>? id,
+    Expression<String>? saleId,
+    Expression<String>? method,
+    Expression<int>? amountPaise,
+    Expression<String>? reference,
+    Expression<String>? status,
+    Expression<String>? confirmationType,
+    Expression<DateTime>? createdAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (saleId != null) 'sale_id': saleId,
+      if (method != null) 'method': method,
+      if (amountPaise != null) 'amount_paise': amountPaise,
+      if (reference != null) 'reference': reference,
+      if (status != null) 'status': status,
+      if (confirmationType != null) 'confirmation_type': confirmationType,
+      if (createdAt != null) 'created_at': createdAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  PaymentsCompanion copyWith({
+    Value<String>? id,
+    Value<String>? saleId,
+    Value<String>? method,
+    Value<int>? amountPaise,
+    Value<String?>? reference,
+    Value<String>? status,
+    Value<String>? confirmationType,
+    Value<DateTime>? createdAt,
+    Value<int>? rowid,
+  }) {
+    return PaymentsCompanion(
+      id: id ?? this.id,
+      saleId: saleId ?? this.saleId,
+      method: method ?? this.method,
+      amountPaise: amountPaise ?? this.amountPaise,
+      reference: reference ?? this.reference,
+      status: status ?? this.status,
+      confirmationType: confirmationType ?? this.confirmationType,
+      createdAt: createdAt ?? this.createdAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (saleId.present) {
+      map['sale_id'] = Variable<String>(saleId.value);
+    }
+    if (method.present) {
+      map['method'] = Variable<String>(method.value);
+    }
+    if (amountPaise.present) {
+      map['amount_paise'] = Variable<int>(amountPaise.value);
+    }
+    if (reference.present) {
+      map['reference'] = Variable<String>(reference.value);
+    }
+    if (status.present) {
+      map['status'] = Variable<String>(status.value);
+    }
+    if (confirmationType.present) {
+      map['confirmation_type'] = Variable<String>(confirmationType.value);
+    }
+    if (createdAt.present) {
+      map['created_at'] = Variable<DateTime>(createdAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('PaymentsCompanion(')
+          ..write('id: $id, ')
+          ..write('saleId: $saleId, ')
+          ..write('method: $method, ')
+          ..write('amountPaise: $amountPaise, ')
+          ..write('reference: $reference, ')
+          ..write('status: $status, ')
+          ..write('confirmationType: $confirmationType, ')
+          ..write('createdAt: $createdAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
+class $InvoiceCountersTable extends InvoiceCounters
+    with TableInfo<$InvoiceCountersTable, InvoiceCounter> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $InvoiceCountersTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _idMeta = const VerificationMeta('id');
+  @override
+  late final GeneratedColumn<String> id = GeneratedColumn<String>(
+    'id',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _seriesMeta = const VerificationMeta('series');
+  @override
+  late final GeneratedColumn<String> series = GeneratedColumn<String>(
+    'series',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _financialYearMeta = const VerificationMeta(
+    'financialYear',
+  );
+  @override
+  late final GeneratedColumn<String> financialYear = GeneratedColumn<String>(
+    'financial_year',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _lastSequenceMeta = const VerificationMeta(
+    'lastSequence',
+  );
+  @override
+  late final GeneratedColumn<int> lastSequence = GeneratedColumn<int>(
+    'last_sequence',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(0),
+  );
+  @override
+  List<GeneratedColumn> get $columns => [
+    id,
+    series,
+    financialYear,
+    lastSequence,
+  ];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'invoice_counters';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<InvoiceCounter> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('id')) {
+      context.handle(_idMeta, id.isAcceptableOrUnknown(data['id']!, _idMeta));
+    } else if (isInserting) {
+      context.missing(_idMeta);
+    }
+    if (data.containsKey('series')) {
+      context.handle(
+        _seriesMeta,
+        series.isAcceptableOrUnknown(data['series']!, _seriesMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_seriesMeta);
+    }
+    if (data.containsKey('financial_year')) {
+      context.handle(
+        _financialYearMeta,
+        financialYear.isAcceptableOrUnknown(
+          data['financial_year']!,
+          _financialYearMeta,
+        ),
+      );
+    } else if (isInserting) {
+      context.missing(_financialYearMeta);
+    }
+    if (data.containsKey('last_sequence')) {
+      context.handle(
+        _lastSequenceMeta,
+        lastSequence.isAcceptableOrUnknown(
+          data['last_sequence']!,
+          _lastSequenceMeta,
+        ),
+      );
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {id};
+  @override
+  List<Set<GeneratedColumn>> get uniqueKeys => [
+    {series, financialYear},
+  ];
+  @override
+  InvoiceCounter map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return InvoiceCounter(
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}id'],
+      )!,
+      series: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}series'],
+      )!,
+      financialYear: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}financial_year'],
+      )!,
+      lastSequence: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}last_sequence'],
+      )!,
+    );
+  }
+
+  @override
+  $InvoiceCountersTable createAlias(String alias) {
+    return $InvoiceCountersTable(attachedDatabase, alias);
+  }
+}
+
+class InvoiceCounter extends DataClass implements Insertable<InvoiceCounter> {
+  final String id;
+  final String series;
+  final String financialYear;
+  final int lastSequence;
+  const InvoiceCounter({
+    required this.id,
+    required this.series,
+    required this.financialYear,
+    required this.lastSequence,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['id'] = Variable<String>(id);
+    map['series'] = Variable<String>(series);
+    map['financial_year'] = Variable<String>(financialYear);
+    map['last_sequence'] = Variable<int>(lastSequence);
+    return map;
+  }
+
+  InvoiceCountersCompanion toCompanion(bool nullToAbsent) {
+    return InvoiceCountersCompanion(
+      id: Value(id),
+      series: Value(series),
+      financialYear: Value(financialYear),
+      lastSequence: Value(lastSequence),
+    );
+  }
+
+  factory InvoiceCounter.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return InvoiceCounter(
+      id: serializer.fromJson<String>(json['id']),
+      series: serializer.fromJson<String>(json['series']),
+      financialYear: serializer.fromJson<String>(json['financialYear']),
+      lastSequence: serializer.fromJson<int>(json['lastSequence']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'id': serializer.toJson<String>(id),
+      'series': serializer.toJson<String>(series),
+      'financialYear': serializer.toJson<String>(financialYear),
+      'lastSequence': serializer.toJson<int>(lastSequence),
+    };
+  }
+
+  InvoiceCounter copyWith({
+    String? id,
+    String? series,
+    String? financialYear,
+    int? lastSequence,
+  }) => InvoiceCounter(
+    id: id ?? this.id,
+    series: series ?? this.series,
+    financialYear: financialYear ?? this.financialYear,
+    lastSequence: lastSequence ?? this.lastSequence,
+  );
+  InvoiceCounter copyWithCompanion(InvoiceCountersCompanion data) {
+    return InvoiceCounter(
+      id: data.id.present ? data.id.value : this.id,
+      series: data.series.present ? data.series.value : this.series,
+      financialYear: data.financialYear.present
+          ? data.financialYear.value
+          : this.financialYear,
+      lastSequence: data.lastSequence.present
+          ? data.lastSequence.value
+          : this.lastSequence,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('InvoiceCounter(')
+          ..write('id: $id, ')
+          ..write('series: $series, ')
+          ..write('financialYear: $financialYear, ')
+          ..write('lastSequence: $lastSequence')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(id, series, financialYear, lastSequence);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is InvoiceCounter &&
+          other.id == this.id &&
+          other.series == this.series &&
+          other.financialYear == this.financialYear &&
+          other.lastSequence == this.lastSequence);
+}
+
+class InvoiceCountersCompanion extends UpdateCompanion<InvoiceCounter> {
+  final Value<String> id;
+  final Value<String> series;
+  final Value<String> financialYear;
+  final Value<int> lastSequence;
+  final Value<int> rowid;
+  const InvoiceCountersCompanion({
+    this.id = const Value.absent(),
+    this.series = const Value.absent(),
+    this.financialYear = const Value.absent(),
+    this.lastSequence = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  InvoiceCountersCompanion.insert({
+    required String id,
+    required String series,
+    required String financialYear,
+    this.lastSequence = const Value.absent(),
+    this.rowid = const Value.absent(),
+  }) : id = Value(id),
+       series = Value(series),
+       financialYear = Value(financialYear);
+  static Insertable<InvoiceCounter> custom({
+    Expression<String>? id,
+    Expression<String>? series,
+    Expression<String>? financialYear,
+    Expression<int>? lastSequence,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (id != null) 'id': id,
+      if (series != null) 'series': series,
+      if (financialYear != null) 'financial_year': financialYear,
+      if (lastSequence != null) 'last_sequence': lastSequence,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  InvoiceCountersCompanion copyWith({
+    Value<String>? id,
+    Value<String>? series,
+    Value<String>? financialYear,
+    Value<int>? lastSequence,
+    Value<int>? rowid,
+  }) {
+    return InvoiceCountersCompanion(
+      id: id ?? this.id,
+      series: series ?? this.series,
+      financialYear: financialYear ?? this.financialYear,
+      lastSequence: lastSequence ?? this.lastSequence,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (id.present) {
+      map['id'] = Variable<String>(id.value);
+    }
+    if (series.present) {
+      map['series'] = Variable<String>(series.value);
+    }
+    if (financialYear.present) {
+      map['financial_year'] = Variable<String>(financialYear.value);
+    }
+    if (lastSequence.present) {
+      map['last_sequence'] = Variable<int>(lastSequence.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('InvoiceCountersCompanion(')
+          ..write('id: $id, ')
+          ..write('series: $series, ')
+          ..write('financialYear: $financialYear, ')
+          ..write('lastSequence: $lastSequence, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -8397,6 +11587,12 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $StockMovementsTable stockMovements = $StockMovementsTable(this);
   late final $SettingsTable settings = $SettingsTable(this);
   late final $AuditLogTable auditLog = $AuditLogTable(this);
+  late final $SalesTable sales = $SalesTable(this);
+  late final $SaleItemsTable saleItems = $SaleItemsTable(this);
+  late final $PaymentsTable payments = $PaymentsTable(this);
+  late final $InvoiceCountersTable invoiceCounters = $InvoiceCountersTable(
+    this,
+  );
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -8417,6 +11613,10 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     stockMovements,
     settings,
     auditLog,
+    sales,
+    saleItems,
+    payments,
+    invoiceCounters,
   ];
 }
 
@@ -8578,6 +11778,25 @@ final class $$StoresTableReferences
     ).filter((f) => f.storeId.id.sqlEquals($_itemColumn<String>('id')!));
 
     final cache = $_typedResult.readTableOrNull(_stockMovementsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$SalesTable, List<Sale>> _salesRefsTable(
+    _$AppDatabase db,
+  ) => MultiTypedResultKey.fromTable(
+    db.sales,
+    aliasName: $_aliasNameGenerator(db.stores.id, db.sales.storeId),
+  );
+
+  $$SalesTableProcessedTableManager get salesRefs {
+    final manager = $$SalesTableTableManager(
+      $_db,
+      $_db.sales,
+    ).filter((f) => f.storeId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_salesRefsTable($_db));
     return ProcessedTableManager(
       manager.$state.copyWith(prefetchedData: cache),
     );
@@ -8799,6 +12018,31 @@ class $$StoresTableFilterComposer
           }) => $$StockMovementsTableFilterComposer(
             $db: $db,
             $table: $db.stockMovements,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> salesRefs(
+    Expression<bool> Function($$SalesTableFilterComposer f) f,
+  ) {
+    final $$SalesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.sales,
+      getReferencedColumn: (t) => t.storeId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$SalesTableFilterComposer(
+            $db: $db,
+            $table: $db.sales,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -9067,6 +12311,31 @@ class $$StoresTableAnnotationComposer
     );
     return f(composer);
   }
+
+  Expression<T> salesRefs<T extends Object>(
+    Expression<T> Function($$SalesTableAnnotationComposer a) f,
+  ) {
+    final $$SalesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.sales,
+      getReferencedColumn: (t) => t.storeId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$SalesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.sales,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$StoresTableTableManager
@@ -9090,6 +12359,7 @@ class $$StoresTableTableManager
             bool skuRegistryRefs,
             bool scanEventsRefs,
             bool stockMovementsRefs,
+            bool salesRefs,
           })
         > {
   $$StoresTableTableManager(_$AppDatabase db, $StoresTable table)
@@ -9162,6 +12432,7 @@ class $$StoresTableTableManager
                 skuRegistryRefs = false,
                 scanEventsRefs = false,
                 stockMovementsRefs = false,
+                salesRefs = false,
               }) {
                 return PrefetchHooks(
                   db: db,
@@ -9173,6 +12444,7 @@ class $$StoresTableTableManager
                     if (skuRegistryRefs) db.skuRegistry,
                     if (scanEventsRefs) db.scanEvents,
                     if (stockMovementsRefs) db.stockMovements,
+                    if (salesRefs) db.sales,
                   ],
                   addJoins: null,
                   getPrefetchedDataCallback: (items) async {
@@ -9312,6 +12584,19 @@ class $$StoresTableTableManager
                               ),
                           typedResults: items,
                         ),
+                      if (salesRefs)
+                        await $_getPrefetchedData<Store, $StoresTable, Sale>(
+                          currentTable: table,
+                          referencedTable: $$StoresTableReferences
+                              ._salesRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$StoresTableReferences(db, table, p0).salesRefs,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.storeId == item.id,
+                              ),
+                          typedResults: items,
+                        ),
                     ];
                   },
                 );
@@ -9340,6 +12625,7 @@ typedef $$StoresTableProcessedTableManager =
         bool skuRegistryRefs,
         bool scanEventsRefs,
         bool stockMovementsRefs,
+        bool salesRefs,
       })
     >;
 typedef $$UsersTableCreateCompanionBuilder =
@@ -11979,6 +15265,24 @@ final class $$ProductsTableReferences
       manager.$state.copyWith(prefetchedData: cache),
     );
   }
+
+  static MultiTypedResultKey<$SaleItemsTable, List<SaleItem>>
+  _saleItemsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.saleItems,
+    aliasName: $_aliasNameGenerator(db.products.id, db.saleItems.productId),
+  );
+
+  $$SaleItemsTableProcessedTableManager get saleItemsRefs {
+    final manager = $$SaleItemsTableTableManager(
+      $_db,
+      $_db.saleItems,
+    ).filter((f) => f.productId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_saleItemsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
 }
 
 class $$ProductsTableFilterComposer
@@ -12301,6 +15605,31 @@ class $$ProductsTableFilterComposer
           }) => $$StockMovementsTableFilterComposer(
             $db: $db,
             $table: $db.stockMovements,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> saleItemsRefs(
+    Expression<bool> Function($$SaleItemsTableFilterComposer f) f,
+  ) {
+    final $$SaleItemsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.saleItems,
+      getReferencedColumn: (t) => t.productId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$SaleItemsTableFilterComposer(
+            $db: $db,
+            $table: $db.saleItems,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -12823,6 +16152,31 @@ class $$ProductsTableAnnotationComposer
     );
     return f(composer);
   }
+
+  Expression<T> saleItemsRefs<T extends Object>(
+    Expression<T> Function($$SaleItemsTableAnnotationComposer a) f,
+  ) {
+    final $$SaleItemsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.saleItems,
+      getReferencedColumn: (t) => t.productId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$SaleItemsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.saleItems,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$ProductsTableTableManager
@@ -12849,6 +16203,7 @@ class $$ProductsTableTableManager
             bool productImagesRefs,
             bool scanEventsRefs,
             bool stockMovementsRefs,
+            bool saleItemsRefs,
           })
         > {
   $$ProductsTableTableManager(_$AppDatabase db, $ProductsTable table)
@@ -12978,6 +16333,7 @@ class $$ProductsTableTableManager
                 productImagesRefs = false,
                 scanEventsRefs = false,
                 stockMovementsRefs = false,
+                saleItemsRefs = false,
               }) {
                 return PrefetchHooks(
                   db: db,
@@ -12987,6 +16343,7 @@ class $$ProductsTableTableManager
                     if (productImagesRefs) db.productImages,
                     if (scanEventsRefs) db.scanEvents,
                     if (stockMovementsRefs) db.stockMovements,
+                    if (saleItemsRefs) db.saleItems,
                   ],
                   addJoins:
                       <
@@ -13179,6 +16536,27 @@ class $$ProductsTableTableManager
                               ),
                           typedResults: items,
                         ),
+                      if (saleItemsRefs)
+                        await $_getPrefetchedData<
+                          Product,
+                          $ProductsTable,
+                          SaleItem
+                        >(
+                          currentTable: table,
+                          referencedTable: $$ProductsTableReferences
+                              ._saleItemsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$ProductsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).saleItemsRefs,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.productId == item.id,
+                              ),
+                          typedResults: items,
+                        ),
                     ];
                   },
                 );
@@ -13210,6 +16588,7 @@ typedef $$ProductsTableProcessedTableManager =
         bool productImagesRefs,
         bool scanEventsRefs,
         bool stockMovementsRefs,
+        bool saleItemsRefs,
       })
     >;
 typedef $$SkuRegistryTableCreateCompanionBuilder =
@@ -13630,6 +17009,27 @@ final class $$ProductVariantsTableReferences
       manager.$state.copyWith(prefetchedData: cache),
     );
   }
+
+  static MultiTypedResultKey<$SaleItemsTable, List<SaleItem>>
+  _saleItemsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.saleItems,
+    aliasName: $_aliasNameGenerator(
+      db.productVariants.id,
+      db.saleItems.variantId,
+    ),
+  );
+
+  $$SaleItemsTableProcessedTableManager get saleItemsRefs {
+    final manager = $$SaleItemsTableTableManager(
+      $_db,
+      $_db.saleItems,
+    ).filter((f) => f.variantId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_saleItemsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
 }
 
 class $$ProductVariantsTableFilterComposer
@@ -13730,6 +17130,31 @@ class $$ProductVariantsTableFilterComposer
           }) => $$ProductBarcodesTableFilterComposer(
             $db: $db,
             $table: $db.productBarcodes,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> saleItemsRefs(
+    Expression<bool> Function($$SaleItemsTableFilterComposer f) f,
+  ) {
+    final $$SaleItemsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.saleItems,
+      getReferencedColumn: (t) => t.variantId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$SaleItemsTableFilterComposer(
+            $db: $db,
+            $table: $db.saleItems,
             $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
             joinBuilder: joinBuilder,
             $removeJoinBuilderFromRootComposer:
@@ -13915,6 +17340,31 @@ class $$ProductVariantsTableAnnotationComposer
     );
     return f(composer);
   }
+
+  Expression<T> saleItemsRefs<T extends Object>(
+    Expression<T> Function($$SaleItemsTableAnnotationComposer a) f,
+  ) {
+    final $$SaleItemsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.saleItems,
+      getReferencedColumn: (t) => t.variantId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$SaleItemsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.saleItems,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
 }
 
 class $$ProductVariantsTableTableManager
@@ -13930,7 +17380,11 @@ class $$ProductVariantsTableTableManager
           $$ProductVariantsTableUpdateCompanionBuilder,
           (ProductVariant, $$ProductVariantsTableReferences),
           ProductVariant,
-          PrefetchHooks Function({bool productId, bool productBarcodesRefs})
+          PrefetchHooks Function({
+            bool productId,
+            bool productBarcodesRefs,
+            bool saleItemsRefs,
+          })
         > {
   $$ProductVariantsTableTableManager(
     _$AppDatabase db,
@@ -14010,11 +17464,16 @@ class $$ProductVariantsTableTableManager
               )
               .toList(),
           prefetchHooksCallback:
-              ({productId = false, productBarcodesRefs = false}) {
+              ({
+                productId = false,
+                productBarcodesRefs = false,
+                saleItemsRefs = false,
+              }) {
                 return PrefetchHooks(
                   db: db,
                   explicitlyWatchedTables: [
                     if (productBarcodesRefs) db.productBarcodes,
+                    if (saleItemsRefs) db.saleItems,
                   ],
                   addJoins:
                       <
@@ -14073,6 +17532,27 @@ class $$ProductVariantsTableTableManager
                               ),
                           typedResults: items,
                         ),
+                      if (saleItemsRefs)
+                        await $_getPrefetchedData<
+                          ProductVariant,
+                          $ProductVariantsTable,
+                          SaleItem
+                        >(
+                          currentTable: table,
+                          referencedTable: $$ProductVariantsTableReferences
+                              ._saleItemsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$ProductVariantsTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).saleItemsRefs,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.variantId == item.id,
+                              ),
+                          typedResults: items,
+                        ),
                     ];
                   },
                 );
@@ -14093,7 +17573,11 @@ typedef $$ProductVariantsTableProcessedTableManager =
       $$ProductVariantsTableUpdateCompanionBuilder,
       (ProductVariant, $$ProductVariantsTableReferences),
       ProductVariant,
-      PrefetchHooks Function({bool productId, bool productBarcodesRefs})
+      PrefetchHooks Function({
+        bool productId,
+        bool productBarcodesRefs,
+        bool saleItemsRefs,
+      })
     >;
 typedef $$ProductBarcodesTableCreateCompanionBuilder =
     ProductBarcodesCompanion Function({
@@ -16511,6 +19995,2207 @@ typedef $$AuditLogTableProcessedTableManager =
       AuditLogData,
       PrefetchHooks Function({bool actorId})
     >;
+typedef $$SalesTableCreateCompanionBuilder =
+    SalesCompanion Function({
+      required String id,
+      required String storeId,
+      required String invoiceNumber,
+      required String financialYear,
+      required String invoiceSeries,
+      Value<String?> customerName,
+      required int subtotalPaise,
+      required int itemDiscountPaise,
+      required int billDiscountPaise,
+      required int taxablePaise,
+      required int cgstPaise,
+      required int sgstPaise,
+      required int igstPaise,
+      required int totalTaxPaise,
+      required int roundOffPaise,
+      required int grandTotalPaise,
+      required int paidPaise,
+      Value<String> paymentStatus,
+      Value<String> saleStatus,
+      required String idempotencyKey,
+      Value<String> supplyType,
+      Value<String?> storeStateCode,
+      Value<String?> customerStateCode,
+      required DateTime createdAt,
+      Value<int> rowid,
+    });
+typedef $$SalesTableUpdateCompanionBuilder =
+    SalesCompanion Function({
+      Value<String> id,
+      Value<String> storeId,
+      Value<String> invoiceNumber,
+      Value<String> financialYear,
+      Value<String> invoiceSeries,
+      Value<String?> customerName,
+      Value<int> subtotalPaise,
+      Value<int> itemDiscountPaise,
+      Value<int> billDiscountPaise,
+      Value<int> taxablePaise,
+      Value<int> cgstPaise,
+      Value<int> sgstPaise,
+      Value<int> igstPaise,
+      Value<int> totalTaxPaise,
+      Value<int> roundOffPaise,
+      Value<int> grandTotalPaise,
+      Value<int> paidPaise,
+      Value<String> paymentStatus,
+      Value<String> saleStatus,
+      Value<String> idempotencyKey,
+      Value<String> supplyType,
+      Value<String?> storeStateCode,
+      Value<String?> customerStateCode,
+      Value<DateTime> createdAt,
+      Value<int> rowid,
+    });
+
+final class $$SalesTableReferences
+    extends BaseReferences<_$AppDatabase, $SalesTable, Sale> {
+  $$SalesTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $StoresTable _storeIdTable(_$AppDatabase db) => db.stores.createAlias(
+    $_aliasNameGenerator(db.sales.storeId, db.stores.id),
+  );
+
+  $$StoresTableProcessedTableManager get storeId {
+    final $_column = $_itemColumn<String>('store_id')!;
+
+    final manager = $$StoresTableTableManager(
+      $_db,
+      $_db.stores,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_storeIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static MultiTypedResultKey<$SaleItemsTable, List<SaleItem>>
+  _saleItemsRefsTable(_$AppDatabase db) => MultiTypedResultKey.fromTable(
+    db.saleItems,
+    aliasName: $_aliasNameGenerator(db.sales.id, db.saleItems.saleId),
+  );
+
+  $$SaleItemsTableProcessedTableManager get saleItemsRefs {
+    final manager = $$SaleItemsTableTableManager(
+      $_db,
+      $_db.saleItems,
+    ).filter((f) => f.saleId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_saleItemsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+
+  static MultiTypedResultKey<$PaymentsTable, List<Payment>> _paymentsRefsTable(
+    _$AppDatabase db,
+  ) => MultiTypedResultKey.fromTable(
+    db.payments,
+    aliasName: $_aliasNameGenerator(db.sales.id, db.payments.saleId),
+  );
+
+  $$PaymentsTableProcessedTableManager get paymentsRefs {
+    final manager = $$PaymentsTableTableManager(
+      $_db,
+      $_db.payments,
+    ).filter((f) => f.saleId.id.sqlEquals($_itemColumn<String>('id')!));
+
+    final cache = $_typedResult.readTableOrNull(_paymentsRefsTable($_db));
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: cache),
+    );
+  }
+}
+
+class $$SalesTableFilterComposer extends Composer<_$AppDatabase, $SalesTable> {
+  $$SalesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get invoiceNumber => $composableBuilder(
+    column: $table.invoiceNumber,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get financialYear => $composableBuilder(
+    column: $table.financialYear,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get invoiceSeries => $composableBuilder(
+    column: $table.invoiceSeries,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get customerName => $composableBuilder(
+    column: $table.customerName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get subtotalPaise => $composableBuilder(
+    column: $table.subtotalPaise,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get itemDiscountPaise => $composableBuilder(
+    column: $table.itemDiscountPaise,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get billDiscountPaise => $composableBuilder(
+    column: $table.billDiscountPaise,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get taxablePaise => $composableBuilder(
+    column: $table.taxablePaise,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get cgstPaise => $composableBuilder(
+    column: $table.cgstPaise,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get sgstPaise => $composableBuilder(
+    column: $table.sgstPaise,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get igstPaise => $composableBuilder(
+    column: $table.igstPaise,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get totalTaxPaise => $composableBuilder(
+    column: $table.totalTaxPaise,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get roundOffPaise => $composableBuilder(
+    column: $table.roundOffPaise,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get grandTotalPaise => $composableBuilder(
+    column: $table.grandTotalPaise,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get paidPaise => $composableBuilder(
+    column: $table.paidPaise,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get paymentStatus => $composableBuilder(
+    column: $table.paymentStatus,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get saleStatus => $composableBuilder(
+    column: $table.saleStatus,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get idempotencyKey => $composableBuilder(
+    column: $table.idempotencyKey,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get supplyType => $composableBuilder(
+    column: $table.supplyType,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get storeStateCode => $composableBuilder(
+    column: $table.storeStateCode,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get customerStateCode => $composableBuilder(
+    column: $table.customerStateCode,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$StoresTableFilterComposer get storeId {
+    final $$StoresTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.storeId,
+      referencedTable: $db.stores,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$StoresTableFilterComposer(
+            $db: $db,
+            $table: $db.stores,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  Expression<bool> saleItemsRefs(
+    Expression<bool> Function($$SaleItemsTableFilterComposer f) f,
+  ) {
+    final $$SaleItemsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.saleItems,
+      getReferencedColumn: (t) => t.saleId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$SaleItemsTableFilterComposer(
+            $db: $db,
+            $table: $db.saleItems,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<bool> paymentsRefs(
+    Expression<bool> Function($$PaymentsTableFilterComposer f) f,
+  ) {
+    final $$PaymentsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.payments,
+      getReferencedColumn: (t) => t.saleId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PaymentsTableFilterComposer(
+            $db: $db,
+            $table: $db.payments,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$SalesTableOrderingComposer
+    extends Composer<_$AppDatabase, $SalesTable> {
+  $$SalesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get invoiceNumber => $composableBuilder(
+    column: $table.invoiceNumber,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get financialYear => $composableBuilder(
+    column: $table.financialYear,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get invoiceSeries => $composableBuilder(
+    column: $table.invoiceSeries,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get customerName => $composableBuilder(
+    column: $table.customerName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get subtotalPaise => $composableBuilder(
+    column: $table.subtotalPaise,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get itemDiscountPaise => $composableBuilder(
+    column: $table.itemDiscountPaise,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get billDiscountPaise => $composableBuilder(
+    column: $table.billDiscountPaise,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get taxablePaise => $composableBuilder(
+    column: $table.taxablePaise,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get cgstPaise => $composableBuilder(
+    column: $table.cgstPaise,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get sgstPaise => $composableBuilder(
+    column: $table.sgstPaise,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get igstPaise => $composableBuilder(
+    column: $table.igstPaise,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get totalTaxPaise => $composableBuilder(
+    column: $table.totalTaxPaise,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get roundOffPaise => $composableBuilder(
+    column: $table.roundOffPaise,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get grandTotalPaise => $composableBuilder(
+    column: $table.grandTotalPaise,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get paidPaise => $composableBuilder(
+    column: $table.paidPaise,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get paymentStatus => $composableBuilder(
+    column: $table.paymentStatus,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get saleStatus => $composableBuilder(
+    column: $table.saleStatus,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get idempotencyKey => $composableBuilder(
+    column: $table.idempotencyKey,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get supplyType => $composableBuilder(
+    column: $table.supplyType,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get storeStateCode => $composableBuilder(
+    column: $table.storeStateCode,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get customerStateCode => $composableBuilder(
+    column: $table.customerStateCode,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$StoresTableOrderingComposer get storeId {
+    final $$StoresTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.storeId,
+      referencedTable: $db.stores,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$StoresTableOrderingComposer(
+            $db: $db,
+            $table: $db.stores,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$SalesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $SalesTable> {
+  $$SalesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get invoiceNumber => $composableBuilder(
+    column: $table.invoiceNumber,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get financialYear => $composableBuilder(
+    column: $table.financialYear,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get invoiceSeries => $composableBuilder(
+    column: $table.invoiceSeries,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get customerName => $composableBuilder(
+    column: $table.customerName,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get subtotalPaise => $composableBuilder(
+    column: $table.subtotalPaise,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get itemDiscountPaise => $composableBuilder(
+    column: $table.itemDiscountPaise,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get billDiscountPaise => $composableBuilder(
+    column: $table.billDiscountPaise,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get taxablePaise => $composableBuilder(
+    column: $table.taxablePaise,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get cgstPaise =>
+      $composableBuilder(column: $table.cgstPaise, builder: (column) => column);
+
+  GeneratedColumn<int> get sgstPaise =>
+      $composableBuilder(column: $table.sgstPaise, builder: (column) => column);
+
+  GeneratedColumn<int> get igstPaise =>
+      $composableBuilder(column: $table.igstPaise, builder: (column) => column);
+
+  GeneratedColumn<int> get totalTaxPaise => $composableBuilder(
+    column: $table.totalTaxPaise,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get roundOffPaise => $composableBuilder(
+    column: $table.roundOffPaise,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get grandTotalPaise => $composableBuilder(
+    column: $table.grandTotalPaise,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get paidPaise =>
+      $composableBuilder(column: $table.paidPaise, builder: (column) => column);
+
+  GeneratedColumn<String> get paymentStatus => $composableBuilder(
+    column: $table.paymentStatus,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get saleStatus => $composableBuilder(
+    column: $table.saleStatus,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get idempotencyKey => $composableBuilder(
+    column: $table.idempotencyKey,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get supplyType => $composableBuilder(
+    column: $table.supplyType,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get storeStateCode => $composableBuilder(
+    column: $table.storeStateCode,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get customerStateCode => $composableBuilder(
+    column: $table.customerStateCode,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  $$StoresTableAnnotationComposer get storeId {
+    final $$StoresTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.storeId,
+      referencedTable: $db.stores,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$StoresTableAnnotationComposer(
+            $db: $db,
+            $table: $db.stores,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  Expression<T> saleItemsRefs<T extends Object>(
+    Expression<T> Function($$SaleItemsTableAnnotationComposer a) f,
+  ) {
+    final $$SaleItemsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.saleItems,
+      getReferencedColumn: (t) => t.saleId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$SaleItemsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.saleItems,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+
+  Expression<T> paymentsRefs<T extends Object>(
+    Expression<T> Function($$PaymentsTableAnnotationComposer a) f,
+  ) {
+    final $$PaymentsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.id,
+      referencedTable: $db.payments,
+      getReferencedColumn: (t) => t.saleId,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$PaymentsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.payments,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return f(composer);
+  }
+}
+
+class $$SalesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $SalesTable,
+          Sale,
+          $$SalesTableFilterComposer,
+          $$SalesTableOrderingComposer,
+          $$SalesTableAnnotationComposer,
+          $$SalesTableCreateCompanionBuilder,
+          $$SalesTableUpdateCompanionBuilder,
+          (Sale, $$SalesTableReferences),
+          Sale,
+          PrefetchHooks Function({
+            bool storeId,
+            bool saleItemsRefs,
+            bool paymentsRefs,
+          })
+        > {
+  $$SalesTableTableManager(_$AppDatabase db, $SalesTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$SalesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$SalesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$SalesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> storeId = const Value.absent(),
+                Value<String> invoiceNumber = const Value.absent(),
+                Value<String> financialYear = const Value.absent(),
+                Value<String> invoiceSeries = const Value.absent(),
+                Value<String?> customerName = const Value.absent(),
+                Value<int> subtotalPaise = const Value.absent(),
+                Value<int> itemDiscountPaise = const Value.absent(),
+                Value<int> billDiscountPaise = const Value.absent(),
+                Value<int> taxablePaise = const Value.absent(),
+                Value<int> cgstPaise = const Value.absent(),
+                Value<int> sgstPaise = const Value.absent(),
+                Value<int> igstPaise = const Value.absent(),
+                Value<int> totalTaxPaise = const Value.absent(),
+                Value<int> roundOffPaise = const Value.absent(),
+                Value<int> grandTotalPaise = const Value.absent(),
+                Value<int> paidPaise = const Value.absent(),
+                Value<String> paymentStatus = const Value.absent(),
+                Value<String> saleStatus = const Value.absent(),
+                Value<String> idempotencyKey = const Value.absent(),
+                Value<String> supplyType = const Value.absent(),
+                Value<String?> storeStateCode = const Value.absent(),
+                Value<String?> customerStateCode = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => SalesCompanion(
+                id: id,
+                storeId: storeId,
+                invoiceNumber: invoiceNumber,
+                financialYear: financialYear,
+                invoiceSeries: invoiceSeries,
+                customerName: customerName,
+                subtotalPaise: subtotalPaise,
+                itemDiscountPaise: itemDiscountPaise,
+                billDiscountPaise: billDiscountPaise,
+                taxablePaise: taxablePaise,
+                cgstPaise: cgstPaise,
+                sgstPaise: sgstPaise,
+                igstPaise: igstPaise,
+                totalTaxPaise: totalTaxPaise,
+                roundOffPaise: roundOffPaise,
+                grandTotalPaise: grandTotalPaise,
+                paidPaise: paidPaise,
+                paymentStatus: paymentStatus,
+                saleStatus: saleStatus,
+                idempotencyKey: idempotencyKey,
+                supplyType: supplyType,
+                storeStateCode: storeStateCode,
+                customerStateCode: customerStateCode,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String storeId,
+                required String invoiceNumber,
+                required String financialYear,
+                required String invoiceSeries,
+                Value<String?> customerName = const Value.absent(),
+                required int subtotalPaise,
+                required int itemDiscountPaise,
+                required int billDiscountPaise,
+                required int taxablePaise,
+                required int cgstPaise,
+                required int sgstPaise,
+                required int igstPaise,
+                required int totalTaxPaise,
+                required int roundOffPaise,
+                required int grandTotalPaise,
+                required int paidPaise,
+                Value<String> paymentStatus = const Value.absent(),
+                Value<String> saleStatus = const Value.absent(),
+                required String idempotencyKey,
+                Value<String> supplyType = const Value.absent(),
+                Value<String?> storeStateCode = const Value.absent(),
+                Value<String?> customerStateCode = const Value.absent(),
+                required DateTime createdAt,
+                Value<int> rowid = const Value.absent(),
+              }) => SalesCompanion.insert(
+                id: id,
+                storeId: storeId,
+                invoiceNumber: invoiceNumber,
+                financialYear: financialYear,
+                invoiceSeries: invoiceSeries,
+                customerName: customerName,
+                subtotalPaise: subtotalPaise,
+                itemDiscountPaise: itemDiscountPaise,
+                billDiscountPaise: billDiscountPaise,
+                taxablePaise: taxablePaise,
+                cgstPaise: cgstPaise,
+                sgstPaise: sgstPaise,
+                igstPaise: igstPaise,
+                totalTaxPaise: totalTaxPaise,
+                roundOffPaise: roundOffPaise,
+                grandTotalPaise: grandTotalPaise,
+                paidPaise: paidPaise,
+                paymentStatus: paymentStatus,
+                saleStatus: saleStatus,
+                idempotencyKey: idempotencyKey,
+                supplyType: supplyType,
+                storeStateCode: storeStateCode,
+                customerStateCode: customerStateCode,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) =>
+                    (e.readTable(table), $$SalesTableReferences(db, table, e)),
+              )
+              .toList(),
+          prefetchHooksCallback:
+              ({storeId = false, saleItemsRefs = false, paymentsRefs = false}) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [
+                    if (saleItemsRefs) db.saleItems,
+                    if (paymentsRefs) db.payments,
+                  ],
+                  addJoins:
+                      <
+                        T extends TableManagerState<
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic
+                        >
+                      >(state) {
+                        if (storeId) {
+                          state =
+                              state.withJoin(
+                                    currentTable: table,
+                                    currentColumn: table.storeId,
+                                    referencedTable: $$SalesTableReferences
+                                        ._storeIdTable(db),
+                                    referencedColumn: $$SalesTableReferences
+                                        ._storeIdTable(db)
+                                        .id,
+                                  )
+                                  as T;
+                        }
+
+                        return state;
+                      },
+                  getPrefetchedDataCallback: (items) async {
+                    return [
+                      if (saleItemsRefs)
+                        await $_getPrefetchedData<Sale, $SalesTable, SaleItem>(
+                          currentTable: table,
+                          referencedTable: $$SalesTableReferences
+                              ._saleItemsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$SalesTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).saleItemsRefs,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.saleId == item.id,
+                              ),
+                          typedResults: items,
+                        ),
+                      if (paymentsRefs)
+                        await $_getPrefetchedData<Sale, $SalesTable, Payment>(
+                          currentTable: table,
+                          referencedTable: $$SalesTableReferences
+                              ._paymentsRefsTable(db),
+                          managerFromTypedResult: (p0) =>
+                              $$SalesTableReferences(
+                                db,
+                                table,
+                                p0,
+                              ).paymentsRefs,
+                          referencedItemsForCurrentItem:
+                              (item, referencedItems) => referencedItems.where(
+                                (e) => e.saleId == item.id,
+                              ),
+                          typedResults: items,
+                        ),
+                    ];
+                  },
+                );
+              },
+        ),
+      );
+}
+
+typedef $$SalesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $SalesTable,
+      Sale,
+      $$SalesTableFilterComposer,
+      $$SalesTableOrderingComposer,
+      $$SalesTableAnnotationComposer,
+      $$SalesTableCreateCompanionBuilder,
+      $$SalesTableUpdateCompanionBuilder,
+      (Sale, $$SalesTableReferences),
+      Sale,
+      PrefetchHooks Function({
+        bool storeId,
+        bool saleItemsRefs,
+        bool paymentsRefs,
+      })
+    >;
+typedef $$SaleItemsTableCreateCompanionBuilder =
+    SaleItemsCompanion Function({
+      required String id,
+      required String saleId,
+      required String productId,
+      Value<String?> variantId,
+      required String productName,
+      required String sku,
+      required int quantityMilli,
+      required int unitPricePaise,
+      required int discountPaise,
+      required int taxablePaise,
+      required int rateBps,
+      Value<String?> taxProfileId,
+      Value<String?> hsn,
+      required int cgstPaise,
+      required int sgstPaise,
+      required int igstPaise,
+      required int lineTotalPaise,
+      Value<int> rowid,
+    });
+typedef $$SaleItemsTableUpdateCompanionBuilder =
+    SaleItemsCompanion Function({
+      Value<String> id,
+      Value<String> saleId,
+      Value<String> productId,
+      Value<String?> variantId,
+      Value<String> productName,
+      Value<String> sku,
+      Value<int> quantityMilli,
+      Value<int> unitPricePaise,
+      Value<int> discountPaise,
+      Value<int> taxablePaise,
+      Value<int> rateBps,
+      Value<String?> taxProfileId,
+      Value<String?> hsn,
+      Value<int> cgstPaise,
+      Value<int> sgstPaise,
+      Value<int> igstPaise,
+      Value<int> lineTotalPaise,
+      Value<int> rowid,
+    });
+
+final class $$SaleItemsTableReferences
+    extends BaseReferences<_$AppDatabase, $SaleItemsTable, SaleItem> {
+  $$SaleItemsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $SalesTable _saleIdTable(_$AppDatabase db) => db.sales.createAlias(
+    $_aliasNameGenerator(db.saleItems.saleId, db.sales.id),
+  );
+
+  $$SalesTableProcessedTableManager get saleId {
+    final $_column = $_itemColumn<String>('sale_id')!;
+
+    final manager = $$SalesTableTableManager(
+      $_db,
+      $_db.sales,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_saleIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $ProductsTable _productIdTable(_$AppDatabase db) =>
+      db.products.createAlias(
+        $_aliasNameGenerator(db.saleItems.productId, db.products.id),
+      );
+
+  $$ProductsTableProcessedTableManager get productId {
+    final $_column = $_itemColumn<String>('product_id')!;
+
+    final manager = $$ProductsTableTableManager(
+      $_db,
+      $_db.products,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_productIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+
+  static $ProductVariantsTable _variantIdTable(_$AppDatabase db) =>
+      db.productVariants.createAlias(
+        $_aliasNameGenerator(db.saleItems.variantId, db.productVariants.id),
+      );
+
+  $$ProductVariantsTableProcessedTableManager? get variantId {
+    final $_column = $_itemColumn<String>('variant_id');
+    if ($_column == null) return null;
+    final manager = $$ProductVariantsTableTableManager(
+      $_db,
+      $_db.productVariants,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_variantIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$SaleItemsTableFilterComposer
+    extends Composer<_$AppDatabase, $SaleItemsTable> {
+  $$SaleItemsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get productName => $composableBuilder(
+    column: $table.productName,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get sku => $composableBuilder(
+    column: $table.sku,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get quantityMilli => $composableBuilder(
+    column: $table.quantityMilli,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get unitPricePaise => $composableBuilder(
+    column: $table.unitPricePaise,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get discountPaise => $composableBuilder(
+    column: $table.discountPaise,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get taxablePaise => $composableBuilder(
+    column: $table.taxablePaise,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get rateBps => $composableBuilder(
+    column: $table.rateBps,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get taxProfileId => $composableBuilder(
+    column: $table.taxProfileId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get hsn => $composableBuilder(
+    column: $table.hsn,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get cgstPaise => $composableBuilder(
+    column: $table.cgstPaise,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get sgstPaise => $composableBuilder(
+    column: $table.sgstPaise,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get igstPaise => $composableBuilder(
+    column: $table.igstPaise,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get lineTotalPaise => $composableBuilder(
+    column: $table.lineTotalPaise,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$SalesTableFilterComposer get saleId {
+    final $$SalesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.saleId,
+      referencedTable: $db.sales,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$SalesTableFilterComposer(
+            $db: $db,
+            $table: $db.sales,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$ProductsTableFilterComposer get productId {
+    final $$ProductsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.productId,
+      referencedTable: $db.products,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProductsTableFilterComposer(
+            $db: $db,
+            $table: $db.products,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$ProductVariantsTableFilterComposer get variantId {
+    final $$ProductVariantsTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.variantId,
+      referencedTable: $db.productVariants,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProductVariantsTableFilterComposer(
+            $db: $db,
+            $table: $db.productVariants,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$SaleItemsTableOrderingComposer
+    extends Composer<_$AppDatabase, $SaleItemsTable> {
+  $$SaleItemsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get productName => $composableBuilder(
+    column: $table.productName,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get sku => $composableBuilder(
+    column: $table.sku,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get quantityMilli => $composableBuilder(
+    column: $table.quantityMilli,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get unitPricePaise => $composableBuilder(
+    column: $table.unitPricePaise,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get discountPaise => $composableBuilder(
+    column: $table.discountPaise,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get taxablePaise => $composableBuilder(
+    column: $table.taxablePaise,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get rateBps => $composableBuilder(
+    column: $table.rateBps,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get taxProfileId => $composableBuilder(
+    column: $table.taxProfileId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get hsn => $composableBuilder(
+    column: $table.hsn,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get cgstPaise => $composableBuilder(
+    column: $table.cgstPaise,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get sgstPaise => $composableBuilder(
+    column: $table.sgstPaise,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get igstPaise => $composableBuilder(
+    column: $table.igstPaise,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get lineTotalPaise => $composableBuilder(
+    column: $table.lineTotalPaise,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$SalesTableOrderingComposer get saleId {
+    final $$SalesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.saleId,
+      referencedTable: $db.sales,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$SalesTableOrderingComposer(
+            $db: $db,
+            $table: $db.sales,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$ProductsTableOrderingComposer get productId {
+    final $$ProductsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.productId,
+      referencedTable: $db.products,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProductsTableOrderingComposer(
+            $db: $db,
+            $table: $db.products,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$ProductVariantsTableOrderingComposer get variantId {
+    final $$ProductVariantsTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.variantId,
+      referencedTable: $db.productVariants,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProductVariantsTableOrderingComposer(
+            $db: $db,
+            $table: $db.productVariants,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$SaleItemsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $SaleItemsTable> {
+  $$SaleItemsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get productName => $composableBuilder(
+    column: $table.productName,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get sku =>
+      $composableBuilder(column: $table.sku, builder: (column) => column);
+
+  GeneratedColumn<int> get quantityMilli => $composableBuilder(
+    column: $table.quantityMilli,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get unitPricePaise => $composableBuilder(
+    column: $table.unitPricePaise,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get discountPaise => $composableBuilder(
+    column: $table.discountPaise,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get taxablePaise => $composableBuilder(
+    column: $table.taxablePaise,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get rateBps =>
+      $composableBuilder(column: $table.rateBps, builder: (column) => column);
+
+  GeneratedColumn<String> get taxProfileId => $composableBuilder(
+    column: $table.taxProfileId,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get hsn =>
+      $composableBuilder(column: $table.hsn, builder: (column) => column);
+
+  GeneratedColumn<int> get cgstPaise =>
+      $composableBuilder(column: $table.cgstPaise, builder: (column) => column);
+
+  GeneratedColumn<int> get sgstPaise =>
+      $composableBuilder(column: $table.sgstPaise, builder: (column) => column);
+
+  GeneratedColumn<int> get igstPaise =>
+      $composableBuilder(column: $table.igstPaise, builder: (column) => column);
+
+  GeneratedColumn<int> get lineTotalPaise => $composableBuilder(
+    column: $table.lineTotalPaise,
+    builder: (column) => column,
+  );
+
+  $$SalesTableAnnotationComposer get saleId {
+    final $$SalesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.saleId,
+      referencedTable: $db.sales,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$SalesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.sales,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$ProductsTableAnnotationComposer get productId {
+    final $$ProductsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.productId,
+      referencedTable: $db.products,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProductsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.products,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+
+  $$ProductVariantsTableAnnotationComposer get variantId {
+    final $$ProductVariantsTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.variantId,
+      referencedTable: $db.productVariants,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$ProductVariantsTableAnnotationComposer(
+            $db: $db,
+            $table: $db.productVariants,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$SaleItemsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $SaleItemsTable,
+          SaleItem,
+          $$SaleItemsTableFilterComposer,
+          $$SaleItemsTableOrderingComposer,
+          $$SaleItemsTableAnnotationComposer,
+          $$SaleItemsTableCreateCompanionBuilder,
+          $$SaleItemsTableUpdateCompanionBuilder,
+          (SaleItem, $$SaleItemsTableReferences),
+          SaleItem,
+          PrefetchHooks Function({bool saleId, bool productId, bool variantId})
+        > {
+  $$SaleItemsTableTableManager(_$AppDatabase db, $SaleItemsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$SaleItemsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$SaleItemsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$SaleItemsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> saleId = const Value.absent(),
+                Value<String> productId = const Value.absent(),
+                Value<String?> variantId = const Value.absent(),
+                Value<String> productName = const Value.absent(),
+                Value<String> sku = const Value.absent(),
+                Value<int> quantityMilli = const Value.absent(),
+                Value<int> unitPricePaise = const Value.absent(),
+                Value<int> discountPaise = const Value.absent(),
+                Value<int> taxablePaise = const Value.absent(),
+                Value<int> rateBps = const Value.absent(),
+                Value<String?> taxProfileId = const Value.absent(),
+                Value<String?> hsn = const Value.absent(),
+                Value<int> cgstPaise = const Value.absent(),
+                Value<int> sgstPaise = const Value.absent(),
+                Value<int> igstPaise = const Value.absent(),
+                Value<int> lineTotalPaise = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => SaleItemsCompanion(
+                id: id,
+                saleId: saleId,
+                productId: productId,
+                variantId: variantId,
+                productName: productName,
+                sku: sku,
+                quantityMilli: quantityMilli,
+                unitPricePaise: unitPricePaise,
+                discountPaise: discountPaise,
+                taxablePaise: taxablePaise,
+                rateBps: rateBps,
+                taxProfileId: taxProfileId,
+                hsn: hsn,
+                cgstPaise: cgstPaise,
+                sgstPaise: sgstPaise,
+                igstPaise: igstPaise,
+                lineTotalPaise: lineTotalPaise,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String saleId,
+                required String productId,
+                Value<String?> variantId = const Value.absent(),
+                required String productName,
+                required String sku,
+                required int quantityMilli,
+                required int unitPricePaise,
+                required int discountPaise,
+                required int taxablePaise,
+                required int rateBps,
+                Value<String?> taxProfileId = const Value.absent(),
+                Value<String?> hsn = const Value.absent(),
+                required int cgstPaise,
+                required int sgstPaise,
+                required int igstPaise,
+                required int lineTotalPaise,
+                Value<int> rowid = const Value.absent(),
+              }) => SaleItemsCompanion.insert(
+                id: id,
+                saleId: saleId,
+                productId: productId,
+                variantId: variantId,
+                productName: productName,
+                sku: sku,
+                quantityMilli: quantityMilli,
+                unitPricePaise: unitPricePaise,
+                discountPaise: discountPaise,
+                taxablePaise: taxablePaise,
+                rateBps: rateBps,
+                taxProfileId: taxProfileId,
+                hsn: hsn,
+                cgstPaise: cgstPaise,
+                sgstPaise: sgstPaise,
+                igstPaise: igstPaise,
+                lineTotalPaise: lineTotalPaise,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable(table),
+                  $$SaleItemsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback:
+              ({saleId = false, productId = false, variantId = false}) {
+                return PrefetchHooks(
+                  db: db,
+                  explicitlyWatchedTables: [],
+                  addJoins:
+                      <
+                        T extends TableManagerState<
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic,
+                          dynamic
+                        >
+                      >(state) {
+                        if (saleId) {
+                          state =
+                              state.withJoin(
+                                    currentTable: table,
+                                    currentColumn: table.saleId,
+                                    referencedTable: $$SaleItemsTableReferences
+                                        ._saleIdTable(db),
+                                    referencedColumn: $$SaleItemsTableReferences
+                                        ._saleIdTable(db)
+                                        .id,
+                                  )
+                                  as T;
+                        }
+                        if (productId) {
+                          state =
+                              state.withJoin(
+                                    currentTable: table,
+                                    currentColumn: table.productId,
+                                    referencedTable: $$SaleItemsTableReferences
+                                        ._productIdTable(db),
+                                    referencedColumn: $$SaleItemsTableReferences
+                                        ._productIdTable(db)
+                                        .id,
+                                  )
+                                  as T;
+                        }
+                        if (variantId) {
+                          state =
+                              state.withJoin(
+                                    currentTable: table,
+                                    currentColumn: table.variantId,
+                                    referencedTable: $$SaleItemsTableReferences
+                                        ._variantIdTable(db),
+                                    referencedColumn: $$SaleItemsTableReferences
+                                        ._variantIdTable(db)
+                                        .id,
+                                  )
+                                  as T;
+                        }
+
+                        return state;
+                      },
+                  getPrefetchedDataCallback: (items) async {
+                    return [];
+                  },
+                );
+              },
+        ),
+      );
+}
+
+typedef $$SaleItemsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $SaleItemsTable,
+      SaleItem,
+      $$SaleItemsTableFilterComposer,
+      $$SaleItemsTableOrderingComposer,
+      $$SaleItemsTableAnnotationComposer,
+      $$SaleItemsTableCreateCompanionBuilder,
+      $$SaleItemsTableUpdateCompanionBuilder,
+      (SaleItem, $$SaleItemsTableReferences),
+      SaleItem,
+      PrefetchHooks Function({bool saleId, bool productId, bool variantId})
+    >;
+typedef $$PaymentsTableCreateCompanionBuilder =
+    PaymentsCompanion Function({
+      required String id,
+      required String saleId,
+      required String method,
+      required int amountPaise,
+      Value<String?> reference,
+      Value<String> status,
+      Value<String> confirmationType,
+      required DateTime createdAt,
+      Value<int> rowid,
+    });
+typedef $$PaymentsTableUpdateCompanionBuilder =
+    PaymentsCompanion Function({
+      Value<String> id,
+      Value<String> saleId,
+      Value<String> method,
+      Value<int> amountPaise,
+      Value<String?> reference,
+      Value<String> status,
+      Value<String> confirmationType,
+      Value<DateTime> createdAt,
+      Value<int> rowid,
+    });
+
+final class $$PaymentsTableReferences
+    extends BaseReferences<_$AppDatabase, $PaymentsTable, Payment> {
+  $$PaymentsTableReferences(super.$_db, super.$_table, super.$_typedResult);
+
+  static $SalesTable _saleIdTable(_$AppDatabase db) => db.sales.createAlias(
+    $_aliasNameGenerator(db.payments.saleId, db.sales.id),
+  );
+
+  $$SalesTableProcessedTableManager get saleId {
+    final $_column = $_itemColumn<String>('sale_id')!;
+
+    final manager = $$SalesTableTableManager(
+      $_db,
+      $_db.sales,
+    ).filter((f) => f.id.sqlEquals($_column));
+    final item = $_typedResult.readTableOrNull(_saleIdTable($_db));
+    if (item == null) return manager;
+    return ProcessedTableManager(
+      manager.$state.copyWith(prefetchedData: [item]),
+    );
+  }
+}
+
+class $$PaymentsTableFilterComposer
+    extends Composer<_$AppDatabase, $PaymentsTable> {
+  $$PaymentsTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get method => $composableBuilder(
+    column: $table.method,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get amountPaise => $composableBuilder(
+    column: $table.amountPaise,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get reference => $composableBuilder(
+    column: $table.reference,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get confirmationType => $composableBuilder(
+    column: $table.confirmationType,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  $$SalesTableFilterComposer get saleId {
+    final $$SalesTableFilterComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.saleId,
+      referencedTable: $db.sales,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$SalesTableFilterComposer(
+            $db: $db,
+            $table: $db.sales,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$PaymentsTableOrderingComposer
+    extends Composer<_$AppDatabase, $PaymentsTable> {
+  $$PaymentsTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get method => $composableBuilder(
+    column: $table.method,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get amountPaise => $composableBuilder(
+    column: $table.amountPaise,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get reference => $composableBuilder(
+    column: $table.reference,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get status => $composableBuilder(
+    column: $table.status,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get confirmationType => $composableBuilder(
+    column: $table.confirmationType,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get createdAt => $composableBuilder(
+    column: $table.createdAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  $$SalesTableOrderingComposer get saleId {
+    final $$SalesTableOrderingComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.saleId,
+      referencedTable: $db.sales,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$SalesTableOrderingComposer(
+            $db: $db,
+            $table: $db.sales,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$PaymentsTableAnnotationComposer
+    extends Composer<_$AppDatabase, $PaymentsTable> {
+  $$PaymentsTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get method =>
+      $composableBuilder(column: $table.method, builder: (column) => column);
+
+  GeneratedColumn<int> get amountPaise => $composableBuilder(
+    column: $table.amountPaise,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get reference =>
+      $composableBuilder(column: $table.reference, builder: (column) => column);
+
+  GeneratedColumn<String> get status =>
+      $composableBuilder(column: $table.status, builder: (column) => column);
+
+  GeneratedColumn<String> get confirmationType => $composableBuilder(
+    column: $table.confirmationType,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<DateTime> get createdAt =>
+      $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  $$SalesTableAnnotationComposer get saleId {
+    final $$SalesTableAnnotationComposer composer = $composerBuilder(
+      composer: this,
+      getCurrentColumn: (t) => t.saleId,
+      referencedTable: $db.sales,
+      getReferencedColumn: (t) => t.id,
+      builder:
+          (
+            joinBuilder, {
+            $addJoinBuilderToRootComposer,
+            $removeJoinBuilderFromRootComposer,
+          }) => $$SalesTableAnnotationComposer(
+            $db: $db,
+            $table: $db.sales,
+            $addJoinBuilderToRootComposer: $addJoinBuilderToRootComposer,
+            joinBuilder: joinBuilder,
+            $removeJoinBuilderFromRootComposer:
+                $removeJoinBuilderFromRootComposer,
+          ),
+    );
+    return composer;
+  }
+}
+
+class $$PaymentsTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $PaymentsTable,
+          Payment,
+          $$PaymentsTableFilterComposer,
+          $$PaymentsTableOrderingComposer,
+          $$PaymentsTableAnnotationComposer,
+          $$PaymentsTableCreateCompanionBuilder,
+          $$PaymentsTableUpdateCompanionBuilder,
+          (Payment, $$PaymentsTableReferences),
+          Payment,
+          PrefetchHooks Function({bool saleId})
+        > {
+  $$PaymentsTableTableManager(_$AppDatabase db, $PaymentsTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$PaymentsTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$PaymentsTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$PaymentsTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> saleId = const Value.absent(),
+                Value<String> method = const Value.absent(),
+                Value<int> amountPaise = const Value.absent(),
+                Value<String?> reference = const Value.absent(),
+                Value<String> status = const Value.absent(),
+                Value<String> confirmationType = const Value.absent(),
+                Value<DateTime> createdAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => PaymentsCompanion(
+                id: id,
+                saleId: saleId,
+                method: method,
+                amountPaise: amountPaise,
+                reference: reference,
+                status: status,
+                confirmationType: confirmationType,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String saleId,
+                required String method,
+                required int amountPaise,
+                Value<String?> reference = const Value.absent(),
+                Value<String> status = const Value.absent(),
+                Value<String> confirmationType = const Value.absent(),
+                required DateTime createdAt,
+                Value<int> rowid = const Value.absent(),
+              }) => PaymentsCompanion.insert(
+                id: id,
+                saleId: saleId,
+                method: method,
+                amountPaise: amountPaise,
+                reference: reference,
+                status: status,
+                confirmationType: confirmationType,
+                createdAt: createdAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable(table),
+                  $$PaymentsTableReferences(db, table, e),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: ({saleId = false}) {
+            return PrefetchHooks(
+              db: db,
+              explicitlyWatchedTables: [],
+              addJoins:
+                  <
+                    T extends TableManagerState<
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic,
+                      dynamic
+                    >
+                  >(state) {
+                    if (saleId) {
+                      state =
+                          state.withJoin(
+                                currentTable: table,
+                                currentColumn: table.saleId,
+                                referencedTable: $$PaymentsTableReferences
+                                    ._saleIdTable(db),
+                                referencedColumn: $$PaymentsTableReferences
+                                    ._saleIdTable(db)
+                                    .id,
+                              )
+                              as T;
+                    }
+
+                    return state;
+                  },
+              getPrefetchedDataCallback: (items) async {
+                return [];
+              },
+            );
+          },
+        ),
+      );
+}
+
+typedef $$PaymentsTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $PaymentsTable,
+      Payment,
+      $$PaymentsTableFilterComposer,
+      $$PaymentsTableOrderingComposer,
+      $$PaymentsTableAnnotationComposer,
+      $$PaymentsTableCreateCompanionBuilder,
+      $$PaymentsTableUpdateCompanionBuilder,
+      (Payment, $$PaymentsTableReferences),
+      Payment,
+      PrefetchHooks Function({bool saleId})
+    >;
+typedef $$InvoiceCountersTableCreateCompanionBuilder =
+    InvoiceCountersCompanion Function({
+      required String id,
+      required String series,
+      required String financialYear,
+      Value<int> lastSequence,
+      Value<int> rowid,
+    });
+typedef $$InvoiceCountersTableUpdateCompanionBuilder =
+    InvoiceCountersCompanion Function({
+      Value<String> id,
+      Value<String> series,
+      Value<String> financialYear,
+      Value<int> lastSequence,
+      Value<int> rowid,
+    });
+
+class $$InvoiceCountersTableFilterComposer
+    extends Composer<_$AppDatabase, $InvoiceCountersTable> {
+  $$InvoiceCountersTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get series => $composableBuilder(
+    column: $table.series,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get financialYear => $composableBuilder(
+    column: $table.financialYear,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get lastSequence => $composableBuilder(
+    column: $table.lastSequence,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$InvoiceCountersTableOrderingComposer
+    extends Composer<_$AppDatabase, $InvoiceCountersTable> {
+  $$InvoiceCountersTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get id => $composableBuilder(
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get series => $composableBuilder(
+    column: $table.series,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get financialYear => $composableBuilder(
+    column: $table.financialYear,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get lastSequence => $composableBuilder(
+    column: $table.lastSequence,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$InvoiceCountersTableAnnotationComposer
+    extends Composer<_$AppDatabase, $InvoiceCountersTable> {
+  $$InvoiceCountersTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get id =>
+      $composableBuilder(column: $table.id, builder: (column) => column);
+
+  GeneratedColumn<String> get series =>
+      $composableBuilder(column: $table.series, builder: (column) => column);
+
+  GeneratedColumn<String> get financialYear => $composableBuilder(
+    column: $table.financialYear,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<int> get lastSequence => $composableBuilder(
+    column: $table.lastSequence,
+    builder: (column) => column,
+  );
+}
+
+class $$InvoiceCountersTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $InvoiceCountersTable,
+          InvoiceCounter,
+          $$InvoiceCountersTableFilterComposer,
+          $$InvoiceCountersTableOrderingComposer,
+          $$InvoiceCountersTableAnnotationComposer,
+          $$InvoiceCountersTableCreateCompanionBuilder,
+          $$InvoiceCountersTableUpdateCompanionBuilder,
+          (
+            InvoiceCounter,
+            BaseReferences<
+              _$AppDatabase,
+              $InvoiceCountersTable,
+              InvoiceCounter
+            >,
+          ),
+          InvoiceCounter,
+          PrefetchHooks Function()
+        > {
+  $$InvoiceCountersTableTableManager(
+    _$AppDatabase db,
+    $InvoiceCountersTable table,
+  ) : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$InvoiceCountersTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$InvoiceCountersTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$InvoiceCountersTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> id = const Value.absent(),
+                Value<String> series = const Value.absent(),
+                Value<String> financialYear = const Value.absent(),
+                Value<int> lastSequence = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => InvoiceCountersCompanion(
+                id: id,
+                series: series,
+                financialYear: financialYear,
+                lastSequence: lastSequence,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String id,
+                required String series,
+                required String financialYear,
+                Value<int> lastSequence = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => InvoiceCountersCompanion.insert(
+                id: id,
+                series: series,
+                financialYear: financialYear,
+                lastSequence: lastSequence,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$InvoiceCountersTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $InvoiceCountersTable,
+      InvoiceCounter,
+      $$InvoiceCountersTableFilterComposer,
+      $$InvoiceCountersTableOrderingComposer,
+      $$InvoiceCountersTableAnnotationComposer,
+      $$InvoiceCountersTableCreateCompanionBuilder,
+      $$InvoiceCountersTableUpdateCompanionBuilder,
+      (
+        InvoiceCounter,
+        BaseReferences<_$AppDatabase, $InvoiceCountersTable, InvoiceCounter>,
+      ),
+      InvoiceCounter,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -16545,4 +22230,12 @@ class $AppDatabaseManager {
       $$SettingsTableTableManager(_db, _db.settings);
   $$AuditLogTableTableManager get auditLog =>
       $$AuditLogTableTableManager(_db, _db.auditLog);
+  $$SalesTableTableManager get sales =>
+      $$SalesTableTableManager(_db, _db.sales);
+  $$SaleItemsTableTableManager get saleItems =>
+      $$SaleItemsTableTableManager(_db, _db.saleItems);
+  $$PaymentsTableTableManager get payments =>
+      $$PaymentsTableTableManager(_db, _db.payments);
+  $$InvoiceCountersTableTableManager get invoiceCounters =>
+      $$InvoiceCountersTableTableManager(_db, _db.invoiceCounters);
 }

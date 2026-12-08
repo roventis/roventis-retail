@@ -306,6 +306,108 @@ class AuditLog extends Table {
 }
 
 // ---------------------------------------------------------------------------
+// Phase 3 tables (schema v3): sales, sale items, payments, invoice counters.
+// All money is INTEGER paise. A sale is the immutable record of a completed
+// checkout; its items carry full product/tax snapshots so a later product
+// or tax-profile edit can never rewrite history.
+// ---------------------------------------------------------------------------
+
+class Sales extends Table {
+  TextColumn get id => text()();
+  TextColumn get storeId => text().references(Stores, #id)();
+  TextColumn get invoiceNumber => text().unique()(); // e.g. RVT/2026-27/000001
+  TextColumn get financialYear => text()(); // e.g. 2026-27
+  TextColumn get invoiceSeries => text()(); // configurable prefix, e.g. RVT
+  TextColumn get customerName => text().nullable()();
+  IntColumn get subtotalPaise => integer()();
+  IntColumn get itemDiscountPaise => integer()();
+  IntColumn get billDiscountPaise => integer()();
+  IntColumn get taxablePaise => integer()();
+  IntColumn get cgstPaise => integer()();
+  IntColumn get sgstPaise => integer()();
+  IntColumn get igstPaise => integer()();
+  IntColumn get totalTaxPaise => integer()();
+  // Phase 3 rounding policy: no bill-level rupee rounding; the grand total
+  // is the exact sum of rounded line totals, so this is always 0. Stored
+  // explicitly so the policy is visible in the data.
+  IntColumn get roundOffPaise => integer()();
+  IntColumn get grandTotalPaise => integer()();
+  IntColumn get paidPaise => integer()();
+  TextColumn get paymentStatus => text().withDefault(const Constant('paid'))();
+  TextColumn get saleStatus =>
+      text().withDefault(const Constant('completed'))();
+  TextColumn get idempotencyKey => text().unique()();
+  TextColumn get supplyType => text().withDefault(const Constant('intra'))();
+  TextColumn get storeStateCode => text().nullable()();
+  TextColumn get customerStateCode => text().nullable()();
+  DateTimeColumn get createdAt => dateTime()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+class SaleItems extends Table {
+  TextColumn get id => text()();
+  TextColumn get saleId => text().references(Sales, #id)();
+  TextColumn get productId => text().references(Products, #id)();
+  TextColumn get variantId =>
+      text().nullable().references(ProductVariants, #id)();
+  TextColumn get productName => text()();
+  TextColumn get sku => text()();
+  // Milli-units: 1000 = 1 unit (matches stock_movements).
+  IntColumn get quantityMilli => integer()();
+  IntColumn get unitPricePaise => integer()();
+  IntColumn get discountPaise => integer()();
+  IntColumn get taxablePaise => integer()();
+  IntColumn get rateBps => integer()();
+  TextColumn get taxProfileId => text().nullable()();
+  TextColumn get hsn => text().nullable()();
+  IntColumn get cgstPaise => integer()();
+  IntColumn get sgstPaise => integer()();
+  IntColumn get igstPaise => integer()();
+  IntColumn get lineTotalPaise => integer()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+class Payments extends Table {
+  TextColumn get id => text()();
+  TextColumn get saleId => text().references(Sales, #id)();
+  TextColumn get method => text()(); // cash | upi | card
+  IntColumn get amountPaise => integer()();
+  TextColumn get reference => text().nullable()();
+  TextColumn get status => text().withDefault(const Constant('recorded'))();
+  // Manual cashier confirmation in Phase 3 — no gateway exists, so no
+  // payment is ever presented as bank-verified.
+  TextColumn get confirmationType =>
+      text().withDefault(const Constant('manual'))();
+  DateTimeColumn get createdAt => dateTime()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+/// Sequential invoice allocation. One row per (series, financial year);
+/// the row is updated FIRST inside the checkout transaction, which takes
+/// the write lock before any stock read is trusted (see
+/// docs/phase_3/PHASE_3_CHECKOUT_TRANSACTION.md).
+class InvoiceCounters extends Table {
+  TextColumn get id => text()();
+  TextColumn get series => text()();
+  TextColumn get financialYear => text()();
+  IntColumn get lastSequence => integer().withDefault(const Constant(0))();
+
+  @override
+  Set<Column> get primaryKey => {id};
+
+  @override
+  List<Set<Column>> get uniqueKeys => [
+    {series, financialYear},
+  ];
+}
+
+// ---------------------------------------------------------------------------
 // Database
 // ---------------------------------------------------------------------------
 
@@ -326,6 +428,10 @@ class AuditLog extends Table {
     StockMovements,
     Settings,
     AuditLog,
+    Sales,
+    SaleItems,
+    Payments,
+    InvoiceCounters,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -339,7 +445,7 @@ class AppDatabase extends _$AppDatabase {
   AppDatabase.memory() : super(NativeDatabase.memory());
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -350,6 +456,9 @@ class AppDatabase extends _$AppDatabase {
     onUpgrade: (Migrator m, int from, int to) async {
       if (from == 1 && to >= 2) {
         await _migrateV1ToV2(m);
+      }
+      if (from <= 2 && to >= 3) {
+        await _migrateV2ToV3(m);
       }
     },
     beforeOpen: (details) async {
@@ -523,6 +632,23 @@ class AppDatabase extends _$AppDatabase {
           '"hsn": ${hsnIdByCode.length}, '
           '"sku_registry": ${allProducts.length}, '
           '"barcodes": ${existingBarcodes.length}}',
+    );
+  }
+
+  /// v2 -> v3. Additive only: creates the four sales tables. No existing
+  /// table is altered and no row is touched — the stock ledger, catalog,
+  /// tax profiles and audit history are preserved exactly.
+  Future<void> _migrateV2ToV3(Migrator m) async {
+    await m.createTable(sales);
+    await m.createTable(saleItems);
+    await m.createTable(payments);
+    await m.createTable(invoiceCounters);
+    await recordAudit(
+      action: 'migrate_schema_v2_to_v3',
+      entityType: 'database',
+      detailsJson:
+          '{"tables": ["sales", "sale_items", "payments", '
+          '"invoice_counters"]}',
     );
   }
 
@@ -853,6 +979,225 @@ class AppDatabase extends _$AppDatabase {
     ).get();
     return {for (final r in rows) r.read<String>('bid'): r.read<int>('c')};
   }
+
+  // -- Phase 3: sales queries ------------------------------------------------
+
+  Future<Sale?> saleByIdempotencyKey(String key) {
+    return (select(
+      sales,
+    )..where((s) => s.idempotencyKey.equals(key))).getSingleOrNull();
+  }
+
+  Future<Sale?> saleByInvoiceNumber(String number) {
+    return (select(
+      sales,
+    )..where((s) => s.invoiceNumber.equals(number))).getSingleOrNull();
+  }
+
+  Future<List<SaleItem>> saleItemsForSale(String saleId) {
+    return (select(saleItems)
+          ..where((i) => i.saleId.equals(saleId))
+          ..orderBy([(i) => OrderingTerm.asc(i.productName)]))
+        .get();
+  }
+
+  Future<List<Payment>> paymentsForSale(String saleId) {
+    return (select(payments)
+          ..where((p) => p.saleId.equals(saleId))
+          ..orderBy([(p) => OrderingTerm.asc(p.createdAt)]))
+        .get();
+  }
+
+  /// Current stock of one product in milli-units, from the ledger.
+  Future<int> stockBalanceMilli(String productId) async {
+    final row =
+        await (selectOnly(stockMovements)
+              ..addColumns([stockMovements.quantityDeltaMilli.sum()])
+              ..where(stockMovements.productId.equals(productId)))
+            .map((r) => r.read(stockMovements.quantityDeltaMilli.sum()))
+            .getSingleOrNull();
+    return row ?? 0;
+  }
+
+  /// Stock movements written by one sale (referenceType='sale',
+  /// referenceId=`sale id`), oldest first. The ledger is the proof that
+  /// the sale actually deducted stock.
+  Future<List<StockMovement>> stockMovementsForSale(String saleId) {
+    return (select(stockMovements)
+          ..where(
+            (m) =>
+                m.referenceType.equals('sale') & m.referenceId.equals(saleId),
+          )
+          ..orderBy([(m) => OrderingTerm.asc(m.createdAt)]))
+        .get();
+  }
+
+  /// Payment methods used by each sale id, one query for a list of sales.
+  /// Returns saleId -> methods in payment order (duplicates removed).
+  Future<Map<String, List<String>>> paymentMethodsBySale(
+    Iterable<String> saleIds,
+  ) async {
+    final ids = saleIds.toList();
+    if (ids.isEmpty) return {};
+    final rows =
+        await (select(payments)
+              ..where((p) => p.saleId.isIn(ids))
+              ..orderBy([(p) => OrderingTerm.asc(p.createdAt)]))
+            .get();
+    final map = <String, List<String>>{};
+    for (final row in rows) {
+      final methods = map.putIfAbsent(row.saleId, () => []);
+      if (!methods.contains(row.method)) methods.add(row.method);
+    }
+    return map;
+  }
+
+  /// Recent sales, newest first, with optional filters. [from]/[to] are
+  /// UTC instants (the caller converts local-day boundaries). [method]
+  /// filters to sales that have at least one payment of that method.
+  Future<({List<Sale> items, int total})> recentSales({
+    int limit = 50,
+    int offset = 0,
+    String query = '',
+    DateTime? from,
+    DateTime? to,
+    String? method,
+  }) async {
+    Expression<bool> filter(Sales s) {
+      var expr = const Constant(true) as Expression<bool>;
+      final q = query.trim();
+      if (q.isNotEmpty) {
+        final like = '%$q%';
+        expr = expr & (s.invoiceNumber.like(like) | s.customerName.like(like));
+      }
+      if (from != null) {
+        expr = expr & s.createdAt.isBiggerOrEqualValue(from);
+      }
+      if (to != null) {
+        expr = expr & s.createdAt.isSmallerThanValue(to);
+      }
+      if (method != null) {
+        expr =
+            expr &
+            s.id.isInQuery(
+              selectOnly(payments)
+                ..addColumns([payments.saleId])
+                ..where(payments.method.equals(method)),
+            );
+      }
+      return expr;
+    }
+
+    final total =
+        await (selectOnly(sales)
+              ..addColumns([sales.id.count()])
+              ..where(filter(sales)))
+            .map((row) => row.read(sales.id.count()))
+            .getSingle();
+    final items =
+        await (select(sales)
+              ..where((s) => filter(s))
+              ..orderBy([(s) => OrderingTerm.desc(s.createdAt)])
+              ..limit(limit, offset: offset))
+            .get();
+    return (items: items, total: total ?? 0);
+  }
+
+  /// Aggregate sales figures for [start]..[end] (UTC instants). Payment
+  /// totals are summed per method over payments whose sale falls in range.
+  Future<DailySalesSummary> dailySalesSummary(
+    DateTime start,
+    DateTime end,
+  ) async {
+    final row =
+        await (selectOnly(sales)
+              ..addColumns([
+                sales.id.count(),
+                sales.grandTotalPaise.sum(),
+                sales.itemDiscountPaise.sum(),
+                sales.billDiscountPaise.sum(),
+                sales.totalTaxPaise.sum(),
+              ])
+              ..where(
+                sales.createdAt.isBiggerOrEqualValue(start) &
+                    sales.createdAt.isSmallerThanValue(end),
+              ))
+            .map(
+              (r) => (
+                count: r.read(sales.id.count()) ?? 0,
+                grandTotal: r.read(sales.grandTotalPaise.sum()) ?? 0,
+                itemDiscount: r.read(sales.itemDiscountPaise.sum()) ?? 0,
+                billDiscount: r.read(sales.billDiscountPaise.sum()) ?? 0,
+                totalTax: r.read(sales.totalTaxPaise.sum()) ?? 0,
+              ),
+            )
+            .getSingle();
+    final methodRows = await customSelect(
+      'SELECT p.method AS m, COALESCE(SUM(p.amount_paise), 0) AS amt '
+      'FROM payments p JOIN sales s ON s.id = p.sale_id '
+      'WHERE s.created_at >= ? AND s.created_at < ? GROUP BY p.method',
+      variables: [Variable.withDateTime(start), Variable.withDateTime(end)],
+      readsFrom: {payments, sales},
+    ).get();
+    final byMethod = {
+      for (final r in methodRows) r.read<String>('m'): r.read<int>('amt'),
+    };
+    final itemsRow = await customSelect(
+      'SELECT COALESCE(SUM(i.quantity_milli), 0) AS qty '
+      'FROM sale_items i JOIN sales s ON s.id = i.sale_id '
+      'WHERE s.created_at >= ? AND s.created_at < ?',
+      variables: [Variable.withDateTime(start), Variable.withDateTime(end)],
+      readsFrom: {saleItems, sales},
+    ).getSingle();
+    return DailySalesSummary(
+      saleCount: row.count,
+      grandTotalPaise: row.grandTotal,
+      itemDiscountPaise: row.itemDiscount,
+      billDiscountPaise: row.billDiscount,
+      totalTaxPaise: row.totalTax,
+      cashPaise: byMethod['cash'] ?? 0,
+      upiPaise: byMethod['upi'] ?? 0,
+      cardPaise: byMethod['card'] ?? 0,
+      itemsSoldMilli: itemsRow.read<int>('qty'),
+    );
+  }
+}
+
+/// Aggregate figures for one day (or any UTC range). All values paise
+/// except [itemsSoldMilli] (milli-units: 1000 = 1 unit).
+class DailySalesSummary {
+  final int saleCount;
+  final int grandTotalPaise;
+  final int itemDiscountPaise;
+  final int billDiscountPaise;
+  final int totalTaxPaise;
+  final int cashPaise;
+  final int upiPaise;
+  final int cardPaise;
+  final int itemsSoldMilli;
+
+  const DailySalesSummary({
+    required this.saleCount,
+    required this.grandTotalPaise,
+    required this.itemDiscountPaise,
+    required this.billDiscountPaise,
+    required this.totalTaxPaise,
+    required this.cashPaise,
+    required this.upiPaise,
+    required this.cardPaise,
+    required this.itemsSoldMilli,
+  });
+
+  const DailySalesSummary.empty()
+    : saleCount = 0,
+      grandTotalPaise = 0,
+      itemDiscountPaise = 0,
+      billDiscountPaise = 0,
+      totalTaxPaise = 0,
+      cashPaise = 0,
+      upiPaise = 0,
+      cardPaise = 0,
+      itemsSoldMilli = 0;
 }
 
 enum ProductSort { nameAsc, nameDesc, priceAsc, priceDesc, updatedDesc, skuAsc }

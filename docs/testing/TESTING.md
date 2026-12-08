@@ -1,5 +1,21 @@
 # Testing — ROVENTIS RETAIL
 
+## What exists in Phase 3 (240 tests, all passing)
+
+Phase 1–2 suites still pass on the v3 schema. Phase 3 adds:
+GST/discount/cart calculation (42), migration v3 (8), checkout service
+(15), POS cart state (8, rewritten — the Phase 1 cart API was replaced
+by design), POS widgets (11), sales history + dashboard (18), Phase 3
+goldens (8). Full detail: `docs/testing/PHASE_3_TEST_REPORT.md`.
+Golden screenshots: `test/goldens/phase_3/` (8 PNGs, 1280×800) plus
+the regenerated Phase 1 dashboard/POS goldens (POS now shows the live
+checkout UI; dashboard shows the sales breakdown and recent sales).
+
+**Test-run note (this VM):** `/tmp` is a 512 MB tmpfs and fills
+under concurrent test runs — run with `TMPDIR=$HOME/tmp-flutter`.
+Run test files sequentially; do not run multiple `flutter test`
+processes at once against the shared build cache.
+
 ## What exists in Phase 2 (133 tests, all passing)
 
 Phase 1 suites still pass on the v2 schema. Phase 2 adds:
@@ -18,9 +34,9 @@ under concurrent test runs — run with `TMPDIR=$HOME/tmp-flutter`.
 | Suite | File | Coverage |
 |---|---|---|
 | Unit — money | `test/money_test.dart` | Exact paise arithmetic, half-up percent, inclusive-tax portion, `en_IN` formatting, negatives |
-| Unit — cart | `test/cart_test.dart` | Add/increment, totals + embedded GST, setQuantity(0) removal, clear |
+| Unit — cart | `test/cart_test.dart` | Merge on duplicate add, GST-inclusive totals, setQuantity(0) removal, clear, item + bill discounts, invalid-discount rejection, stock-limit rejection, inter-state IGST split, idempotency-key stability |
 | Database | `test/database_test.dart` | Seed (12 products / 4 categories / 4 tax profiles), idempotent seed, barcode lookup, search, duplicate-barcode rejection, ledger sums, settings round-trip, FK enforcement |
-| Widget | `test/widget_test.dart` | Dashboard renders real inventory value + DEMO badge; POS lists demo products, adds to cart, checkout button explains Phase 3 |
+| Widget | `test/widget_test.dart` | Dashboard renders real inventory value + DEMO badge; POS lists demo products, adds to cart, checkout button opens the live payment dialog (Phase 3) |
 
 ## Commands (run from `apps/retail_app/`)
 
@@ -40,7 +56,10 @@ dart run build_runner build --delete-conflicting-outputs  # after schema changes
 - **Widget:** navigation, forms, validation, responsive layout, dialogs,
   keyboard shortcuts.
 - **Integration (Phase 3+):** scan → checkout → stock update → receipt;
-  sync flows in Phase 10.
+  sync flows in Phase 10. Phase 3 integration coverage lives in
+  `test/pos_ui_test.dart` (full cash sale end-to-end: completion screen,
+  persisted sale, stock 120 → 119) and `test/checkout_test.dart`
+  (two-connection concurrency: exactly one checkout wins).
 
 ## Rules
 

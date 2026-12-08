@@ -4,13 +4,25 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/providers.dart';
 import '../../app/theme/tokens.dart';
+import '../../core/checkout/discount_calculation.dart';
+import '../../core/checkout/gst_calculation.dart';
+import '../../core/checkout/invoice_number.dart';
 import '../../core/database/app_database.dart';
+import '../../core/money/money.dart';
 import '../../shared/widgets/app_widgets.dart';
+import '../checkout/checkout_service.dart';
 import 'cart.dart';
+import 'discount_dialog.dart';
+import 'payment_dialog.dart';
+import 'sale_completion_page.dart';
 
-/// Cashier screen — Phase 1: interface + in-memory cart only.
-/// Checkout is NOT functional until Phase 3 (atomic transaction, invoice
-/// numbering, stock deduction). The checkout button says so explicitly.
+/// Cashier screen — Phase 3: fully functional checkout.
+///
+/// The cart lives in [posCartProvider]: lines, discounts, supply type
+/// and totals are computed in the notifier with the integer-paise
+/// GST/discount engine, never in widget builds. Charging opens the
+/// payment dialog; only [CheckoutService.completeCheckout] returning a
+/// persisted sale opens the completion screen.
 class PosPage extends ConsumerStatefulWidget {
   const PosPage({super.key});
 
@@ -21,6 +33,8 @@ class PosPage extends ConsumerStatefulWidget {
 class _PosPageState extends ConsumerState<PosPage> {
   final _searchController = TextEditingController();
   final _searchFocus = FocusNode();
+  final _customerNameController = TextEditingController();
+  final _customerStateController = TextEditingController();
   String _query = '';
   String? _categoryFilter;
 
@@ -28,45 +42,169 @@ class _PosPageState extends ConsumerState<PosPage> {
   void dispose() {
     _searchController.dispose();
     _searchFocus.dispose();
+    _customerNameController.dispose();
+    _customerStateController.dispose();
     super.dispose();
   }
 
-  void _showCheckoutNotReady() {
-    showDialog<void>(
+  void _showError(String message) {
+    ScaffoldMessenger.of(
+      context,
+    ).showSnackBar(SnackBar(content: Text(message)));
+  }
+
+  Future<void> _addProduct(Product product) async {
+    if (product.productType == 'variable') {
+      final variant = await _pickVariant(product);
+      if (variant == null) return;
+      final error = await ref
+          .read(posCartProvider.notifier)
+          .addProduct(product, variant: variant);
+      if (error != null && mounted) _showError(error);
+      return;
+    }
+    final error = await ref.read(posCartProvider.notifier).addProduct(product);
+    if (error != null && mounted) _showError(error);
+  }
+
+  /// Variant picker: variant barcodes already resolve to the variant via
+  /// the scanner path; grid taps on a variable product ask here.
+  Future<ProductVariant?> _pickVariant(Product product) async {
+    final db = ref.read(databaseProvider);
+    final variants = await db.variantsForProduct(product.id);
+    final active = variants.where((v) => v.isActive).toList();
+    if (active.isEmpty || !mounted) return null;
+    return showDialog<ProductVariant>(
       context: context,
       builder: (context) => AlertDialog(
-        title: const Text('Checkout arrives in Phase 3'),
-        content: const Text(
-          'The cart, totals and tax shown here are live calculations from '
-          'the product database. Completing a sale — invoice numbering, '
-          'payment recording and stock deduction in one atomic transaction — '
-          'is Phase 3 work and is intentionally not wired up yet, so no '
-          'sale can be recorded by mistake.',
+        title: Text('Choose a variant — ${product.name}'),
+        content: SizedBox(
+          width: 360,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              for (final v in active)
+                ListTile(
+                  title: Text(v.name),
+                  subtitle: Text(v.sku),
+                  trailing: Text(Money(v.sellingPricePaise).format()),
+                  onTap: () => Navigator.of(context).pop(v),
+                ),
+            ],
+          ),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: const Text('OK'),
+            child: const Text('Cancel'),
           ),
         ],
       ),
     );
   }
 
+  Future<void> _openPayment() async {
+    final cart = ref.read(posCartProvider);
+    if (cart.isEmpty || cart.bill == null) return;
+    if (cart.supply == SupplyType.inter &&
+        !isValidStateCode(cart.customerStateCode)) {
+      _showError(
+        'An inter-state (IGST) sale needs the customer state code '
+        '(2 digits, e.g. 29 for Karnataka).',
+      );
+      return;
+    }
+    final completed = await showDialog<CompletedSale>(
+      context: context,
+      barrierDismissible: true,
+      builder: (context) => PaymentDialog(
+        bill: cart.bill!,
+        onSubmit: (payments) async {
+          final service = CheckoutService(ref.read(databaseProvider));
+          return service.completeCheckout(
+            ref.read(posCartProvider).toRequest(payments: payments),
+          );
+        },
+      ),
+    );
+    if (completed == null || !mounted) return;
+    final store = await ref.read(databaseProvider).getStore();
+    if (!mounted) return;
+    // The completion screen returns true for "New sale": only then is
+    // the cart cleared (with a fresh idempotency key) and the product
+    // grid + stock refreshed.
+    final startNew = await Navigator.of(context).push<bool>(
+      MaterialPageRoute(
+        builder: (_) => SaleCompletionPage(completed: completed, store: store),
+      ),
+    );
+    if (startNew == true && mounted) {
+      ref.read(posCartProvider.notifier).clear();
+      _customerNameController.clear();
+      _customerStateController.clear();
+      setState(() {});
+    }
+  }
+
+  Future<void> _editLineDiscount(PosCartLine line) async {
+    final discount = await showDialog<Discount>(
+      context: context,
+      builder: (_) => DiscountEditorDialog(
+        title: 'Discount — ${line.name}',
+        current: line.itemDiscount,
+        maxFixedPaise: line.unitPrice.paise * line.quantity,
+      ),
+    );
+    if (discount == null) return;
+    final error = ref
+        .read(posCartProvider.notifier)
+        .setItemDiscount(line.productId, line.variantId, discount);
+    if (error != null && mounted) _showError(error);
+  }
+
+  Future<void> _editBillDiscount(PosCart cart) async {
+    final discount = await showDialog<Discount>(
+      context: context,
+      builder: (_) => DiscountEditorDialog(
+        title: 'Bill discount',
+        current: cart.billDiscount,
+        maxFixedPaise: cart.bill?.subtotalPaise ?? 0,
+      ),
+    );
+    if (discount == null) return;
+    final error = ref.read(posCartProvider.notifier).setBillDiscount(discount);
+    if (error != null && mounted) _showError(error);
+  }
+
+  String _discountLabel(Discount discount) {
+    return switch (discount.type) {
+      DiscountType.none => 'Discount',
+      DiscountType.fixedPaise => '−${Money(discount.value).format()}',
+      // Percent in basis points, formatted with integer math only:
+      // 1000 -> 10%, 1250 -> 12.5%, 1225 -> 12.25%.
+      DiscountType.percentBps => () {
+        final whole = discount.value ~/ 100;
+        final frac = discount.value % 100;
+        if (frac == 0) return '−$whole%';
+        if (frac % 10 == 0) return '−$whole.${frac ~/ 10}%';
+        return '−$whole.${frac.toString().padLeft(2, '0')}%';
+      }(),
+    };
+  }
+
   @override
   Widget build(BuildContext context) {
     final db = ref.watch(databaseProvider);
-    final cart = ref.watch(cartProvider);
-    final totals = ref.read(cartProvider.notifier).totals;
+    final cart = ref.watch(posCartProvider);
     final isWide = MediaQuery.of(context).size.width >= AppBreakpoints.tablet;
 
     return CallbackShortcuts(
       bindings: {
         const SingleActivator(LogicalKeyboardKey.f2): () =>
             _searchFocus.requestFocus(),
-        const SingleActivator(LogicalKeyboardKey.f4): _showCheckoutNotReady,
+        const SingleActivator(LogicalKeyboardKey.f4): _openPayment,
         const SingleActivator(LogicalKeyboardKey.enter, control: true):
-            _showCheckoutNotReady,
+            _openPayment,
         const SingleActivator(LogicalKeyboardKey.escape): () {
           _searchController.clear();
           setState(() => _query = '');
@@ -81,26 +219,21 @@ class _PosPageState extends ConsumerState<PosPage> {
               Padding(
                 padding: EdgeInsets.only(right: AppSpacing.lg),
                 child: StatusChip(
-                  label: 'DEMO — NO CHECKOUT',
-                  color: AppColors.warning,
+                  label: 'CHECKOUT LIVE',
+                  color: AppColors.success,
                 ),
               ),
             ],
           ),
           body: isWide
-              ? _buildDesktop(context, db, cart, totals)
-              : _buildMobile(context, db, cart, totals),
+              ? _buildDesktop(context, db, cart)
+              : _buildMobile(context, db, cart),
         ),
       ),
     );
   }
 
-  Widget _buildDesktop(
-    BuildContext context,
-    AppDatabase db,
-    List<CartLine> cart,
-    CartTotals totals,
-  ) {
+  Widget _buildDesktop(BuildContext context, AppDatabase db, PosCart cart) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -111,25 +244,20 @@ class _PosPageState extends ConsumerState<PosPage> {
           decoration: const BoxDecoration(
             border: Border(left: BorderSide(color: AppColors.border)),
           ),
-          child: _cartPane(context, cart, totals),
+          child: _cartPane(context, cart),
         ),
       ],
     );
   }
 
-  Widget _buildMobile(
-    BuildContext context,
-    AppDatabase db,
-    List<CartLine> cart,
-    CartTotals totals,
-  ) {
+  Widget _buildMobile(BuildContext context, AppDatabase db, PosCart cart) {
     // No Expanded widgets inside the scroll view: the cart pane renders
     // in compact (fixed-height) mode on mobile.
     return SingleChildScrollView(
       child: Column(
         children: [
           SizedBox(height: 420, child: _productPane(context, db)),
-          _cartPane(context, cart, totals, expand: false),
+          _cartPane(context, cart, expand: false),
         ],
       ),
     );
@@ -149,24 +277,14 @@ class _PosPageState extends ConsumerState<PosPage> {
             onBarcodeSubmitted: () async {
               final code = _searchController.text.trim();
               if (code.isEmpty) return;
-              final product = await db.findProductByBarcode(code);
-              if (product == null) {
-                if (context.mounted) {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    SnackBar(content: Text('No product for barcode $code')),
-                  );
-                }
+              final error = await ref
+                  .read(posCartProvider.notifier)
+                  .addByBarcode(code);
+              if (!mounted) return;
+              if (error != null) {
+                _showError(error);
                 return;
               }
-              final rates = await ref.read(taxRatesProvider.future);
-              ref
-                  .read(cartProvider.notifier)
-                  .add(
-                    CartLine.fromProduct(
-                      product,
-                      taxRateBps: rates[product.taxProfileId] ?? 0,
-                    ),
-                  );
               _searchController.clear();
               setState(() => _query = '');
             },
@@ -243,19 +361,7 @@ class _PosPageState extends ConsumerState<PosPage> {
                         return _ProductCard(
                           product: p,
                           stockQty: qty,
-                          onTap: () async {
-                            final rates = await ref.read(
-                              taxRatesProvider.future,
-                            );
-                            ref
-                                .read(cartProvider.notifier)
-                                .add(
-                                  CartLine.fromProduct(
-                                    p,
-                                    taxRateBps: rates[p.taxProfileId] ?? 0,
-                                  ),
-                                );
-                          },
+                          onTap: () => _addProduct(p),
                         );
                       },
                     );
@@ -269,12 +375,8 @@ class _PosPageState extends ConsumerState<PosPage> {
     );
   }
 
-  Widget _cartPane(
-    BuildContext context,
-    List<CartLine> cart,
-    CartTotals totals, {
-    bool expand = true,
-  }) {
+  Widget _cartPane(BuildContext context, PosCart cart, {bool expand = true}) {
+    final bill = cart.bill;
     return Padding(
       padding: const EdgeInsets.all(AppSpacing.lg),
       child: Column(
@@ -287,7 +389,11 @@ class _PosPageState extends ConsumerState<PosPage> {
               TextButton.icon(
                 onPressed: cart.isEmpty
                     ? null
-                    : () => ref.read(cartProvider.notifier).clear(),
+                    : () {
+                        ref.read(posCartProvider.notifier).clear();
+                        _customerNameController.clear();
+                        _customerStateController.clear();
+                      },
                 icon: const Icon(Icons.delete_outline, size: 18),
                 label: const Text('Clear'),
               ),
@@ -315,26 +421,54 @@ class _PosPageState extends ConsumerState<PosPage> {
             Expanded(child: _cartList(cart))
           else
             SizedBox(height: 260, child: _cartList(cart)),
+          if (cart.hasVariantLines)
+            const Padding(
+              padding: EdgeInsets.only(top: AppSpacing.sm),
+              child: Text(
+                'Variant items draw from the parent product’s stock.',
+                style: AppText.caption,
+              ),
+            ),
           const Divider(),
-          _totalRow('Subtotal', totals.subtotal.format()),
-          _totalRow(
-            'GST included',
-            totals.taxIncluded.format(),
-            isSecondary: true,
-          ),
-          const SizedBox(height: AppSpacing.sm),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              const Text('TOTAL', style: AppText.h2),
-              Text(totals.subtotal.format(), style: AppText.moneyLarge),
-            ],
-          ),
+          if (bill != null) ...[
+            _totalRow('Subtotal', Money(bill.subtotalPaise).format()),
+            if (bill.itemDiscountPaise > 0)
+              _totalRow(
+                'Item discount',
+                '−${Money(bill.itemDiscountPaise).format()}',
+              ),
+            _discountRow(cart),
+            _totalRow('Taxable value', Money(bill.taxablePaise).format()),
+            if (bill.cgstPaise > 0)
+              _totalRow('CGST', Money(bill.cgstPaise).format()),
+            if (bill.sgstPaise > 0)
+              _totalRow('SGST', Money(bill.sgstPaise).format()),
+            if (bill.igstPaise > 0)
+              _totalRow('IGST', Money(bill.igstPaise).format()),
+            _totalRow(
+              'Total GST',
+              Money(bill.totalTaxPaise).format(),
+              isSecondary: true,
+            ),
+            const SizedBox(height: AppSpacing.sm),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                const Text('TOTAL', style: AppText.h2),
+                Text(
+                  Money(bill.grandTotalPaise).format(),
+                  style: AppText.moneyLarge,
+                ),
+              ],
+            ),
+          ],
+          const SizedBox(height: AppSpacing.md),
+          _supplySection(cart),
           const SizedBox(height: AppSpacing.lg),
           AppButton(
             label: 'Charge  •  F4',
             icon: Icons.payments_outlined,
-            onPressed: cart.isEmpty ? null : _showCheckoutNotReady,
+            onPressed: cart.isEmpty ? null : _openPayment,
           ),
           const SizedBox(height: AppSpacing.sm),
           const Text(
@@ -347,40 +481,179 @@ class _PosPageState extends ConsumerState<PosPage> {
     );
   }
 
-  Widget _cartList(List<CartLine> cart) {
+  Widget _discountRow(PosCart cart) {
+    final discount = cart.billDiscount;
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: AppSpacing.xs),
+      child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          TextButton(
+            onPressed: () => _editBillDiscount(cart),
+            style: TextButton.styleFrom(
+              padding: EdgeInsets.zero,
+              minimumSize: Size.zero,
+              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+            ),
+            child: Text(
+              discount.isNone
+                  ? 'Bill discount'
+                  : 'Bill discount (${_discountLabel(discount)})',
+              style: AppText.body.copyWith(color: AppColors.accent),
+            ),
+          ),
+          Text(
+            discount.isNone
+                ? '—'
+                : '−${Money(cart.bill?.billDiscountPaise ?? 0).format()}',
+            style: AppText.body,
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _supplySection(PosCart cart) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SegmentedButton<SupplyType>(
+          segments: const [
+            ButtonSegment(
+              value: SupplyType.intra,
+              label: Text('Intra-state'),
+              icon: Icon(Icons.home_outlined, size: 18),
+            ),
+            ButtonSegment(
+              value: SupplyType.inter,
+              label: Text('Inter-state'),
+              icon: Icon(Icons.public_outlined, size: 18),
+            ),
+          ],
+          selected: {cart.supply},
+          onSelectionChanged: (selected) =>
+              ref.read(posCartProvider.notifier).setSupply(selected.first),
+        ),
+        const SizedBox(height: AppSpacing.sm),
+        TextField(
+          controller: _customerNameController,
+          decoration: const InputDecoration(
+            labelText: 'Customer name (optional)',
+          ),
+          onChanged: (v) =>
+              ref.read(posCartProvider.notifier).setCustomerName(v),
+        ),
+        if (cart.supply == SupplyType.inter) ...[
+          const SizedBox(height: AppSpacing.sm),
+          TextField(
+            key: const Key('customer-state-code'),
+            controller: _customerStateController,
+            maxLength: 2,
+            keyboardType: TextInputType.number,
+            decoration: InputDecoration(
+              labelText: 'Customer state code',
+              hintText: 'e.g. 29 for Karnataka',
+              counterText: '',
+              errorText:
+                  cart.isEmpty || isValidStateCode(cart.customerStateCode)
+                  ? null
+                  : 'Enter a 2-digit state code (01–38).',
+            ),
+            onChanged: (v) =>
+                ref.read(posCartProvider.notifier).setCustomerStateCode(v),
+          ),
+        ],
+      ],
+    );
+  }
+
+  Widget _cartList(PosCart cart) {
     return ListView.separated(
-      itemCount: cart.length,
+      itemCount: cart.lines.length,
       separatorBuilder: (_, _) => const Divider(height: 1),
       itemBuilder: (context, i) {
-        final line = cart[i];
-        return ListTile(
-          contentPadding: EdgeInsets.zero,
-          title: Text(line.name, style: AppText.body),
-          subtitle: Text(
-            '${line.unitPrice.format()} × ${line.quantity}',
-            style: AppText.bodySmall,
-          ),
-          trailing: Row(
-            mainAxisSize: MainAxisSize.min,
+        final line = cart.lines[i];
+        final billLine = cart.bill?.lines[i];
+        // Two rows: name + line total on top, price × qty + controls
+        // below. A ListTile put the name beside a ~280px trailing
+        // control row, squeezing "Tata Salt 1 kg" into a 4-line wrap.
+        return Padding(
+          padding: const EdgeInsets.symmetric(vertical: AppSpacing.sm),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              IconButton(
-                icon: const Icon(Icons.remove),
-                tooltip: 'Decrease quantity',
-                onPressed: () => ref
-                    .read(cartProvider.notifier)
-                    .setQuantity(line.productId, line.quantity - 1),
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      line.name,
+                      style: AppText.body,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                  const SizedBox(width: AppSpacing.sm),
+                  Text(
+                    Money(
+                      billLine?.lineTotalPaise ??
+                          line.unitPrice.paise * line.quantity,
+                    ).format(),
+                    style: AppText.body.copyWith(fontWeight: FontWeight.w600),
+                  ),
+                ],
               ),
-              Text('${line.quantity}', style: AppText.body),
-              IconButton(
-                icon: const Icon(Icons.add),
-                tooltip: 'Increase quantity',
-                onPressed: () => ref
-                    .read(cartProvider.notifier)
-                    .setQuantity(line.productId, line.quantity + 1),
-              ),
-              Text(
-                line.lineTotal.format(),
-                style: AppText.body.copyWith(fontWeight: FontWeight.w600),
+              const SizedBox(height: AppSpacing.xs),
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      '${line.unitPrice.format()} × ${line.quantity}'
+                      '${line.itemDiscount.isNone ? '' : '  ·  ${_discountLabel(line.itemDiscount)}'}',
+                      style: AppText.bodySmall,
+                    ),
+                  ),
+                  IconButton(
+                    icon: const Icon(Icons.remove),
+                    tooltip: 'Decrease quantity',
+                    onPressed: () async {
+                      final error = await ref
+                          .read(posCartProvider.notifier)
+                          .setQuantity(
+                            line.productId,
+                            line.variantId,
+                            line.quantity - 1,
+                          );
+                      if (error != null && context.mounted) _showError(error);
+                    },
+                  ),
+                  Text('${line.quantity}', style: AppText.body),
+                  IconButton(
+                    icon: const Icon(Icons.add),
+                    tooltip: 'Increase quantity',
+                    onPressed: () async {
+                      final error = await ref
+                          .read(posCartProvider.notifier)
+                          .setQuantity(
+                            line.productId,
+                            line.variantId,
+                            line.quantity + 1,
+                          );
+                      if (error != null && context.mounted) _showError(error);
+                    },
+                  ),
+                  IconButton(
+                    icon: const Icon(Icons.percent_outlined, size: 18),
+                    tooltip: 'Line discount',
+                    onPressed: () => _editLineDiscount(line),
+                  ),
+                  IconButton(
+                    icon: const Icon(Icons.delete_outline, size: 18),
+                    tooltip: 'Remove item',
+                    onPressed: () => ref
+                        .read(posCartProvider.notifier)
+                        .remove(line.productId, line.variantId),
+                  ),
+                ],
               ),
             ],
           ),
@@ -435,7 +708,7 @@ class _ProductCard extends StatelessWidget {
               Text(product.sku, style: AppText.caption),
               const Spacer(),
               Text(
-                '₹${(product.sellingPricePaise / 100).toStringAsFixed(2)}',
+                Money(product.sellingPricePaise).format(),
                 style: AppText.h3,
               ),
               Wrap(

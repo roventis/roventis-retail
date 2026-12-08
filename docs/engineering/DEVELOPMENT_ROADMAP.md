@@ -44,8 +44,22 @@ explicit authorisation.
 ## Phase 3 — POS Checkout Engine
 
 Cart, discounts, tax engine, customer + payment selection, cash/change,
-atomic checkout transaction, invoice generation, held bills, keyboard
-shortcuts. Tests: financial maths, transaction rollback, concurrency.
+atomic checkout transaction, invoice generation, keyboard shortcuts.
+
+**Status: COMPLETE 2026-12-08 — PASSED WITH LIMITATIONS.**
+Implemented: functional POS cart with item/bill discounts, integer-paise
+GST engine (inclusive/exclusive, CGST/SGST/IGST, snapshots), cash/UPI/
+card + split tender recording (manually confirmed, no gateway), atomic
+idempotent checkout with sequential invoice numbers, transactional
+stock deduction through the ledger, sale completion + receipt preview,
+sales history, daily dashboard from real sales, schema v2→v3 migration
+verified against a genuine v2 fixture. 240/240 tests pass (107 net new),
+8 Phase 3 goldens, analyze clean. Not verified: Windows build (Linux
+host), physical scanner (simulation only), file-picker dialogs live on
+Windows. Held bills were listed in this roadmap line but were not in
+the Phase 3 brief's scope and were not built. Full report:
+`docs/releases/PHASE_3_COMPLETION_REPORT.md`. Phase 4 starts only on
+explicit authorisation.
 
 ## Phase 4 — Inventory & Purchases
 
