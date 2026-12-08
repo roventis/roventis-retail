@@ -16,7 +16,7 @@ forked, and no feature called done because its UI exists.
 - Git, and the Flutter SDK on `PATH`.
 
 ```bash
-git clone https://github.com/<owner>/roventis-retail.git
+git clone https://github.com/roventis/roventis-retail.git
 cd roventis-retail/apps/retail_app
 flutter pub get
 flutter test

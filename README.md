@@ -16,9 +16,8 @@ application built with Flutter for reliable retail operations.
 [![Windows](https://img.shields.io/badge/Windows-10%2F11-0078D6?logo=windows)](docs/platforms/PLATFORM-SUPPORT.md)
 [![Linux](https://img.shields.io/badge/Linux-AppImage-FCC624?logo=linux)](docs/platforms/PLATFORM-SUPPORT.md)
 
-<!-- CI badge: add after the repository is created and the workflow has
-     genuinely run, replacing <owner> with the real account:
-     [![CI](https://github.com/<owner>/roventis-retail/actions/workflows/ci.yml/badge.svg)](https://github.com/<owner>/roventis-retail/actions/workflows/ci.yml)
+<!-- CI badge: add after the workflow has genuinely run:
+     [![CI](https://github.com/roventis/roventis-retail/actions/workflows/ci.yml/badge.svg)](https://github.com/roventis/roventis-retail/actions/workflows/ci.yml)
      Do not display a passing badge before CI actually passes. -->
 
 *Built by [Roventis Technologies](https://github.com/roventis) · One shared
@@ -276,7 +275,7 @@ any other route.
 ## Development Setup
 
 ```bash
-git clone https://github.com/<owner>/roventis-retail.git
+git clone https://github.com/roventis/roventis-retail.git
 cd roventis-retail/apps/retail_app
 flutter pub get
 flutter run -d linux     # or -d windows
