@@ -96,8 +96,8 @@ script's smoke test enforces this on every build.
 
 - `flutter build linux --release` (54 MB bundle), AppImage packaging
   (19,585,528 bytes, SHA-256
-  `67c342237fe65be7dea6fa39f84c50bb62e3f563e2ce4367ae4a0e471079d07f`,
-  built 2026-12-08 07:19 PST from source HEAD `85f12e2`), extracted-AppImage launch under Xvfb,
+  `8967dd9dbc810adf8ec4e81e4acc39f20384e7aa5e6f7eb5a26d46b95fdb81e4`,
+  built 2026-12-08 07:40 PST from source HEAD `bea74f9`), extracted-AppImage launch under Xvfb,
   database creation + seeding (12 products, `integrity_check ok`),
   persistence across relaunch, single-instance lock (see above),
   dashboard screenshots at 1280×800 / 1366×768 / 1920×1080, full test

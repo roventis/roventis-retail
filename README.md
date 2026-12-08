@@ -35,11 +35,13 @@ and no physical scanner or printer was tested.
 **Cross-platform (Windows + Linux) unification — Linux side complete
 (2026-12-08).** One codebase, one database schema, native packages per
 OS. Linux is built and verified on Ubuntu 24.04.5: AppImage
-19,585,528 bytes, SHA-256 `67c342237fe65be7dea6fa39f84c50bb62e3f563e2ce4367ae4a0e471079d07f`
-(final Linux build from source HEAD `85f12e2`, 2026-12-08 07:19 PST),
-271/271 tests, smoke test passed (see below). Backup/restore is
-implemented in Settings and works across OSes. The Windows EXE still
-needs a real Windows machine to build and verify.
+19,585,528 bytes, SHA-256 `8967dd9dbc810adf8ec4e81e4acc39f20384e7aa5e6f7eb5a26d46b95fdb81e4`
+(final Linux build from source HEAD `bea74f9`, 2026-12-08 07:40 PST),
+277/277 tests, smoke test passed (see below). The DEFECT-1 dashboard
+fix is included (commit `bea74f9`): metrics refresh immediately after
+checkout, no restart needed. Backup/restore is implemented in Settings
+and works across OSes. The Windows EXE still needs a real Windows
+machine to build and verify.
 Details: `docs/platforms/cross-platform-architecture.md`.
 
 ## Quick start

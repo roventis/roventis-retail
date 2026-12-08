@@ -133,7 +133,7 @@ Final build (2026-12-08 05:16 PST, log `/tmp/linux-build-final3.log`):
 - `flutter build linux --release`: ~54 MB bundle.
 - AppImage: **19,585,528 bytes**,
   SHA-256
-  `67c342237fe65be7dea6fa39f84c50bb62e3f563e2ce4367ae4a0e471079d07f`.
+  `8967dd9dbc810adf8ec4e81e4acc39f20384e7aa5e6f7eb5a26d46b95fdb81e4`.
 - Release layout: `dist/releases/0.3.0+1/` (shared metadata +
   `linux/ROVENTIS-RETAIL-0.3.0-LINUX-x86_64.AppImage` +
   `linux/SHA256SUMS.txt`). The `windows/` folder is absent until a
