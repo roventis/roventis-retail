@@ -28,6 +28,16 @@ listed. Nothing was invented; absence from this list means not found or not insp
 | mobile-app-launch-checklist | Phase 12 release gate. |
 | testing-for-broken-access-control | Phase 8 (RBAC) gate. |
 
+## Used in Phase 2 (2026-12-08)
+
+| Skill | Location | Purpose | How it was used |
+|---|---|---|---|
+| csv-processor | `~/workspace/custom-skills/csv-processor/SKILL.md` | CSV parse/transform/clean/validate | Adopted its rules for the import wizard: UTF-8 + BOM handling, quoted fields, multi-line fields, delimiter handling, row-level validation, dry-run, never silently skipping invalid rows. The skill is language-agnostic (Python/JS examples); the Dart implementation uses the maintained `csv` package (RFC 4180 parser) rather than hand-rolled splitting. |
+| agency-desktop-app-engineer | `~/workspace/custom-skills/agency-desktop-app-engineer/SKILL.md` | Desktop app engineering: privilege boundary, OS integration, signing, updater, footprint | Applied the privilege-boundary discipline to the Flutter Windows app: file access only through user-picked dialogs (save/open), narrow validated service verbs, no generic filesystem passthrough, no execution of uploaded files, images confined to the app-data directory, offline-first as a first-class state. Electron/Tauri specifics do not apply (Flutter is the stack); signing/notarization and staged updates are Phase 12 release concerns, recorded as such. |
+| clean-code | `~/workspace/custom-skills/clean-code/SKILL.md` | Naming, single responsibility, early returns, no magic numbers, Boy Scout rule | Applied across Phase 2 services: verb+noun service methods, parameter objects for product create/update, early-return validation, named constants for scanner timing/limits and CSV column names. |
+| security-engineering | `~/workspace/custom-skills/security-engineering/SKILL.md` | Defense in depth, OWASP mitigations, input validation, secrets | Applied to Phase 2 threat surface: parameterized queries (Drift) against injection, service-layer validation of every CSV cell / barcode / SKU before persistence, spreadsheet formula-injection escaping on export (`=`, `+`, `-`, `@` prefixes), image files validated by header bytes + size limit and never executed, no secrets in code, audit log for catalog mutations. Full RBAC remains Phase 8. |
+| accessibility-audit | `~/workspace/custom-skills/accessibility-audit/SKILL.md` | WCAG audit | Phase 2 checklist: keyboard-focus visibility on all new screens, semantic labels on icon buttons, contrast ≥ 4.5:1, scanner screen usable without a mouse. Full audit remains Phase 12. |
+
 ## Defects found in installed skills
 
 - **ui-ux-pro-max `scripts/search.py` is broken as installed:** line 19 imports

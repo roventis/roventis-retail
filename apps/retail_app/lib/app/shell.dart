@@ -152,7 +152,7 @@ class AppShell extends StatelessWidget {
                                 ),
                               ),
                               Text(
-                                'RETAIL  •  v0.1.0',
+                                'RETAIL  •  v0.2.0',
                                 style: TextStyle(
                                   color: AppColors.sidebarText,
                                   fontSize: 11,
