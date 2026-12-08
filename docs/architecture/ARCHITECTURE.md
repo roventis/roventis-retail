@@ -1,7 +1,26 @@
 # Architecture — ROVENTIS RETAIL
 
-Version: 0.2.0 (Phase 2) · Status: Phase 2 product catalog & barcode
-Stack: Flutter 3.35 / Dart 3.9 · Windows 10/11 + Android · offline-first, local-first
+Version: 0.3.0+1 (Phase 3) · Status: Phase 3 checkout, GST, invoices,
+payments, dashboard, sales history, backup/restore — complete
+2026-12-08 · Dashboard live-refresh fix (commit `bea74f9`) included
+Stack: Flutter 3.35.7 / Dart 3.9.2 · Windows 10/11 + Linux · offline-first, local-first
+
+> **Corrections — 2026-12-08.** This document was written for Phase 2
+> (v0.2.0) and parts of it are now stale; the corrections below apply
+> until the document is rewritten. (1) The header above is updated:
+> the app is now 0.3.0+1 with Phase 3 complete. (2) The Data layer
+> section below previously claimed `synchronous = FULL` — that was
+> wrong: no `synchronous` pragma is set anywhere in `lib/`; SQLite
+> uses its WAL-mode default, NORMAL (see
+> `docs/database/DATABASE_DESIGN.md`, corrected 2026-12-08). (3) The
+> module map's "checkout NOT functional until Phase 3" is outdated —
+> checkout is functional since Phase 3 (2026-12-08); `sales/`,
+> `settings/`, and backup are live, while `inventory/` (Phase 4) and
+> `reports/` (Phase 7) still show honest coming-soon states. (4) The
+> State management section's "auth redirect guard is stubbed" is not
+> accurate — `lib/app/router.dart` contains no redirect guard at all;
+> auth/RBAC remains Phase 8. The rest of this document (principles,
+> money rules, testing strategy, decisions log) still stands.
 
 ## Principles
 
@@ -76,7 +95,10 @@ apps/retail_app/
 
 - **Drift** over SQLite (`sqlite3_flutter_libs` on all platforms).
   Per-connection pragmas: `foreign_keys = ON`, `journal_mode = WAL`,
-  `busy_timeout = 5000`, `synchronous = FULL` for financial writes.
+  `busy_timeout = 5000`. (`synchronous` is **not** set — SQLite uses
+  its WAL-mode default, NORMAL. An earlier version of this document
+  incorrectly claimed `synchronous = FULL`; corrected 2026-12-08, see
+  `docs/database/DATABASE_DESIGN.md`.)
 - Schema versioned with Drift migrations; v2 (Phase 2) adds `brands`,
   `sku_registry`, `product_variants`, `hsn_classifications`,
   `product_images`, `scan_events` plus new columns/indexes — see

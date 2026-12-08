@@ -101,7 +101,7 @@ script's smoke test enforces this on every build.
   database creation + seeding (12 products, `integrity_check ok`),
   persistence across relaunch, single-instance lock (see above),
   dashboard screenshots at 1280×800 / 1366×768 / 1920×1080, full test
-  suite 271/271 (262 + 9 backup/restore).
+  suite 277/277 (271 + 6 DEFECT-1 dashboard regression tests).
 
 **Not tested:**
 
