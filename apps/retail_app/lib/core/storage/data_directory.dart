@@ -12,13 +12,20 @@ import 'package:path_provider/path_provider.dart';
 ///    non-empty. Used by the portable launcher to point the app at
 ///    `ROVENTIS-RETAIL-DATA/` next to the portable EXE (or at the
 ///    `%LOCALAPPDATA%` fallback when the EXE lives in a read-only place).
+///    Works identically on Windows and Linux.
 /// 2. **Portable layout** — the running executable sits inside
 ///    `<base>/.runtime/<version>/`. The data directory is then
 ///    `<base>/ROVENTIS-RETAIL-DATA`, so the app finds the same data even
 ///    when it is started directly instead of through the launcher.
-/// 3. **Standard** — the platform documents directory (the Phase 1–3
-///    behaviour, unchanged). Existing installs keep working exactly as
-///    before.
+/// 3. **Standard** — platform conventions:
+///    - Windows: the platform documents directory, exactly as in
+///      Phases 1–3. The database keeps its legacy flat path
+///      `<documents>/roventis_retail.db` (see [databaseFile]) so an
+///      existing Windows install never opens a fresh empty database.
+///    - Linux: the XDG data home — `$XDG_DATA_HOME/roventis-retail`,
+///      or `~/.local/share/roventis-retail` when `XDG_DATA_HOME` is
+///      unset, empty, or relative. The database lives at
+///      `<base>/database/roventis_retail.db`.
 ///
 /// Layout inside the data directory (created by [ensureDirectories]):
 ///
@@ -30,6 +37,10 @@ import 'package:path_provider/path_provider.dart';
 ///   exports/                      (reserved for export output)
 ///   logs/                         (reserved for application logs)
 /// ```
+///
+/// Exception: in standard mode on Windows the database is
+/// `<data>/roventis_retail.db` (the Phase 1–3 location); the
+/// `database/` subdirectory is still created but unused there.
 ///
 /// Nothing here ever deletes, resets, or migrates data. Moving an
 /// existing database into the portable layout is a manual file copy —
@@ -47,6 +58,10 @@ class DataDirectory {
   /// SQLite database file name.
   static const String databaseFileName = 'roventis_retail.db';
 
+  /// Folder name of the Linux standard data directory under the XDG
+  /// data home (e.g. `~/.local/share/roventis-retail`).
+  static const String linuxDataFolderName = 'roventis-retail';
+
   /// Subdirectory for product images (same name as Phases 1–3, so
   /// relative image paths stored in the database keep working).
   static const String imagesFolderName = 'product_images';
@@ -58,6 +73,22 @@ class DataDirectory {
     'backups',
     'exports',
     'logs',
+  ];
+
+  /// Path segments that suggest a cloud-synchronised folder, where
+  /// SQLite locking can be unreliable (see [isLikelySyncedFolder]).
+  /// Heuristic only — the user is warned, never blocked.
+  static const List<String> syncedFolderMarkers = [
+    'dropbox',
+    'onedrive',
+    'google drive',
+    'googledrive',
+    'nextcloud',
+    'syncthing',
+    'pcloud',
+    'mega',
+    'box sync',
+    'icloud drive',
   ];
 
   /// Resolves the data directory.
@@ -96,6 +127,38 @@ class DataDirectory {
       );
     }
 
+    // Standard mode. Windows keeps the documents directory (Phases 1–3);
+    // Linux follows the XDG Base Directory specification.
+    if (ctx.style == p.Style.windows) {
+      final legacy =
+          await (legacyDirectory ?? getApplicationDocumentsDirectory)();
+      return ResolvedDataDirectory(
+        legacy,
+        DataDirectoryMode.standard,
+        'platform documents directory',
+      );
+    }
+
+    final xdgDataHome = env['XDG_DATA_HOME']?.trim();
+    if (xdgDataHome != null &&
+        xdgDataHome.isNotEmpty &&
+        ctx.isAbsolute(xdgDataHome)) {
+      return ResolvedDataDirectory(
+        Directory(ctx.join(xdgDataHome, linuxDataFolderName)),
+        DataDirectoryMode.standard,
+        'XDG data home',
+      );
+    }
+    final home = env['HOME']?.trim();
+    if (home != null && home.isNotEmpty) {
+      return ResolvedDataDirectory(
+        Directory(ctx.join(home, '.local', 'share', linuxDataFolderName)),
+        DataDirectoryMode.standard,
+        'home data directory (~/.local/share)',
+      );
+    }
+    // HOME is missing (only in tests or a broken environment): fall back
+    // to the documents directory rather than inventing a location.
     final legacy =
         await (legacyDirectory ?? getApplicationDocumentsDirectory)();
     return ResolvedDataDirectory(
@@ -140,8 +203,22 @@ class DataDirectory {
   }
 
   /// The SQLite database file inside [base].
-  static File databaseFile(Directory base, [p.Context? pathContext]) {
+  ///
+  /// Standard mode on Windows keeps the Phase 1–3 flat path
+  /// `<base>/roventis_retail.db` so existing installs keep their data.
+  /// Every other mode (portable, environment override, standard on
+  /// Linux) uses `<base>/database/roventis_retail.db`.
+  /// Pass the resolved [mode]; when [mode] is omitted the database
+  /// subdirectory is used.
+  static File databaseFile(
+    Directory base, [
+    p.Context? pathContext,
+    DataDirectoryMode? mode,
+  ]) {
     final ctx = pathContext ?? p.Context();
+    if (mode == DataDirectoryMode.standard && ctx.style == p.Style.windows) {
+      return File(ctx.join(base.path, databaseFileName));
+    }
     return File(ctx.join(base.path, 'database', databaseFileName));
   }
 
@@ -149,6 +226,20 @@ class DataDirectory {
   static Directory imagesDirectory(Directory base, [p.Context? pathContext]) {
     final ctx = pathContext ?? p.Context();
     return Directory(ctx.join(base.path, imagesFolderName));
+  }
+
+  /// Best-effort check for a cloud-synchronised folder (Dropbox,
+  /// OneDrive, Nextcloud, …) where SQLite locking can be unreliable.
+  /// Matches whole path segments only, case-insensitively. Heuristic:
+  /// a match warns the user; it never blocks startup or changes the
+  /// data location.
+  static bool isLikelySyncedFolder(String path, [p.Context? pathContext]) {
+    final ctx = pathContext ?? p.Context();
+    final segments = ctx
+        .split(ctx.normalize(path))
+        .map((s) => s.toLowerCase())
+        .toSet();
+    return syncedFolderMarkers.any(segments.contains);
   }
 }
 
@@ -160,7 +251,8 @@ enum DataDirectoryMode {
   /// The executable lives in a `<base>/.runtime/<version>/` layout.
   portable,
 
-  /// The platform documents directory (Phase 1–3 behaviour).
+  /// Platform standard location: documents on Windows, XDG data home
+  /// on Linux (see [DataDirectory.resolve]).
   standard,
 }
 
@@ -183,4 +275,9 @@ class ResolvedDataDirectory {
     DataDirectoryMode.portable => 'Portable',
     DataDirectoryMode.standard => 'Standard',
   };
+
+  /// The SQLite database file for this resolved location, applying the
+  /// legacy flat path for standard mode on Windows.
+  File databaseFile([p.Context? pathContext]) =>
+      DataDirectory.databaseFile(base, pathContext, mode);
 }

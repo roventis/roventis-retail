@@ -1208,7 +1208,7 @@ LazyDatabase _openConnection() {
     // standard documents directory. Never silently switches databases.
     final resolved = await DataDirectory.resolve();
     await DataDirectory.ensureDirectories(resolved.base);
-    final file = DataDirectory.databaseFile(resolved.base);
+    final file = resolved.databaseFile();
     // Visible in `flutter run` output and `flutter logs` so support can
     // always tell which database the app is using.
     // ignore: avoid_print
