@@ -343,7 +343,7 @@ nothing pushed):
 
 - `3f44cb6` — Stage 1 checkpoint (v1 fixture, v1 DDL, version 0.2.0)
 - `787e1b6` — schema v2 migration + catalog domain services
-- `<INTEGRATION_COMMIT>` — UI, integration, performance test, docs
+- `9d6103c` — UI, integration, performance test, docs
 
 Preserved: `64ccdff` (Phase 1). History not rewritten.
 
