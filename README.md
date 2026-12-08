@@ -27,24 +27,49 @@ Flutter codebase · Native packages for Windows and Linux*
 
 ---
 
+<a id="product-overview"></a>
+## ROVENTIS RETAIL — Product Overview
+
+Watch the 60-second product overview — the real application in action: a live
+dashboard, POS checkout, GST broken down to the paise, and local backups.
+
+[![Watch the ROVENTIS RETAIL product overview](docs/assets/video/roventis-retail-overview-poster.jpg)](docs/assets/video/roventis-retail-overview.mp4)
+
+- [Watch the video (MP4, 60 s, 1920×1080)](docs/assets/video/roventis-retail-overview.mp4)
+- [Download the poster](docs/assets/video/roventis-retail-overview-poster.jpg)
+- [English captions (SRT)](docs/assets/video/roventis-retail-overview.srt)
+- [Web captions (VTT)](docs/assets/video/roventis-retail-overview.vtt)
+- [Full narration transcript](docs/assets/video/roventis-retail-overview-transcript.md)
+- [Narration script](docs/assets/video/roventis-retail-overview-narration.md)
+
+The video shows the real v0.3.0+1 application with demo data only. Payments are
+recorded and manually confirmed by the cashier — there is no payment gateway.
+The Linux package is tested; Windows native verification is pending.
+
+*Audio: narration by Kokoro TTS (voice `af_heart`); the music bed and sound
+effects are original synthesized audio created for this video.*
+
+---
+
 ## Contents
 
 1. [Overview](#overview)
-2. [Features](#features)
-3. [Product Screenshots](#product-screenshots)
-4. [Technology Stack](#technology-stack)
-5. [Architecture](#architecture)
-6. [Database](#database)
-7. [Cross-Platform Support](#cross-platform-support)
-8. [Installation](#installation)
-9. [Development Setup](#development-setup)
-10. [Testing](#testing)
-11. [Portable Builds](#portable-builds)
-12. [Data and Privacy](#data-and-privacy)
-13. [Known Limitations](#known-limitations)
-14. [Roadmap](#roadmap)
-15. [Contributing](#contributing)
-16. [License](#license)
+2. [Product Overview](#product-overview)
+3. [Features](#features)
+4. [Product Screenshots](#product-screenshots)
+5. [Technology Stack](#technology-stack)
+6. [Architecture](#architecture)
+7. [Database](#database)
+8. [Cross-Platform Support](#cross-platform-support)
+9. [Installation](#installation)
+10. [Development Setup](#development-setup)
+11. [Testing](#testing)
+12. [Portable Builds](#portable-builds)
+13. [Data and Privacy](#data-and-privacy)
+14. [Known Limitations](#known-limitations)
+15. [Roadmap](#roadmap)
+16. [Contributing](#contributing)
+17. [License](#license)
 
 ---
 

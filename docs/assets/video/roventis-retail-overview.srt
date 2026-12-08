@@ -1,0 +1,93 @@
+1
+00:00:00,000 --> 00:00:03,956
+Retail moves quickly.
+Every transaction needs to be clear,
+
+2
+00:00:03,956 --> 00:00:05,611
+accurate, and easy to trace.
+
+3
+00:00:06,000 --> 00:00:09,201
+Meet ROVENTIS RETAIL,
+an offline-first desktop
+
+4
+00:00:09,201 --> 00:00:12,357
+point-of-sale and retail
+management application.
+
+5
+00:00:13,000 --> 00:00:16,086
+Build a structured catalogue
+with products, variants,
+
+6
+00:00:16,086 --> 00:00:19,200
+categories, brands, SKUs,
+and barcodes.
+
+7
+00:00:19,200 --> 00:00:21,960
+Configure HSN and GST profiles.
+
+8
+00:00:22,500 --> 00:00:25,531
+At checkout, find products,
+manage quantities,
+
+9
+00:00:25,531 --> 00:00:28,340
+apply item or bill discounts,
+and calculate
+
+10
+00:00:28,340 --> 00:00:29,460
+the customer's total.
+
+11
+00:00:29,999 --> 00:00:32,840
+Calculate CGST, SGST, or IGST,
+
+12
+00:00:32,840 --> 00:00:36,655
+and record cash, card, UPI,
+or split-tender payments.
+
+13
+00:00:36,999 --> 00:00:40,139
+Each sale is saved in one
+atomic transaction:
+
+14
+00:00:40,139 --> 00:00:44,039
+invoice details, payment records,
+and stock movements.
+
+15
+00:00:44,039 --> 00:00:46,471
+Dashboard metrics refresh
+after checkout.
+
+16
+00:00:46,899 --> 00:00:51,659
+Validated backups and restore safeguards
+help protect your local retail data.
+
+17
+00:00:51,899 --> 00:00:54,468
+Built with Flutter around
+one shared codebase
+
+18
+00:00:54,468 --> 00:00:55,719
+for Linux and Windows.
+
+19
+00:00:55,719 --> 00:00:57,111
+ROVENTIS RETAIL.
+
+20
+00:00:57,111 --> 00:00:59,459
+Retail operations, in control.
+
