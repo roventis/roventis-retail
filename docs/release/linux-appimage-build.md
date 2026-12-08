@@ -78,10 +78,10 @@ dist/releases/0.3.0+1/
     └── SHA256SUMS.txt
 ```
 
-Final verified build (this host, 2026-12-08 06:50 PST, source HEAD
-`8da7615`): 19,585,528 B,
+Final verified build (this host, 2026-12-08 07:19 PST, source HEAD
+`85f12e2`): 19,585,528 B,
 SHA-256
-`03bf16b1026975d731522b82ef8893bcfb388e83c73b601a471ca74d41135f45` —
+`67c342237fe65be7dea6fa39f84c50bb62e3f563e2ce4367ae4a0e471079d07f` —
 see `SHA256SUMS.txt` in the release folder and the cross-platform
 final report.
 

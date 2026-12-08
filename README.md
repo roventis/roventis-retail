@@ -35,8 +35,8 @@ and no physical scanner or printer was tested.
 **Cross-platform (Windows + Linux) unification — Linux side complete
 (2026-12-08).** One codebase, one database schema, native packages per
 OS. Linux is built and verified on Ubuntu 24.04.5: AppImage
-19,585,528 bytes, SHA-256 `03bf16b1026975d731522b82ef8893bcfb388e83c73b601a471ca74d41135f45`
-(final Linux build from source HEAD `8da7615`, 2026-12-08 06:50 PST),
+19,585,528 bytes, SHA-256 `67c342237fe65be7dea6fa39f84c50bb62e3f563e2ce4367ae4a0e471079d07f`
+(final Linux build from source HEAD `85f12e2`, 2026-12-08 07:19 PST),
 271/271 tests, smoke test passed (see below). Backup/restore is
 implemented in Settings and works across OSes. The Windows EXE still
 needs a real Windows machine to build and verify.
