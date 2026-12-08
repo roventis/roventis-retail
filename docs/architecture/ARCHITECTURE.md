@@ -1,6 +1,6 @@
 # Architecture — ROVENTIS RETAIL
 
-Version: 0.1.0 (Phase 1) · Status: Phase 1 foundation
+Version: 0.2.0 (Phase 2) · Status: Phase 2 product catalog & barcode
 Stack: Flutter 3.35 / Dart 3.9 · Windows 10/11 + Android · offline-first, local-first
 
 ## Principles
@@ -50,7 +50,11 @@ apps/retail_app/
       dashboard/               metrics from real DB queries (Phase 1: live)
       pos/                     cashier shell (Phase 1: UI + in-memory cart;
                                checkout NOT functional until Phase 3)
-      products/                (Phase 2)
+      products/                (Phase 2: catalog, form, details — live)
+      taxonomy/                (Phase 2: categories, brands, HSN & tax — live)
+      barcodes/                (Phase 2: registry + HID scanner test — live)
+      import_export/           (Phase 2: CSV wizard + export — live)
+      catalog/                 (Phase 2: Catalog/Taxonomy/Barcode/Image services)
       inventory/ purchases/ sales/ customers/ suppliers/ employees/
       reports/ printers/ settings/ backup/ sync/   (later phases; routes
                                show an honest "coming in Phase N" state)
@@ -73,11 +77,13 @@ apps/retail_app/
 - **Drift** over SQLite (`sqlite3_flutter_libs` on all platforms).
   Per-connection pragmas: `foreign_keys = ON`, `journal_mode = WAL`,
   `busy_timeout = 5000`, `synchronous = FULL` for financial writes.
-- Schema versioned with Drift migrations; v1 (Phase 1) tables: `stores`,
-  `users`, `categories`, `products`, `product_barcodes`, `tax_profiles`,
-  `stock_movements`, `settings`, `audit_log`. Full Phase 3+ schema (sales,
+- Schema versioned with Drift migrations; v2 (Phase 2) adds `brands`,
+  `sku_registry`, `product_variants`, `hsn_classifications`,
+  `product_images`, `scan_events` plus new columns/indexes — see
+  `docs/database/PHASE_2_SCHEMA_CHANGES.md`. Full Phase 3+ schema (sales,
   payments, purchases, registers…) is specified in DATABASE_DESIGN.md and is
-  **not** created until its phase.
+  **not** created until its phase. Phase 2 architecture detail:
+  `docs/architecture/PHASE_2_ARCHITECTURE.md`.
 - All money columns are `INTEGER` paise; all ids are UUID text; all timestamps
   are ISO-8601 UTC text.
 - The stock-movement ledger is the source of truth for inventory; stored

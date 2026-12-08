@@ -1,10 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+import '../features/barcodes/barcodes_page.dart';
 import '../features/dashboard/dashboard_page.dart';
+import '../features/import_export/import_export_page.dart';
 import '../features/onboarding/onboarding_page.dart';
 import '../features/pos/pos_page.dart';
+import '../features/products/product_detail_page.dart';
+import '../features/products/product_form_page.dart';
+import '../features/products/products_page.dart';
 import '../features/settings/settings_page.dart';
+import '../features/taxonomy/brands_page.dart';
+import '../features/taxonomy/categories_page.dart';
+import '../features/taxonomy/tax_page.dart';
 import '../shared/widgets/app_widgets.dart';
 import 'shell.dart';
 
@@ -29,16 +37,40 @@ final appRouter = GoRouter(
         ),
         GoRoute(
           path: '/products',
-          builder: (context, state) => const Scaffold(
-            body: ComingSoonPage(
-              title: 'Products',
-              phase: 2,
-              description:
-                  'Product CRUD, categories, brands, variants, barcodes, '
-                  'CSV import/export and product images arrive in Phase 2. '
-                  'The demo products you see in POS are seeded sample data.',
-            ),
+          builder: (context, state) => const ProductsPage(),
+        ),
+        GoRoute(
+          path: '/products/new',
+          builder: (context, state) => ProductFormPage(
+            initialBarcode: state.uri.queryParameters['barcode'],
           ),
+        ),
+        GoRoute(
+          path: '/products/:id',
+          builder: (context, state) =>
+              ProductDetailPage(productId: state.pathParameters['id']!),
+        ),
+        GoRoute(
+          path: '/products/:id/edit',
+          builder: (context, state) =>
+              ProductFormPage(productId: state.pathParameters['id']!),
+        ),
+        GoRoute(
+          path: '/categories',
+          builder: (context, state) => const CategoriesPage(),
+        ),
+        GoRoute(
+          path: '/brands',
+          builder: (context, state) => const BrandsPage(),
+        ),
+        GoRoute(path: '/tax', builder: (context, state) => const TaxPage()),
+        GoRoute(
+          path: '/barcodes',
+          builder: (context, state) => const BarcodesPage(),
+        ),
+        GoRoute(
+          path: '/import-export',
+          builder: (context, state) => const ImportExportPage(),
         ),
         GoRoute(
           path: '/inventory',
@@ -83,6 +115,36 @@ final appRouter = GoRouter(
             appBar: AppBar(title: const Text('More')),
             body: ListView(
               children: [
+                ListTile(
+                  leading: const Icon(Icons.category_outlined),
+                  title: const Text('Categories'),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => context.go('/categories'),
+                ),
+                ListTile(
+                  leading: const Icon(Icons.branding_watermark_outlined),
+                  title: const Text('Brands'),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => context.go('/brands'),
+                ),
+                ListTile(
+                  leading: const Icon(Icons.qr_code_scanner),
+                  title: const Text('Barcodes'),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => context.go('/barcodes'),
+                ),
+                ListTile(
+                  leading: const Icon(Icons.receipt_outlined),
+                  title: const Text('HSN & Tax Profiles'),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => context.go('/tax'),
+                ),
+                ListTile(
+                  leading: const Icon(Icons.import_export_outlined),
+                  title: const Text('Import / Export'),
+                  trailing: const Icon(Icons.chevron_right),
+                  onTap: () => context.go('/import-export'),
+                ),
                 ListTile(
                   leading: const Icon(Icons.warehouse_outlined),
                   title: const Text('Inventory'),

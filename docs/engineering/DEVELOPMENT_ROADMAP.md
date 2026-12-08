@@ -31,6 +31,16 @@ Product CRUD, categories, brands, variants, SKU, multiple barcodes, search/
 filters, CSV import/export, product images, HID wedge + Android camera
 scanning. Tests: duplicate-barcode prevention, lookup performance.
 
+**Status: COMPLETE 2026-12-08 — PASSED WITH LIMITATIONS.**
+Implemented: everything above except Android camera scanning (not
+built — Phase 9 companion scope). 133/133 tests pass (109 Phase 2),
+12 goldens, migration preserves all v1 data, perf measured (page
+8 ms, barcode lookup 4 ms on 10k records). Not verified: Windows
+build (Linux host), physical scanner (simulation only), file-picker
+dialogs live on Windows. Full report:
+`docs/releases/PHASE_2_COMPLETION_REPORT.md`. Phase 3 starts only on
+explicit authorisation.
+
 ## Phase 3 — POS Checkout Engine
 
 Cart, discounts, tax engine, customer + payment selection, cash/change,

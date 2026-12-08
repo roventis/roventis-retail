@@ -218,7 +218,7 @@ class _PosPageState extends ConsumerState<PosPage> {
                     icon: Icons.search_off_outlined,
                     title: 'No products found',
                     message:
-                        'Try a different search, or add products in Phase 2.',
+                        'Try a different search, or add products under Products.',
                   );
                 }
                 return FutureBuilder<Map<String, int>>(

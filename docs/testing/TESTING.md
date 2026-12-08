@@ -1,5 +1,18 @@
 # Testing — ROVENTIS RETAIL
 
+## What exists in Phase 2 (133 tests, all passing)
+
+Phase 1 suites still pass on the v2 schema. Phase 2 adds:
+barcode (32), migration (9), CSV service (12), CSV widget (5),
+CSV golden (2), products widget (7), products golden (4), scanner
+service (13), scanner widget (8), scanner golden (2), taxonomy
+widget (9), taxonomy golden (4), performance (2). Full detail:
+`docs/testing/PHASE_2_TEST_REPORT.md`. Golden screenshots:
+`test/goldens/phase_2/` (12 PNGs, 1280×800).
+
+**Test-run note (this VM):** `/tmp` is a 512 MB tmpfs and fills
+under concurrent test runs — run with `TMPDIR=$HOME/tmp-flutter`.
+
 ## What exists in Phase 1
 
 | Suite | File | Coverage |

@@ -28,7 +28,23 @@ const kNavItems = [
     path: '/products',
     label: 'Products',
     icon: Icons.inventory_2_outlined,
-    phaseNote: 'Phase 2',
+  ),
+  NavItem(
+    path: '/categories',
+    label: 'Categories',
+    icon: Icons.category_outlined,
+  ),
+  NavItem(
+    path: '/brands',
+    label: 'Brands',
+    icon: Icons.branding_watermark_outlined,
+  ),
+  NavItem(path: '/barcodes', label: 'Barcodes', icon: Icons.qr_code_scanner),
+  NavItem(path: '/tax', label: 'HSN & Tax', icon: Icons.receipt_outlined),
+  NavItem(
+    path: '/import-export',
+    label: 'Import / Export',
+    icon: Icons.import_export_outlined,
   ),
   NavItem(
     path: '/inventory',

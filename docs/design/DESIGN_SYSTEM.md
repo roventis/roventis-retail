@@ -59,9 +59,7 @@ until the font asset is added — see limitations)
 Line height 1.4 body, 1.2 headings. Minimum body text 13px on desktop,
 14px on mobile. Contrast ≥ 4.5:1 for text in both themes.
 
-## Components (Phase 1 library, `shared/widgets/`)
-
-PrimaryButton / SecondaryButton / DangerButton / IconButton (48dp touch
+## Components (Phase 1 library, `shared/widgets/`)PrimaryButton / SecondaryButton / DangerButton / IconButton (48dp touch
 target on mobile, 36dp desktop), SearchField, BarcodeField (HID wedge ready),
 AppTextField, AppDropdown, DataTable shell with pagination, Dialog /
 ConfirmDialog, MetricCard, StatusChip, AppSidebar, TopBar, Tabs, FilterChip,
@@ -71,6 +69,15 @@ MiniBarChart (custom-painted, no chart dependency in Phase 1).
 Rules: buttons show a visible focus ring; destructive actions always confirm;
 forms validate inline with the error under the field; empty states explain
 what to do next; loading states never block the sidebar.
+
+## Phase 2 additions (2026-12-08)
+
+No new colours, type scale, or spacing ramp. Phase 2 screens reuse the
+Phase 1 tokens and components only: catalog DataTable with metric
+chips and filters, 7-section product form, hierarchy tree, tabbed
+HSN & Tax page, scanner test panel, 5-step CSV wizard. New sidebar
+items: Categories, Brands, Barcodes, HSN & Tax, Import / Export.
+Detail: `docs/design/PHASE_2_DESIGN_NOTES.md`.
 
 ## Layout
 

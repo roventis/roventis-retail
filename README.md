@@ -7,24 +7,28 @@ synchronisation-ready.
 - **Platforms:** Windows 10/11 Desktop + Android (shared Flutter codebase)
 - **Language:** Dart · **Framework:** Flutter 3.35
 - **Currency:** INR (₹) · **Locale:** English (India)
-- **Version:** 0.1.0 (Phase 1 — application foundation)
+- **Version:** 0.2.0 (Phase 2 — product catalog & barcode)
 
 ## Status
 
-**Phase 1 complete (2026-12-08).** See
-[`docs/releases/PHASE_1_REPORT.md`](docs/releases/PHASE_1_REPORT.md).
+**Phase 2 complete (2026-12-08) — PASSED WITH LIMITATIONS.** See
+[`docs/releases/PHASE_2_COMPLETION_REPORT.md`](docs/releases/PHASE_2_COMPLETION_REPORT.md).
 
-What works now: premium app shell (sidebar / bottom nav, light + dark
-themes, design tokens), dashboard with metrics from real database queries,
-POS screen interface with live product search, barcode lookup and an
-in-memory cart, onboarding store setup, and a Drift/SQLite database with
-migrations and a clearly-labelled demo dataset.
+What works now: everything from Phase 1, plus a full product catalog
+(create/view/edit/archive, variants, SKU registry, multiple barcodes
+with GS1 validation, categories, brands, HSN classifications, GST tax
+profiles), a Windows HID barcode-scanner test screen (simulated wedge
+input — no physical scanner verified), CSV import (all-or-nothing,
+row-level errors) and export (formula-injection-safe), product images
+stored in the app data directory, and a v1→v2 database migration that
+preserves all demo data.
 
-What does **not** work yet: checkout (Phase 3), product management
-(Phase 2), inventory/purchases (Phase 4), printing (Phase 5), sales/returns
-(Phase 6), reports (Phase 7), security/RBAC (Phase 8), Android companion
-completion (Phase 9), sync (Phase 10). Those screens show an honest
-"coming in Phase N" state — nothing is faked.
+What does **not** work yet: checkout (Phase 3), inventory/purchases
+(Phase 4), printing (Phase 5), sales/returns (Phase 6), reports
+(Phase 7), security/RBAC (Phase 8), Android companion completion
+(Phase 9), sync (Phase 10). Those screens show an honest
+"coming in Phase N" state — nothing is faked. The Windows build was
+not run on this Linux host, and no physical scanner was tested.
 
 ## Quick start
 
