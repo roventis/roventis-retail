@@ -3,6 +3,52 @@
 All notable changes, per phase. Versions follow the phase plan, not SemVer
 hype: 0.1.0 is the Phase 1 foundation.
 
+## [0.3.0+1] — 2026-12-08 — Cross-platform unification + dashboard live-refresh fix
+
+### Added
+- Cross-platform data-directory resolver (`ROVENTIS_RETAIL_DATA_DIR`
+  override, portable `.runtime/<version>/` detection, standard platform
+  locations); database and images live under the resolved data directory,
+  shown in Settings > Data storage
+- Single-instance guard via FFI (`flock` on Linux, `CreateFileW` /
+  `LockFileEx` on Windows); a second launch shows the already-running
+  screen instead of opening a second writable database connection
+- Backup & restore (Settings): checkpointed database + product images +
+  manifest, validation on a temp copy, newer-schema refusal, pre-restore
+  safety copy, restart required; a backup made on one OS restores on the
+  other (format designed for it; cross-OS restore on real machines still
+  unverified)
+- Linux AppImage packaging (`scripts/build_linux_portable.sh`): final
+  AppImage 19,585,528 bytes, SHA-256
+  `8967dd9dbc810adf8ec4e81e4acc39f20384e7aa5e6f7eb5a26d46b95fdb81e4`,
+  built 2026-12-08 07:40 PST from source HEAD `bea74f9`
+- Windows portable packaging prepared: `tools/portable-launcher/Launcher.cs`
+  (dependency-free C# launcher — verify/extract/launch, single-instance,
+  data-dir fallback) and `scripts/build_portable_windows.ps1`
+- 6 new dashboard regression tests (`test/dashboard_refresh_test.dart`);
+  full suite 277/277 in a single run, `flutter analyze` clean
+
+### Fixed
+- **DEFECT-1 — dashboard staleness within a session.** After a sale
+  completed, the dashboard kept showing pre-sale figures until the app
+  restarted (cached Riverpod providers were never invalidated after
+  checkout). The fix invalidates `dashboardMetricsProvider` and
+  `salesHistoryProvider` as soon as a checkout succeeds
+  (`PosPage._openPayment`, commit `bea74f9`). Verified live in the
+  packaged AppImage: sale 1 (₹28.00) → dashboard ₹28.00 / 1 bill
+  immediately; sale 2 (₹155.00) → ₹183.00 / 2 bills, GST ₹8.71, cash
+  ₹183.00, inventory ₹85,483.00; identical values after restart. No GST,
+  checkout, invoice, or schema code was changed.
+
+### Known limitations
+- Direct AppImage FUSE mounting not verified on the build host
+  (no `/dev/fuse`); `--appimage-extract-and-run` is the verified path
+- Windows portable EXE not built, launched, or verified — needs a real
+  Windows 10/11 machine
+- Cross-OS backup restore not tested on real machines
+- Theme not persisted across restarts (known Phase 3 limitation)
+- No printing (receipt preview only); no physical scanner/printer tested
+
 ## [0.3.0] — 2026-12-08 — Phase 3: Atomic POS Checkout & GST Billing
 
 ### Added
