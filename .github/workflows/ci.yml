@@ -104,7 +104,9 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: roventis-retail-linux-bundle
-          path: build/linux/x64/release/bundle
+          # NB: `uses` steps do NOT inherit defaults.run.working-directory,
+          # so this path is relative to the repo root, not apps/retail_app.
+          path: apps/retail_app/build/linux/x64/release/bundle
           retention-days: 7
           if-no-files-found: error
 
@@ -153,6 +155,8 @@ jobs:
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: roventis-retail-windows-bundle
-          path: build/windows/x64/runner/Release
+          # NB: `uses` steps do NOT inherit defaults.run.working-directory,
+          # so this path is relative to the repo root, not apps/retail_app.
+          path: apps/retail_app/build/windows/x64/runner/Release
           retention-days: 7
           if-no-files-found: error
