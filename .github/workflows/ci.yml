@@ -1,0 +1,136 @@
+# ROVENTIS RETAIL — Continuous Integration
+#
+# Validates the shared Flutter codebase on Linux and Windows:
+# formatting, static analysis, the full test suite, and a release
+# build on each platform. This workflow never publishes a release
+# and never uploads binaries anywhere except as short-lived CI
+# artifacts for inspection.
+#
+# Pinning: third-party actions are pinned to immutable commit SHAs
+# resolved from the GitHub API (2026-12-08):
+#   actions/checkout@v4        -> 11d5960a326750d5838078e36cf38b85af677262
+#   subosito/flutter-action@v2 -> 1a449444c387b1966244ae4d4f8c696479add0b2
+#   actions/upload-artifact@v4 -> ea165f8d65b6e75b540449e92b4886f43607fa02
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+# Never cancel a run on main; cancel only superseded PR runs.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    name: Linux — validate & build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: apps/retail_app
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Install Linux desktop dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libgtk-3-dev \
+            cmake \
+            ninja-build \
+            clang \
+            pkg-config \
+            libsqlite3-dev
+
+      - name: Set up Flutter 3.35.7
+        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+        with:
+          flutter-version: "3.35.7"
+          channel: stable
+          cache: true
+
+      - name: Flutter version
+        run: flutter --version
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Check formatting
+        run: dart format --set-exit-if-changed lib test
+
+      - name: Analyze
+        run: flutter analyze
+
+      - name: Run tests
+        run: flutter test
+
+      - name: Build Linux release
+        run: flutter build linux --release
+
+      - name: Upload Linux bundle artifact
+        if: success()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: roventis-retail-linux-bundle
+          path: build/linux/x64/release/bundle
+          retention-days: 7
+          if-no-files-found: error
+
+  windows:
+    name: Windows — validate & build
+    runs-on: windows-2022
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: apps/retail_app
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Set up Flutter 3.35.7
+        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+        with:
+          flutter-version: "3.35.7"
+          channel: stable
+          cache: true
+
+      - name: Flutter version
+        run: flutter --version
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Check formatting
+        run: dart format --set-exit-if-changed lib test
+
+      - name: Analyze
+        run: flutter analyze
+
+      - name: Run tests
+        run: flutter test
+
+      # NOTE: a successful `flutter build windows` proves the native
+      # runner compiles. It does NOT prove the self-extracting portable
+      # EXE (scripts/build_portable_windows.ps1) works — that needs its
+      # own build and validation on a real Windows machine.
+      - name: Build Windows release
+        run: flutter build windows --release
+
+      - name: Upload Windows bundle artifact
+        if: success()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: roventis-retail-windows-bundle
+          path: build/windows/x64/runner/Release
+          retention-days: 7
+          if-no-files-found: error
