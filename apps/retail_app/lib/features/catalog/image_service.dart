@@ -2,17 +2,18 @@ import 'dart:io';
 
 import 'package:drift/drift.dart';
 import 'package:path/path.dart' as p;
-import 'package:path_provider/path_provider.dart';
 import 'package:uuid/uuid.dart';
 
 import '../../core/database/app_database.dart';
+import '../../core/storage/data_directory.dart';
 import 'catalog_service.dart';
 
 /// Local product image storage.
 ///
-/// - Files live under the app-documents directory
-///   (`product_images/<productId>/<uuid>.<ext>`); the database stores only
-///   the relative path — never an absolute external path.
+/// - Files live under the resolved data directory
+///   (`<data>/product_images/<productId>/<uuid>.<ext>` — see
+///   [DataDirectory]); the database stores only the relative path —
+///   never an absolute external path.
 /// - Accepted formats: JPEG, PNG, WebP. Validation checks the file header
 ///   (magic bytes), not just the extension, and enforces a 5 MB limit.
 /// - Files are never executed and never uploaded anywhere.
@@ -26,8 +27,8 @@ class ProductImageService {
   static const _allowedExtensions = {'jpg', 'jpeg', 'png', 'webp'};
 
   Future<Directory> get imagesDir async {
-    final docs = await getApplicationDocumentsDirectory();
-    final dir = Directory(p.join(docs.path, 'product_images'));
+    final resolved = await DataDirectory.resolve();
+    final dir = DataDirectory.imagesDirectory(resolved.base);
     if (!await dir.exists()) await dir.create(recursive: true);
     return dir;
   }

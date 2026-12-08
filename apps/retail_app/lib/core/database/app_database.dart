@@ -2,12 +2,11 @@ import 'dart:io';
 
 import 'package:drift/drift.dart';
 import 'package:drift/native.dart';
-import 'package:path/path.dart' as p;
-import 'package:path_provider/path_provider.dart';
 import 'package:uuid/uuid.dart';
 
 import '../barcode/barcode.dart';
 import '../catalog/sku.dart';
+import '../storage/data_directory.dart';
 import 'seed.dart';
 
 part 'app_database.g.dart';
@@ -1204,8 +1203,19 @@ enum ProductSort { nameAsc, nameDesc, priceAsc, priceDesc, updatedDesc, skuAsc }
 
 LazyDatabase _openConnection() {
   return LazyDatabase(() async {
-    final dir = await getApplicationDocumentsDirectory();
-    final file = File(p.join(dir.path, 'roventis_retail.db'));
+    // Single source of truth for the data location (see DataDirectory):
+    // portable launcher override, portable .runtime layout, or the
+    // standard documents directory. Never silently switches databases.
+    final resolved = await DataDirectory.resolve();
+    await DataDirectory.ensureDirectories(resolved.base);
+    final file = DataDirectory.databaseFile(resolved.base);
+    // Visible in `flutter run` output and `flutter logs` so support can
+    // always tell which database the app is using.
+    // ignore: avoid_print
+    print(
+      'ROVENTIS RETAIL data directory '
+      '(${resolved.modeLabel}): ${resolved.base.path}',
+    );
     return NativeDatabase(file);
   });
 }

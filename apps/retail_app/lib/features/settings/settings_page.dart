@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../app/providers.dart';
 import '../../app/theme/tokens.dart';
+import '../../core/storage/data_directory.dart';
 import '../../shared/widgets/app_widgets.dart';
 
 /// Settings — Phase 1: store profile (read-only summary), theme, app info.
@@ -77,16 +78,44 @@ class SettingsPage extends ConsumerWidget {
                 ),
               ),
               const SizedBox(height: AppSpacing.sectionGap),
+              const Text('Data storage', style: AppText.h2),
+              const SizedBox(height: AppSpacing.md),
+              FutureBuilder(
+                future: DataDirectory.resolve(),
+                builder: (context, snap) {
+                  if (!snap.hasData) {
+                    return const LoadingState(
+                      message: 'Loading data location…',
+                    );
+                  }
+                  final resolved = snap.data!;
+                  return Card(
+                    child: ListTile(
+                      leading: const Icon(Icons.folder_outlined),
+                      title: Text('Data location (${resolved.modeLabel})'),
+                      subtitle: Text(
+                        '${resolved.base.path}\n'
+                        'Your database, product images, backups and exports '
+                        'live here. Back up this folder to keep your '
+                        'business data safe.',
+                      ),
+                      isThreeLine: true,
+                    ),
+                  );
+                },
+              ),
+              const SizedBox(height: AppSpacing.sectionGap),
               const Text('About', style: AppText.h2),
               const SizedBox(height: AppSpacing.md),
               const Card(
                 child: ListTile(
                   leading: Icon(Icons.info_outline),
-                  title: Text('ROVENTIS RETAIL 0.1.0'),
+                  title: Text('ROVENTIS RETAIL 0.3.0'),
                   subtitle: Text(
                     'Free and open source. Offline-first POS, inventory and '
                     'business management by Roventis Technologies.\n'
-                    'Phase 1: application foundation. Checkout, inventory, '
+                    'Phase 3: atomic POS checkout with GST billing, sales '
+                    'history and daily sales dashboard. Inventory, printing, '
                     'reports, security and sync arrive in later phases.',
                   ),
                 ),
