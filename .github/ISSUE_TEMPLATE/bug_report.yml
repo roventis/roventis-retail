@@ -1,0 +1,86 @@
+name: Bug report
+description: Report a problem with ROVENTIS RETAIL
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a problem. Please fill in as much as you can —
+        a clear report is much faster to fix. Do not include customer data,
+        real business records, passwords, or API keys.
+  - type: input
+    id: version
+    attributes:
+      label: App version
+      description: The version shown in the app (e.g. 0.3.0+1).
+      placeholder: "0.3.0+1"
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      description: Where the problem happens.
+      options:
+        - Windows 11
+        - Windows 10
+        - Ubuntu 24.04
+        - Other Linux (please specify below)
+        - Other (please specify below)
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area affected
+      options:
+        - POS / checkout
+        - Dashboard
+        - Products / catalog
+        - Sales history
+        - Backup and restore
+        - Settings
+        - Startup / installation
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Numbered steps that reliably reproduce the problem.
+      placeholder: |
+        1. Open POS.
+        2. Add Tata Salt 1 kg.
+        3. Complete a cash sale of ₹28.00.
+        4. Return to the dashboard.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+      description: What should have happened?
+      placeholder: "The dashboard shows ₹28.00 and 1 bill immediately."
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour
+      description: What happened instead?
+      placeholder: "The dashboard still shows ₹0.00 until the app is restarted."
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or error messages
+      description: Paste relevant log output. Remove any personal or customer data first.
+      render: text
+  - type: textarea
+    id: extra
+    attributes:
+      label: Additional context
+      description: Screenshots, exact totals, invoice numbers, or anything else that helps.

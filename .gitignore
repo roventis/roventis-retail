@@ -30,3 +30,33 @@ apps/retail_app/linux/flutter/generated_plugin_registrant.*
 
 # Portable release outputs (built on Windows by scripts/build_portable_windows.ps1)
 dist/
+
+# Local handoff packages (source/bundle/evidence bundles for hand-off)
+handoff/
+
+# Local databases — runtime business data, never commit.
+# Test fixtures are tracked deliberately and are re-included below.
+*.db
+*.db-wal
+*.db-shm
+!apps/retail_app/test/fixtures/*.db
+
+# AppImage extraction / runtime output
+squashfs-root/
+*.AppImage.extract*
+
+# Portable runtime output (created by the Windows portable launcher)
+.runtime/
+ROVENTIS-RETAIL-DATA/
+
+# Temporary runtime extraction (AppImage / smoke-test homes)
+tmp-*/
+*.tmp
+*.bak
+
+# OS metadata
+Thumbs.db
+desktop.ini
+ehthumbs.db
+.Spotlight-V100
+.Trashes

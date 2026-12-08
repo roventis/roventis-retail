@@ -1,0 +1,54 @@
+name: Feature request
+description: Suggest a new feature or improvement for ROVENTIS RETAIL
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ideas are welcome. Please describe the problem first — the best
+        features start from a real retail workflow. Note that Phase 4
+        (inventory: variant-level stock, suppliers, purchase orders) is
+        planned but not started; requests in that area are tracked against
+        the roadmap, not promised for a date.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem to solve
+      description: What retail task is hard, slow, or impossible today?
+      placeholder: "At the end of the day I have to count stock by hand to know what ran out."
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: How should the app handle it? Keep it concrete.
+      placeholder: "A low-stock list on the dashboard that updates after each sale."
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - POS / checkout
+        - Dashboard
+        - Products / catalog
+        - Inventory
+        - Sales history / reports
+        - Backup and restore
+        - Cross-platform / packaging
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Other ways to solve the same problem, including workarounds you use today.
+  - type: textarea
+    id: extra
+    attributes:
+      label: Additional context
+      description: Screenshots, examples from other software, or anything else that helps.

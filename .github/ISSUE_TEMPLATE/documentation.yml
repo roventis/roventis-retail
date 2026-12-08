@@ -1,0 +1,41 @@
+name: Documentation problem
+description: Report an error, gap, or unclear part of the documentation
+title: "[Docs] "
+labels: ["documentation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Found something wrong or confusing in the docs? Tell us where —
+        a bad command, a missing step, or a diagram that no longer matches
+        the code is all worth reporting.
+  - type: input
+    id: location
+    attributes:
+      label: Where is the problem?
+      description: File path or link (e.g. README.md, docs/architecture/overview.md).
+      placeholder: "README.md — Development Setup"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong or unclear?
+      description: Quote the confusing text if you can, and say what you expected.
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested fix
+      description: How should it read, or what is missing?
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system (if relevant)
+      options:
+        - Not applicable
+        - Windows 11
+        - Windows 10
+        - Ubuntu 24.04
+        - Other Linux

@@ -1,0 +1,33 @@
+# Dependabot — ROVENTIS RETAIL
+#
+# Monthly update checks for Pub packages and GitHub Actions.
+# Major-version upgrades are never applied automatically: they are
+# ignored here and must be proposed, reviewed, and tested by hand
+# (Flutter/Dart upgrades especially can change build behaviour).
+# At most 5 open Dependabot PRs at a time, so review stays manageable.
+
+version: 2
+updates:
+  - package-ecosystem: "pub"
+    directory: "/apps/retail_app"
+    schedule:
+      interval: "monthly"
+    open-pull-requests-limit: 5
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+    labels:
+      - "dependencies"
+      - "pub"
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    open-pull-requests-limit: 5
+    ignore:
+      - dependency-name: "*"
+        update-types: ["version-update:semver-major"]
+    labels:
+      - "dependencies"
+      - "github-actions"
