@@ -99,11 +99,21 @@ class SingleInstanceGuard {
   static SingleInstanceGuard? _tryAcquireWindows(File lockFile) {
     final path = lockFile.path.toNativeUtf16();
     try {
+      // Force the FFI bindings to initialize BEFORE the first Win32 call.
+      // They are lazily initialized top-level finals, and a lookup
+      // (GetProcAddress) between a failing CreateFileW and the GetLastError
+      // read can clobber the thread's last-error, turning lock contention
+      // into a StateError. Observed on Windows CI: the second-process probe
+      // exited 255 (unhandled StateError) instead of reporting LOCKED.
+      final createFileW = _createFileW;
+      final lockFileEx = _lockFileEx;
+      final closeHandle = _closeHandle;
+      final getLastError = _getLastError;
       const genericRead = 0x80000000;
       const genericWrite = 0x40000000;
       const openAlways = 4;
       const fileAttributeNormal = 0x80;
-      final handle = _createFileW(
+      final handle = createFileW(
         path,
         genericRead | genericWrite,
         0, // dwShareMode: no sharing
@@ -113,7 +123,7 @@ class SingleInstanceGuard {
         -1, // hTemplateFile: none
       );
       if (handle == -1) {
-        final error = _getLastError();
+        final error = getLastError();
         // 32 ERROR_SHARING_VIOLATION, 33 ERROR_LOCK_VIOLATION: another
         // instance already holds the lock file open (share mode 0), so
         // this is contention, not a broken guard.
@@ -126,7 +136,7 @@ class SingleInstanceGuard {
       const lockfileFailImmediately = 0x1;
       final overlapped = calloc<ffi.Uint8>(32);
       try {
-        final ok = _lockFileEx(
+        final ok = lockFileEx(
           handle,
           lockfileExclusiveLock | lockfileFailImmediately,
           0,
@@ -135,8 +145,8 @@ class SingleInstanceGuard {
           overlapped.cast(),
         );
         if (ok == 0) {
-          final error = _getLastError();
-          _closeHandle(handle);
+          final error = getLastError();
+          closeHandle(handle);
           // 33 ERROR_LOCK_VIOLATION: the byte range is already locked
           // by another instance. Anything else is a real failure, so
           // report it as "guard unavailable" rather than "already

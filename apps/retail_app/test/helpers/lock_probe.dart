@@ -8,13 +8,21 @@ import 'dart:io';
 import 'package:roventis_retail/core/storage/single_instance_guard.dart';
 
 Future<void> main(List<String> args) async {
-  final guard = SingleInstanceGuard.tryAcquire(Directory(args[0]));
-  if (guard == null) {
-    stdout.writeln('LOCKED');
-    exit(2);
+  try {
+    final guard = SingleInstanceGuard.tryAcquire(Directory(args[0]));
+    if (guard == null) {
+      stdout.writeln('LOCKED');
+      exit(2);
+    }
+    stdout.writeln('ACQUIRED');
+    await Future<void>.delayed(const Duration(milliseconds: 500));
+    guard.release();
+    exit(0);
+  } catch (e) {
+    // A probe-internal failure (e.g. the lock file cannot be opened for a
+    // reason other than contention) must not look like a lock result:
+    // exit 3 with the error on stderr so the test can report it.
+    stderr.writeln('PROBE_ERROR: $e');
+    exit(3);
   }
-  stdout.writeln('ACQUIRED');
-  await Future<void>.delayed(const Duration(milliseconds: 500));
-  guard.release();
-  exit(0);
 }
