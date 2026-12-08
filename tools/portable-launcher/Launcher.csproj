@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    ROVENTIS RETAIL portable launcher — SDK build file.
+    The production packaging path is scripts/build_portable_windows.ps1,
+    which compiles Launcher.cs with csc.exe (no SDK required) and embeds
+    payload.zip as a resource. This project file exists for developers
+    who prefer `dotnet build` and for syntax-checking the source on
+    non-Windows hosts (the payload resource is NOT embedded here — the
+    launcher reports a clear error if it is missing).
+  -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net472</TargetFramework>
+    <AssemblyName>ROVENTIS-RETAIL-0.3.0-PORTABLE</AssemblyName>
+    <RootNamespace>RoventisRetail.Portable</RootNamespace>
+    <Nullable>disable</Nullable>
+    <LangVersion>5</LangVersion>
+    <ApplicationIcon>..\..\apps\retail_app\windows\runner\resources\app_icon.ico</ApplicationIcon>
+  </PropertyGroup>
+
+</Project>

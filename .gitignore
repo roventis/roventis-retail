@@ -27,3 +27,6 @@ apps/retail_app/linux/flutter/generated_plugin_registrant.*
 .idea/
 .vscode/
 *.iml
+
+# Portable release outputs (built on Windows by scripts/build_portable_windows.ps1)
+dist/

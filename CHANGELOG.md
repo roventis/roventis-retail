@@ -42,6 +42,19 @@ hype: 0.1.0 is the Phase 1 foundation.
 - 107 net new tests (240 total, all passing); 8 Phase 3 golden
   screenshots; Phase 1 dashboard/POS goldens regenerated for the new UI
 
+### Portable packaging (0.3.0, prepared 2026-12-08 — Windows build pending)
+- Portable data-directory support: `ROVENTIS_RETAIL_DATA_DIR` override
+  and `.runtime/<version>/` layout detection (`lib/core/storage/data_directory.dart`,
+  10 tests); the database and product images now live under the resolved
+  data directory, shown in Settings > Data storage. Default (documents
+  directory) behaviour is unchanged when neither is present.
+- Windows packaging: `tools/portable-launcher/Launcher.cs` (dependency-free
+  C# launcher — verify/extract/launch, single-instance, data-dir fallback)
+  and `scripts/build_portable_windows.ps1` (prerequisites, tests, Windows
+  build, payload manifest, embedded-resource EXE, SHA-256). Docs in
+  `docs/release/`. **The portable EXE itself has not been built or
+  launched** — that requires a real Windows 10/11 machine.
+
 ### Changed
 - `test/widget_test.dart`: POS checkout button now opens the live
   payment dialog instead of the "Checkout arrives in Phase 3"

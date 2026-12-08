@@ -45,6 +45,26 @@ flutter run -d windows  # on a Windows machine
 flutter run -d android  # with Android SDK installed
 ```
 
+## Windows portable release (single EXE)
+
+The portable release is built **on Windows** — it cannot be built
+from Linux. On a Windows 10/11 x64 machine with Flutter 3.35.7 and
+Visual Studio 2022 Build Tools (Desktop development with C++):
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\build_portable_windows.ps1
+```
+
+This produces `dist/windows/ROVENTIS-RETAIL-0.3.0-PORTABLE.exe` — one
+self-extracting EXE with the Flutter app embedded. Copy it to any
+Windows 10/11 computer and run it; business data lives in
+`ROVENTIS-RETAIL-DATA/` next to the EXE (or
+`%LOCALAPPDATA%\RoventisRetail` when the EXE folder is read-only).
+Full build instructions, the verification checklist, and the data
+safety rules: `docs/release/windows-portable-build.md`,
+`docs/release/windows-portable-usage.md`,
+`docs/release/windows-portable-data-safety.md`.
+
 Requirements: Flutter 3.35 stable, Dart 3.9. Windows builds need Visual
 Studio 2022 (Desktop development with C++). Android builds need the
 Android SDK + JDK 17.
