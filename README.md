@@ -4,10 +4,10 @@ Professional retail POS, inventory and business management system by
 **Roventis Technologies**. Free and open source. Offline-first, local-first,
 synchronisation-ready.
 
-- **Platforms:** Windows 10/11 Desktop + Android (shared Flutter codebase)
+- **Platforms:** Windows 10/11 and Linux desktop (one shared Flutter codebase, native package per OS) + Android later (shared codebase)
 - **Language:** Dart · **Framework:** Flutter 3.35
 - **Currency:** INR (₹) · **Locale:** English (India)
-- **Version:** 0.3.0 (Phase 3 — atomic POS checkout & GST billing)
+- **Version:** 0.3.0+1 (Phase 3 — atomic POS checkout & GST billing, plus cross-platform Windows + Linux unification)
 
 ## Status
 
@@ -31,6 +31,15 @@ security/RBAC (Phase 8), Android companion completion (Phase 9), sync
 (Phase 10). Those screens show an honest "coming in Phase N" state —
 nothing is faked. The Windows build was not run on this Linux host,
 and no physical scanner or printer was tested.
+
+**Cross-platform (Windows + Linux) unification — Linux side complete
+(2026-12-08).** One codebase, one database schema, native packages per
+OS. Linux is built and verified on Ubuntu 24.04.5: AppImage
+19,565,048 bytes, SHA-256 `a7ef5ad4f64cbbf2b4249b353786ddb3c73d503f029af1fd046ca2fa65185a84`,
+271/271 tests, smoke test passed (see below). Backup/restore is
+implemented in Settings and works across OSes. The Windows EXE still
+needs a real Windows machine to build and verify.
+Details: `docs/platforms/cross-platform-architecture.md`.
 
 ## Quick start
 
@@ -69,6 +78,42 @@ Requirements: Flutter 3.35 stable, Dart 3.9. Windows builds need Visual
 Studio 2022 (Desktop development with C++). Android builds need the
 Android SDK + JDK 17.
 
+## Linux portable release (AppImage)
+
+The Linux release is built **on Linux**. On Ubuntu 24.04 (or a
+compatible distro) with Flutter 3.35.7, clang, ninja, GTK 3 dev
+libraries, and `appimagetool` (auto-downloaded by the script if
+missing):
+
+```bash
+./scripts/build_linux_portable.sh
+```
+
+This produces
+`dist/releases/0.3.0+1/linux/ROVENTIS-RETAIL-0.3.0-LINUX-x86_64.AppImage`
+— one portable file, no installation, no Flutter needed on the target
+machine. Launch it with a double-click after `chmod +x`, or from a
+terminal. Business data lives in
+`$XDG_DATA_HOME/roventis-retail/` (default
+`~/.local/share/roventis-retail/`), never inside the AppImage.
+Override with `ROVENTIS_RETAIL_DATA_DIR`.
+
+Target-machine requirements: FUSE (to mount the AppImage), GTK 3, and
+zenity/qarma/kdialog on `PATH` for the file dialogs. The database file
+is identical to the Windows one — back up on one OS and restore on the
+other (Settings → Backup & restore; see
+`docs/platforms/data-portability.md`). Full build and usage
+docs: `docs/release/linux-appimage-build.md`,
+`docs/release/linux-appimage-usage.md`.
+
+## Data portability (Windows ↔ Linux)
+
+Same database schema, same SQLite format, same integer-paise money,
+relative product-image paths — a backup made on Windows restores on
+Linux and vice versa. Validate with `PRAGMA integrity_check` before
+restoring, and never overwrite an existing database without explicit
+confirmation. See `docs/platforms/data-portability.md`.
+
 ## Documentation
 
 - Architecture: `docs/architecture/ARCHITECTURE.md`
@@ -77,6 +122,12 @@ Android SDK + JDK 17.
 - Roadmap: `docs/engineering/DEVELOPMENT_ROADMAP.md`
 - Environment audit: `docs/engineering/ENVIRONMENT_AUDIT.md`
 - Skill inventory: `docs/engineering/SKILL_INVENTORY.md`
+- Cross-platform architecture: `docs/platforms/cross-platform-architecture.md`
+- Windows: `docs/platforms/windows.md`
+- Linux: `docs/platforms/linux.md`
+- Data portability (Windows ↔ Linux backup/restore): `docs/platforms/data-portability.md`
+- Dependency compatibility: `docs/platforms/dependency-compatibility.md`
+- Cross-platform release checklist: `docs/release/cross-platform-release-checklist.md`
 
 ## Money
 

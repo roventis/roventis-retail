@@ -96,10 +96,13 @@ extraction cannot corrupt it.
 ## Shutdown and database integrity
 
 The database runs in SQLite WAL mode (`journal_mode = WAL`,
-`synchronous = FULL` on financial writes — see
-`docs/database/DATABASE_DESIGN.md`). A sale is one transaction: it
-either commits completely (sale + items + payments + stock movements)
-or not at all. If the app is killed or the machine loses power:
+`foreign_keys = ON`, `busy_timeout = 5000` — see
+`docs/database/DATABASE_DESIGN.md`). `synchronous` is not set by the
+app, so SQLite uses its WAL-mode default (NORMAL). Earlier versions of
+this document claimed `synchronous = FULL`; that was incorrect and was
+fixed on 2026-12-08. A sale is one transaction: it either commits
+completely (sale + items + payments + stock movements) or not at all.
+If the app is killed or the machine loses power:
 
 - on the next open, SQLite replays the WAL file and the database is
   consistent;

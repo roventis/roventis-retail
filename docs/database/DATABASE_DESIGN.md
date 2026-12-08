@@ -3,7 +3,13 @@
 Engine: SQLite via Drift · File: local app database (`roventis_retail.db`)
 Conventions: UUID text ids · INTEGER paise for all money · ISO-8601 UTC text
 timestamps · `PRAGMA foreign_keys = ON`, `journal_mode = WAL`,
-`busy_timeout = 5000`, `synchronous = FULL` on financial writes.
+`busy_timeout = 5000`. (`synchronous` is **not** set by the app, so
+SQLite uses its WAL-mode default, NORMAL — earlier versions of this
+document and of `docs/release/windows-portable-data-safety.md`
+incorrectly claimed `synchronous = FULL`. Corrected 2026-12-08. Sales
+are still atomic single transactions and WAL replay still applies on
+the next open; FULL durability across a power cut is a hardening item
+for a later pass, not current behaviour.)
 
 ## Phase 3 schema (v3 — implemented 2026-12-08)
 
