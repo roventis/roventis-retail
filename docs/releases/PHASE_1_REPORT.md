@@ -328,7 +328,8 @@ MainActivity); the APK itself is unverified.
 ## 14. Git checkpoint
 
 - Repo: `~/workspace/roventis-retail/`, branch `main`.
-- Commit: **`feat(phase-1): premium application foundation`** — Phase 0
+- Commit: **`64ccdff` — `feat(phase-1): premium application foundation`**
+  (90 files, clean working tree) — Phase 0
   discovery docs + Phase 1 Flutter app (see §5), including the generated
   `app_database.g.dart` (deliberately committed so a fresh clone builds
   without codegen) and the golden PNGs.
