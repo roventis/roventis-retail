@@ -399,3 +399,8 @@ Technologies.
 ## About Roventis Technologies
 
 ROVENTIS RETAIL is built by [Roventis Technologies](https://roventis.dpdns.org), based in Mandya, Karnataka, India. Visit our website to learn more about our retail, e-commerce, and custom software work, or email roventistechnologies@gmail.com.
+
+
+## Support
+
+For help or questions about ROVENTIS RETAIL, see [SUPPORT.md](SUPPORT.md) or email roventistechnologies@gmail.com. To contribute, please read [CONTRIBUTING.md](CONTRIBUTING.md); security issues should be reported as described in [SECURITY.md](SECURITY.md).
