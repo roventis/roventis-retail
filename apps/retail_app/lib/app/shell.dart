@@ -130,21 +130,13 @@ class AppShell extends StatelessWidget {
                   padding: const EdgeInsets.all(AppSpacing.lg),
                   child: Row(
                     children: [
-                      Container(
-                        width: 36,
-                        height: 36,
-                        decoration: BoxDecoration(
-                          color: AppColors.accent,
-                          borderRadius: BorderRadius.circular(AppRadii.md),
-                        ),
-                        alignment: Alignment.center,
-                        child: const Text(
-                          'R',
-                          style: TextStyle(
-                            color: Colors.white,
-                            fontWeight: FontWeight.w800,
-                            fontSize: 20,
-                          ),
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(AppRadii.md),
+                        child: Image.asset(
+                          'assets/icons/app_icon.png',
+                          width: 40,
+                          height: 40,
+                          semanticLabel: 'Roventis Retail logo',
                         ),
                       ),
                       if (!collapsed) ...[
@@ -163,7 +155,7 @@ class AppShell extends StatelessWidget {
                                 ),
                               ),
                               Text(
-                                'RETAIL  •  v0.3.0',
+                                'RETAIL  •  v0.4.0',
                                 style: TextStyle(
                                   color: AppColors.sidebarText,
                                   fontSize: 11,
@@ -194,12 +186,20 @@ class AppShell extends StatelessWidget {
                 if (!collapsed)
                   const Padding(
                     padding: EdgeInsets.all(AppSpacing.lg),
-                    child: Text(
-                      'Offline-first • INR • en-IN',
-                      style: TextStyle(
-                        color: AppColors.sidebarText,
-                        fontSize: 11,
-                      ),
+                    child: Row(
+                      children: [
+                        Icon(Icons.circle, size: 8, color: AppColors.success),
+                        SizedBox(width: AppSpacing.sm),
+                        Expanded(
+                          child: Text(
+                            'Offline-first • INR • en-IN',
+                            style: TextStyle(
+                              color: AppColors.sidebarText,
+                              fontSize: 11,
+                            ),
+                          ),
+                        ),
+                      ],
                     ),
                   ),
               ],

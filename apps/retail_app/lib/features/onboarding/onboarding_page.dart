@@ -77,7 +77,23 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  const Text('Welcome to ROVENTIS RETAIL', style: AppText.h1),
+                  Center(
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(AppRadii.lg),
+                      child: Image.asset(
+                        'assets/icons/app_icon.png',
+                        width: 72,
+                        height: 72,
+                        semanticLabel: 'Roventis Retail logo',
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: AppSpacing.lg),
+                  const Text(
+                    'Welcome to ROVENTIS RETAIL',
+                    style: AppText.h1,
+                    textAlign: TextAlign.center,
+                  ),
                   const SizedBox(height: AppSpacing.sm),
                   const Text(
                     'Tell us about your shop. Everything is stored only on '

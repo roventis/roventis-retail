@@ -3,6 +3,12 @@
 All notable changes, per phase. Versions follow the phase plan, not SemVer
 hype: 0.1.0 is the Phase 1 foundation.
 
+## [0.4.0+1] — 2027-01-01 — Clean redesign + new logo
+
+- New Roventis Retail logo kit: Roventis R family, cobalt leg split into barcode stripes; SVG/PNG light/dark/white/mono, app icons 16–1024, Windows ICO
+- Full clean design system: navy #0A0D14 / cobalt #1754EE, larger radii, tighter typography, themed buttons/chips/dialogs/tables/navigation/scrollbars, logo in sidebar + onboarding, selected nav pill, offline status
+- Functionality unchanged: POS/GST/catalog/sales/receipt preview/backup/settings; payments manually confirmed, printing Phase 5, reports Phase 7, Windows verification pending
+
 ## [0.3.0+1] — 2026-12-08 — Cross-platform unification + dashboard live-refresh fix
 
 ### Added

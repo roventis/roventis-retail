@@ -35,6 +35,7 @@ abstract final class AppTheme {
       cardTheme: CardThemeData(
         color: AppColors.surface,
         elevation: 0,
+        shadowColor: Colors.transparent,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppRadii.lg),
           side: const BorderSide(color: AppColors.border),
@@ -73,6 +74,91 @@ abstract final class AppTheme {
           ),
           textStyle: AppText.body.copyWith(fontWeight: FontWeight.w600),
         ),
+      ),
+      filledButtonTheme: FilledButtonThemeData(
+        style: FilledButton.styleFrom(
+          minimumSize: const Size(0, 44),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(AppRadii.md),
+          ),
+          textStyle: AppText.body.copyWith(fontWeight: FontWeight.w600),
+        ),
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          minimumSize: const Size(0, 44),
+          foregroundColor: AppColors.textPrimary,
+          side: const BorderSide(color: AppColors.border),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(AppRadii.md),
+          ),
+        ),
+      ),
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(
+          foregroundColor: AppColors.accent,
+          textStyle: AppText.body.copyWith(fontWeight: FontWeight.w600),
+        ),
+      ),
+      chipTheme: ChipThemeData(
+        backgroundColor: AppColors.bgSecondary,
+        selectedColor: AppColors.accent,
+        secondarySelectedColor: AppColors.accent,
+        checkmarkColor: Colors.white,
+        side: const BorderSide(color: AppColors.border),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppRadii.pill),
+        ),
+        labelStyle: AppText.bodySmall.copyWith(color: AppColors.textPrimary),
+        secondaryLabelStyle: AppText.bodySmall.copyWith(color: Colors.white),
+      ),
+      dialogTheme: DialogThemeData(
+        backgroundColor: AppColors.surface,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppRadii.lg),
+        ),
+      ),
+      snackBarTheme: SnackBarThemeData(
+        backgroundColor: AppColors.sidebarBg,
+        contentTextStyle: AppText.body.copyWith(color: Colors.white),
+        behavior: SnackBarBehavior.floating,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppRadii.md),
+        ),
+      ),
+      listTileTheme: ListTileThemeData(
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppRadii.md),
+        ),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.lg,
+          vertical: AppSpacing.xs,
+        ),
+      ),
+      dataTableTheme: DataTableThemeData(
+        headingTextStyle: AppText.caption.copyWith(
+          color: AppColors.textSecondary,
+          fontWeight: FontWeight.w700,
+        ),
+        dataTextStyle: AppText.body,
+        dividerThickness: 0.6,
+      ),
+      navigationBarTheme: NavigationBarThemeData(
+        backgroundColor: AppColors.surface,
+        indicatorColor: AppColors.accent.withValues(alpha: 0.14),
+        labelTextStyle: WidgetStateProperty.all(AppText.caption),
+      ),
+      scrollbarTheme: ScrollbarThemeData(
+        thumbColor: WidgetStateProperty.all(AppColors.border),
+        radius: const Radius.circular(AppRadii.pill),
+        thickness: WidgetStateProperty.all(6),
+      ),
+      tooltipTheme: TooltipThemeData(
+        decoration: BoxDecoration(
+          color: AppColors.sidebarBg,
+          borderRadius: BorderRadius.circular(AppRadii.sm),
+        ),
+        textStyle: AppText.bodySmall.copyWith(color: Colors.white),
       ),
       dividerColor: AppColors.border,
     );
@@ -116,6 +202,7 @@ abstract final class AppTheme {
       cardTheme: CardThemeData(
         color: AppColors.darkSurface,
         elevation: 0,
+        shadowColor: Colors.transparent,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(AppRadii.lg),
           side: const BorderSide(color: AppColors.darkBorder),
@@ -153,6 +240,93 @@ abstract final class AppTheme {
             vertical: AppSpacing.md,
           ),
         ),
+      ),
+      filledButtonTheme: FilledButtonThemeData(
+        style: FilledButton.styleFrom(
+          minimumSize: const Size(0, 44),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(AppRadii.md),
+          ),
+          textStyle: AppText.body.copyWith(fontWeight: FontWeight.w600),
+        ),
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          minimumSize: const Size(0, 44),
+          foregroundColor: AppColors.darkTextPrimary,
+          side: const BorderSide(color: AppColors.darkBorder),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(AppRadii.md),
+          ),
+        ),
+      ),
+      textButtonTheme: TextButtonThemeData(
+        style: TextButton.styleFrom(
+          foregroundColor: AppColors.darkAccent,
+          textStyle: AppText.body.copyWith(fontWeight: FontWeight.w600),
+        ),
+      ),
+      chipTheme: ChipThemeData(
+        backgroundColor: AppColors.darkBgSecondary,
+        selectedColor: AppColors.darkAccent,
+        secondarySelectedColor: AppColors.darkAccent,
+        checkmarkColor: Colors.white,
+        side: const BorderSide(color: AppColors.darkBorder),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppRadii.pill),
+        ),
+        labelStyle: AppText.bodySmall.copyWith(
+          color: AppColors.darkTextPrimary,
+        ),
+        secondaryLabelStyle: AppText.bodySmall.copyWith(color: Colors.white),
+      ),
+      dialogTheme: DialogThemeData(
+        backgroundColor: AppColors.darkSurface,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppRadii.lg),
+        ),
+      ),
+      snackBarTheme: SnackBarThemeData(
+        backgroundColor: AppColors.darkSidebarBg,
+        contentTextStyle: AppText.body.copyWith(color: Colors.white),
+        behavior: SnackBarBehavior.floating,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppRadii.md),
+        ),
+      ),
+      listTileTheme: ListTileThemeData(
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(AppRadii.md),
+        ),
+        contentPadding: const EdgeInsets.symmetric(
+          horizontal: AppSpacing.lg,
+          vertical: AppSpacing.xs,
+        ),
+      ),
+      dataTableTheme: DataTableThemeData(
+        headingTextStyle: AppText.caption.copyWith(
+          color: AppColors.darkTextSecondary,
+          fontWeight: FontWeight.w700,
+        ),
+        dataTextStyle: AppText.body,
+        dividerThickness: 0.6,
+      ),
+      navigationBarTheme: NavigationBarThemeData(
+        backgroundColor: AppColors.darkSurface,
+        indicatorColor: AppColors.darkAccent.withValues(alpha: 0.14),
+        labelTextStyle: WidgetStateProperty.all(AppText.caption),
+      ),
+      scrollbarTheme: ScrollbarThemeData(
+        thumbColor: WidgetStateProperty.all(AppColors.darkBorder),
+        radius: const Radius.circular(AppRadii.pill),
+        thickness: WidgetStateProperty.all(6),
+      ),
+      tooltipTheme: TooltipThemeData(
+        decoration: BoxDecoration(
+          color: AppColors.darkSidebarBg,
+          borderRadius: BorderRadius.circular(AppRadii.sm),
+        ),
+        textStyle: AppText.bodySmall.copyWith(color: Colors.white),
       ),
       dividerColor: AppColors.darkBorder,
     );

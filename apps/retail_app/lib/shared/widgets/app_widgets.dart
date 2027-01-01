@@ -274,7 +274,14 @@ class EmptyState extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, size: 48, color: AppColors.textSecondary),
+            Container(
+              padding: const EdgeInsets.all(AppSpacing.lg),
+              decoration: BoxDecoration(
+                color: AppColors.accent.withValues(alpha: 0.10),
+                shape: BoxShape.circle,
+              ),
+              child: Icon(icon, size: 40, color: AppColors.accent),
+            ),
             const SizedBox(height: AppSpacing.lg),
             Text(title, style: AppText.h2),
             const SizedBox(height: AppSpacing.sm),
@@ -326,7 +333,18 @@ class ErrorState extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.error_outline, size: 48, color: AppColors.danger),
+            Container(
+              padding: const EdgeInsets.all(AppSpacing.lg),
+              decoration: BoxDecoration(
+                color: AppColors.danger.withValues(alpha: 0.10),
+                shape: BoxShape.circle,
+              ),
+              child: const Icon(
+                Icons.error_outline,
+                size: 40,
+                color: AppColors.danger,
+              ),
+            ),
             const SizedBox(height: AppSpacing.lg),
             const Text('Something went wrong', style: AppText.h2),
             const SizedBox(height: AppSpacing.sm),
@@ -396,7 +414,7 @@ class _BarPainter extends CustomPainter {
     if (values.isEmpty) return;
     final max = values.reduce((a, b) => a > b ? a : b);
     if (max <= 0) return;
-    final paint = Paint()..color = color;
+    final paint = Paint()..color = color.withValues(alpha: 0.88);
     final slot = size.width / values.length;
     final barWidth = slot * 0.55;
     for (var i = 0; i < values.length; i++) {
@@ -405,7 +423,7 @@ class _BarPainter extends CustomPainter {
       canvas.drawRRect(
         RRect.fromRectAndRadius(
           Rect.fromLTWH(x, 140 - h, barWidth, h),
-          const Radius.circular(4),
+          const Radius.circular(6),
         ),
         paint,
       );

@@ -5,31 +5,31 @@ import 'package:flutter/material.dart';
 /// in any widget; everything reads from here (see docs/design/DESIGN_SYSTEM.md).
 abstract final class AppColors {
   // Light theme (default)
-  static const Color bg = Color(0xFFF5F7FA);
-  static const Color bgSecondary = Color(0xFFEEF2F7);
+  static const Color bg = Color(0xFFF6F8FC);
+  static const Color bgSecondary = Color(0xFFEBEFF7);
   static const Color surface = Color(0xFFFFFFFF);
-  static const Color sidebarBg = Color(0xFF101828);
-  static const Color sidebarText = Color(0xFFD0D5DD);
+  static const Color sidebarBg = Color(0xFF0A0D14);
+  static const Color sidebarText = Color(0xFFB8C2D4);
   static const Color sidebarTextActive = Color(0xFFFFFFFF);
-  static const Color textPrimary = Color(0xFF172033);
-  static const Color textSecondary = Color(0xFF667085);
-  static const Color accent = Color(0xFF315CF5);
-  static const Color accentTeal = Color(0xFF12B8A6);
+  static const Color textPrimary = Color(0xFF0A0D14);
+  static const Color textSecondary = Color(0xFF52607A);
+  static const Color accent = Color(0xFF1754EE);
+  static const Color accentTeal = Color(0xFF0E9F8A);
   static const Color success = Color(0xFF16A36A);
   static const Color warning = Color(0xFFE9A23B);
   static const Color danger = Color(0xFFE5484D);
   static const Color info = Color(0xFF3687DB);
-  static const Color border = Color(0xFFE4E9F0);
+  static const Color border = Color(0xFFDCE3EF);
 
   // Dark theme
-  static const Color darkBg = Color(0xFF0F172A);
-  static const Color darkBgSecondary = Color(0xFF131C2E);
-  static const Color darkSurface = Color(0xFF182230);
-  static const Color darkSidebarBg = Color(0xFF0B1220);
+  static const Color darkBg = Color(0xFF070B14);
+  static const Color darkBgSecondary = Color(0xFF0C1322);
+  static const Color darkSurface = Color(0xFF101A2E);
+  static const Color darkSidebarBg = Color(0xFF05080F);
   static const Color darkTextPrimary = Color(0xFFEDF3FA);
-  static const Color darkTextSecondary = Color(0xFF8793A5);
-  static const Color darkAccent = Color(0xFF5B7CFF);
-  static const Color darkBorder = Color(0xFF2A3648);
+  static const Color darkTextSecondary = Color(0xFF9AA8BF);
+  static const Color darkAccent = Color(0xFF5B8CFF);
+  static const Color darkBorder = Color(0xFF22314C);
 }
 
 /// 8pt spacing grid.
@@ -48,9 +48,9 @@ abstract final class AppSpacing {
 }
 
 abstract final class AppRadii {
-  static const double sm = 6;
-  static const double md = 10;
-  static const double lg = 14;
+  static const double sm = 8;
+  static const double md = 12;
+  static const double lg = 18;
   static const double pill = 999;
 }
 
@@ -68,14 +68,16 @@ abstract final class AppText {
 
   static const TextStyle display = TextStyle(
     fontFamily: family,
-    fontSize: 28,
-    fontWeight: FontWeight.w700,
-    height: 1.2,
+    fontSize: 30,
+    fontWeight: FontWeight.w800,
+    height: 1.15,
+    letterSpacing: -0.5,
   );
   static const TextStyle h1 = TextStyle(
     fontFamily: family,
-    fontSize: 22,
-    fontWeight: FontWeight.w700,
+    fontSize: 23,
+    fontWeight: FontWeight.w800,
+    letterSpacing: -0.3,
     height: 1.2,
   );
   static const TextStyle h2 = TextStyle(
@@ -111,8 +113,9 @@ abstract final class AppText {
   );
   static const TextStyle money = TextStyle(
     fontFamily: family,
-    fontSize: 22,
-    fontWeight: FontWeight.w700,
+    fontSize: 23,
+    fontWeight: FontWeight.w800,
+    letterSpacing: -0.3,
     height: 1.2,
     fontFeatures: [FontFeature.tabularFigures()],
   );

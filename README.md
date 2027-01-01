@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/assets/logo/logo.svg" alt="ROVENTIS RETAIL" width="420">
+<img src="docs/assets/logo-retail/roventis-retail-horizontal-light.png" alt="Roventis Retail" width="520">
 
 # ROVENTIS RETAIL
 
@@ -9,7 +9,7 @@
 An offline-first, cross-platform desktop POS and retail management
 application built with Flutter for reliable retail operations.
 
-[![Version](https://img.shields.io/badge/version-0.3.0%2B1-blue)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.4.0%2B1-blue)](CHANGELOG.md)
 [![Flutter](https://img.shields.io/badge/Flutter-3.35.7-02569B?logo=flutter)](https://flutter.dev)
 [![Dart](https://img.shields.io/badge/Dart-3.9.2-0175C2?logo=dart)](https://dart.dev)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -79,7 +79,7 @@ shop's own computer: no server, no subscription, no internet required
 to sell. Sales, stock, GST, and invoices live in a local SQLite
 database on the device.
 
-The current release is **0.3.0+1** — Phase 3 (atomic POS checkout and
+The current release is **0.4.0+1** (clean big-company redesign + new barcode-leg logo; same Phase 3 functionality) — Phase 3 (atomic POS checkout and
 GST billing) plus the cross-platform Windows + Linux unification and
 the dashboard live-refresh fix. The Linux AppImage is built and
 verified (277/277 tests, packaged-app verification); the Windows
@@ -156,7 +156,13 @@ Phase 6. Reports are Phase 7. Security/RBAC is Phase 8. See
 
 ## Product Screenshots
 
-All screenshots are of the real packaged application running with the
+v0.4.0 redesign screenshots (golden renders of the real app, demo data):
+
+| Dashboard v0.4.0 | POS v0.4.0 |
+|---|---|
+| ![Dashboard v0.4.0](docs/assets/screenshots-v4/dashboard.png) | ![POS v0.4.0](docs/assets/screenshots-v4/pos.png) |
+
+Earlier screenshots are of the real packaged application running with the
 demo dataset ("Roventis Demo Store"). No mockups, no real customer data.
 
 | Dashboard — live sales after checkout | POS checkout |

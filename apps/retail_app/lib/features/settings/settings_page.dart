@@ -128,7 +128,7 @@ class SettingsPage extends ConsumerWidget {
               const Card(
                 child: ListTile(
                   leading: Icon(Icons.info_outline),
-                  title: Text('ROVENTIS RETAIL 0.3.0'),
+                  title: Text('ROVENTIS RETAIL 0.4.0'),
                   subtitle: Text(
                     'Free and open source. Offline-first POS, inventory and '
                     'business management by Roventis Technologies.\n'

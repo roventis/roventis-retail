@@ -114,7 +114,7 @@ class BackupInfo {
 /// the replaced inode).
 class BackupService {
   /// Current app version, kept in sync with `pubspec.yaml`.
-  static const String appVersion = '0.3.0+1';
+  static const String appVersion = '0.4.0+1';
 
   /// Current schema version, kept in sync with
   /// `AppDatabase.schemaVersion`. Tested in `backup_service_test.dart`.
