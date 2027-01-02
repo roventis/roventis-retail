@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:qr_flutter/qr_flutter.dart';
 
 import '../../app/theme/tokens.dart';
 import '../../core/checkout/cart_calculation.dart';
@@ -19,8 +20,16 @@ import 'money_input.dart';
 class PaymentDialog extends StatefulWidget {
   final BillCalculation bill;
   final Future<CompletedSale> Function(List<PaymentInput> payments) onSubmit;
+  final String? upiId;
+  final String? storeName;
 
-  const PaymentDialog({super.key, required this.bill, required this.onSubmit});
+  const PaymentDialog({
+    super.key,
+    required this.bill,
+    required this.onSubmit,
+    this.upiId,
+    this.storeName,
+  });
 
   @override
   State<PaymentDialog> createState() => _PaymentDialogState();
@@ -224,6 +233,25 @@ class _PaymentDialogState extends State<PaymentDialog> {
                   Text(
                     error,
                     style: AppText.body.copyWith(color: AppColors.danger),
+                  ),
+                ],
+                if (widget.upiId != null &&
+                    widget.upiId!.isNotEmpty &&
+                    _totalFor(PaymentMethod.upi) > 0) ...[
+                  const SizedBox(height: AppSpacing.md),
+                  Center(
+                    child: QrImageView(
+                      data:
+                          'upi://pay?pa=${Uri.encodeComponent(widget.upiId!)}&pn=${Uri.encodeComponent(widget.storeName ?? 'Roventis Retail')}&am=${(_totalFor(PaymentMethod.upi) / 100).toStringAsFixed(2)}&cu=INR',
+                      size: 180,
+                    ),
+                  ),
+                  const SizedBox(height: AppSpacing.xs),
+                  const Center(
+                    child: Text(
+                      'Scan with any UPI app, then confirm manually below.',
+                      style: AppText.caption,
+                    ),
                   ),
                 ],
                 const SizedBox(height: AppSpacing.md),

@@ -57,6 +57,10 @@ class SettingsPage extends ConsumerWidget {
                 },
               ),
               const SizedBox(height: AppSpacing.sectionGap),
+              const Text('Payments', style: AppText.h2),
+              const SizedBox(height: AppSpacing.md),
+              _UpiIdSetting(db: db),
+              const SizedBox(height: AppSpacing.sectionGap),
               const Text('Appearance', style: AppText.h2),
               const SizedBox(height: AppSpacing.md),
               Card(
@@ -388,6 +392,83 @@ class _BackupRestoreSectionState extends ConsumerState<_BackupRestoreSection> {
                     child: const Text('Restore'),
                   ),
                 ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Store UPI ID for the checkout QR code. Manual confirmation only —
+/// no gateway, no bank verification.
+class _UpiIdSetting extends StatefulWidget {
+  final dynamic db;
+  const _UpiIdSetting({required this.db});
+  @override
+  State<_UpiIdSetting> createState() => _UpiIdSettingState();
+}
+
+class _UpiIdSettingState extends State<_UpiIdSetting> {
+  final _ctrl = TextEditingController();
+  bool _loaded = false;
+  @override
+  void initState() {
+    super.initState();
+    widget.db.getSetting('upi_id').then((v) {
+      if (mounted) {
+        setState(() {
+          _ctrl.text = v ?? '';
+          _loaded = true;
+        });
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(AppSpacing.lg),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text('Store UPI ID (for checkout QR)', style: AppText.h3),
+            const SizedBox(height: AppSpacing.xs),
+            const Text(
+              'Customers scan the QR in their UPI app; the cashier confirms manually. No gateway verification.',
+              style: AppText.bodySmall,
+            ),
+            const SizedBox(height: AppSpacing.md),
+            Row(
+              children: [
+                Expanded(
+                  child: TextField(
+                    controller: _ctrl,
+                    enabled: _loaded,
+                    decoration: const InputDecoration(
+                      hintText: 'yourstore@upi',
+                    ),
+                  ),
+                ),
+                const SizedBox(width: AppSpacing.md),
+                FilledButton(
+                  onPressed: _loaded
+                      ? () async {
+                          await widget.db.setSetting(
+                            'upi_id',
+                            _ctrl.text.trim(),
+                          );
+                          if (context.mounted) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(content: Text('UPI ID saved')),
+                            );
+                          }
+                        }
+                      : null,
+                  child: const Text('Save'),
+                ),
+              ],
+            ),
           ],
         ),
       ),

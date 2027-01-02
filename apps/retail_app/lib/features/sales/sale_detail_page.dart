@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../app/providers.dart';
 import '../../app/theme/tokens.dart';
 import '../../shared/widgets/app_widgets.dart';
+import '../printing/receipt_pdf.dart';
 import 'receipt_preview.dart';
 import 'sale_format.dart';
 
@@ -44,6 +45,8 @@ class SaleDetailPage extends ConsumerWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 ReceiptPreview(receipt: receipt),
+                const SizedBox(height: AppSpacing.lg),
+                ReceiptPrintButtons(receipt: receipt),
                 const SizedBox(height: AppSpacing.sectionGap),
                 const Text('Stock ledger', style: AppText.h2),
                 const SizedBox(height: AppSpacing.xs),

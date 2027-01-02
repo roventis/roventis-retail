@@ -9,7 +9,7 @@
 An offline-first, cross-platform desktop POS and retail management
 application built with Flutter for reliable retail operations.
 
-[![Version](https://img.shields.io/badge/version-0.4.0%2B1-blue)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.5.0%2B1-blue)](CHANGELOG.md)
 [![Flutter](https://img.shields.io/badge/Flutter-3.35.7-02569B?logo=flutter)](https://flutter.dev)
 [![Dart](https://img.shields.io/badge/Dart-3.9.2-0175C2?logo=dart)](https://dart.dev)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -79,7 +79,7 @@ shop's own computer: no server, no subscription, no internet required
 to sell. Sales, stock, GST, and invoices live in a local SQLite
 database on the device.
 
-The current release is **0.4.0+1** (clean big-company redesign + new barcode-leg logo; same Phase 3 functionality) — Phase 3 (atomic POS checkout and
+The current release is **0.5.0+1** (printing, reports, inventory, UPI QR; clean big-company UI) — Phase 3 (atomic POS checkout and
 GST billing) plus the cross-platform Windows + Linux unification and
 the dashboard live-refresh fix. The Linux AppImage is built and
 verified (277/277 tests, packaged-app verification); the Windows
@@ -178,7 +178,7 @@ demo dataset ("Roventis Demo Store"). No mockups, no real customer data.
 | Sales history | Receipt preview |
 |---|---|
 | ![Sales history](docs/assets/screenshots/05-sales-history.png) | ![Receipt preview](docs/assets/screenshots/06-receipt-preview.png) |
-| Invoices with search, date, and payment-method filters. | On-screen tax invoice from persisted snapshots. Preview only — no printing yet. |
+| Invoices with search, date, and payment-method filters. | On-screen tax invoice from persisted snapshots. 80mm print + A4 invoice PDF. |
 
 | Backup & restore | Settings |
 |---|---|
@@ -371,7 +371,7 @@ See [SECURITY.md](SECURITY.md) and [SUPPORT.md](SUPPORT.md).
 - **FUSE mounting not tested** on the build host (no `/dev/fuse`).
 - **Cross-OS backup restore not tested** on real machines.
 - **Theme is not persisted** across restarts.
-- **Receipt preview only** — no printing (Phase 5).
+- **Printing** — 80mm/A4 PDF via OS print dialog; physical printer unverified.
 - **No authentication / RBAC yet** (Phase 8) — do not share a device
   with untrusted users and expect access control.
 - **Inventory is basic** — stock is the append-only ledger, variant

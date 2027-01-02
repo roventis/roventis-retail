@@ -114,11 +114,17 @@ class _PosPageState extends ConsumerState<PosPage> {
       );
       return;
     }
+    final db = ref.read(databaseProvider);
+    final upiId = await db.getSetting('upi_id');
+    final store = await db.getStore();
+    if (!mounted) return;
     final completed = await showDialog<CompletedSale>(
       context: context,
       barrierDismissible: true,
       builder: (context) => PaymentDialog(
         bill: cart.bill!,
+        upiId: upiId,
+        storeName: store?.name,
         onSubmit: (payments) async {
           final service = CheckoutService(ref.read(databaseProvider));
           return service.completeCheckout(
@@ -144,7 +150,6 @@ class _PosPageState extends ConsumerState<PosPage> {
     // recomputed from the database by the providers themselves.
     ref.invalidate(dashboardMetricsProvider);
     ref.invalidate(salesHistoryProvider);
-    final store = await ref.read(databaseProvider).getStore();
     if (!mounted) return;
     // The completion screen returns true for "New sale": only then is
     // the cart cleared (with a fresh idempotency key) and the product

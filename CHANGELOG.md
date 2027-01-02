@@ -3,6 +3,15 @@
 All notable changes, per phase. Versions follow the phase plan, not SemVer
 hype: 0.1.0 is the Phase 1 foundation.
 
+## [0.5.0+1] — 2027-01-01 — Printing, reports, inventory, UPI QR
+- Receipt printing: 80mm thermal-style PDF via OS print dialog, A4 tax invoice PDF, share PDF (sale detail)
+- Reports page: Today/7/30/all, KPI, sales-by-day, GST by rate, top products, inventory, CSV + PDF export
+- Inventory page: live stock, low-stock, value, search, stock in/out adjustment via append-only ledger
+- UPI QR checkout: store UPI ID in Settings, QR with amount in payment dialog, manual confirmation only, no gateway
+- Big-POS UI research applied (Square/Shopify/Lightspeed/Toast/Zoho patterns, learn not copy): docs/UI-RESEARCH-BIG-POS.md
+- Packaging: Inno Setup script, GitHub release workflow (Windows + Linux artifacts)
+- Honest limits: Windows real-PC + physical printer unverified, unsigned, refunds/RBAC not yet
+
 ## [0.4.0+1] — 2027-01-01 — Clean redesign + new logo
 
 - New Roventis Retail logo kit: Roventis R family, cobalt leg split into barcode stripes; SVG/PNG light/dark/white/mono, app icons 16–1024, Windows ICO

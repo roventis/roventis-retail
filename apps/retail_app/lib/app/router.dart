@@ -9,6 +9,8 @@ import '../features/pos/pos_page.dart';
 import '../features/products/product_detail_page.dart';
 import '../features/products/product_form_page.dart';
 import '../features/products/products_page.dart';
+import '../features/reports/inventory_page.dart';
+import '../features/reports/reports_page.dart';
 import '../features/sales/sale_detail_page.dart';
 import '../features/sales/sales_history_page.dart';
 import '../features/settings/settings_page.dart';
@@ -76,15 +78,7 @@ final appRouter = GoRouter(
         ),
         GoRoute(
           path: '/inventory',
-          builder: (context, state) => const Scaffold(
-            body: ComingSoonPage(
-              title: 'Inventory',
-              phase: 4,
-              description:
-                  'Stock ledger, adjustments, reorder alerts, purchase '
-                  'orders and valuation arrive in Phase 4.',
-            ),
-          ),
+          builder: (context, state) => const InventoryPage(),
         ),
         GoRoute(
           path: '/sales',
@@ -97,15 +91,7 @@ final appRouter = GoRouter(
         ),
         GoRoute(
           path: '/reports',
-          builder: (context, state) => const Scaffold(
-            body: ComingSoonPage(
-              title: 'Reports',
-              phase: 7,
-              description:
-                  'Sales, profit, product, tax and inventory reports with '
-                  'CSV/PDF export arrive in Phase 7.',
-            ),
-          ),
+          builder: (context, state) => const ReportsPage(),
         ),
         GoRoute(
           path: '/more',
@@ -146,14 +132,12 @@ final appRouter = GoRouter(
                 ListTile(
                   leading: const Icon(Icons.warehouse_outlined),
                   title: const Text('Inventory'),
-                  subtitle: const Text('Phase 4'),
                   trailing: const Icon(Icons.chevron_right),
                   onTap: () => context.go('/inventory'),
                 ),
                 ListTile(
                   leading: const Icon(Icons.bar_chart_outlined),
                   title: const Text('Reports'),
-                  subtitle: const Text('Phase 7'),
                   trailing: const Icon(Icons.chevron_right),
                   onTap: () => context.go('/reports'),
                 ),
